@@ -38,6 +38,13 @@ public class CoinManager : MonoBehaviour
         TotalCoins = PlayerPrefs.GetInt(TotalCoinsKey, 0);
     }
 
+    /// <summary>Re-reads the saved total (for example after the save data was wiped) and announces it, so displays update.</summary>
+    public void ReloadFromSave()
+    {
+        TotalCoins = PlayerPrefs.GetInt(TotalCoinsKey, 0);
+        OnCoinsChanged?.Invoke(TotalCoins);
+    }
+
     /// <summary>Adds coins to the total (use a negative amount to spend/deduct) and saves immediately.</summary>
     public void AddCoins(int amount)
     {

@@ -102,6 +102,12 @@ public class SongSelector : MonoBehaviour
         }
     }
 
+    /// <summary>Redraws the shown song's info, including its high score. Call after the saved data changes.</summary>
+    public void RefreshDisplay()
+    {
+        ShowCurrent();
+    }
+
     public void Next()
     {
         Step(1);
