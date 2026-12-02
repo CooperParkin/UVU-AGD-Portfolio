@@ -9,6 +9,12 @@ using UnityEngine.Events;
 /// general high score. Persists across scene reloads and app restarts via
 /// PlayerPrefs.
 ///
+/// A new high score is also saved when the run is left early, not just at
+/// game over: when the scene is left or reloaded (e.g. quitting to the main
+/// menu), and when the app is sent to the background or closed. These saves
+/// only write to storage. The high score shown during a run stays the
+/// "score to beat" from before the run, and only changes at game over.
+///
 /// To use this only on endless levels, either leave Scoring Enabled
 /// unchecked on the GameObject in standard-level scenes, or simply don't
 /// place this component in those scenes at all — both work, since every
@@ -92,6 +98,48 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
+    // Saves the current score as the high score if it has beaten the best
+    // from before this run, without ending the run. Does nothing after game
+    // over (that already saved), or if the score hasn't beaten the best.
+    //
+    // Only the SAVED value changes. HighScore (the "score to beat" shown
+    // during the run) is left alone and no events fire, so the on-screen
+    // high score never changes mid-run; it's only updated at game over.
+    private void SaveHighScoreIfBeaten()
+    {
+        if (!scoringEnabled || hasSavedThisRun) return;
+        if (CurrentScore <= HighScore) return;
+
+        if (HasSong)
+        {
+            SongHighScores.TrySet(songTitle, CurrentScore);
+        }
+        else
+        {
+            PlayerPrefs.SetInt(HighScoreKey, CurrentScore);
+        }
+
+        PlayerPrefs.Save();
+    }
+
+    // Covers the player leaving without pausing: the app being sent to the
+    // background (common on iOS), or closed.
+    private void OnApplicationPause(bool pauseStatus)
+    {
+        if (pauseStatus && Instance == this)
+        {
+            SaveHighScoreIfBeaten();
+        }
+    }
+
+    private void OnApplicationQuit()
+    {
+        if (Instance == this)
+        {
+            SaveHighScoreIfBeaten();
+        }
+    }
+
     private void HandleBeat(int beatNumber)
     {
         if (!scoringEnabled || hasSavedThisRun) return;
@@ -133,6 +181,13 @@ public class ScoreManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        // The scene is being left or reloaded. Save a new best on the way
+        // out (a duplicate that destroyed itself in Awake does nothing).
+        if (Instance == this)
+        {
+            SaveHighScoreIfBeaten();
+        }
+
         if (BeatManager.Instance != null)
         {
             BeatManager.Instance.OnBeat.RemoveListener(HandleBeat);

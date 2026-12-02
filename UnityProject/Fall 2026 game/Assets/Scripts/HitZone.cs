@@ -85,6 +85,27 @@ public class HitZone : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// True if something inside the zone is part of the given object (the
+    /// object itself or one of its children). Used by the tutorial to know a
+    /// prefab can really be acted on. Only called while a tutorial stop is
+    /// active, so it costs nothing the rest of the time.
+    /// </summary>
+    public bool ContainsWithin(Transform root)
+    {
+        if (root == null) return false;
+
+        for (int i = 0; i < objectsInZone.Count; i++)
+        {
+            MonoBehaviour behaviour = objectsInZone[i] as MonoBehaviour;
+            if (behaviour != null && behaviour.isActiveAndEnabled && behaviour.transform.IsChildOf(root))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private IZoneInteractable GetCurrentTarget()
     {
         // Clean up any destroyed entries, and any whose component has been

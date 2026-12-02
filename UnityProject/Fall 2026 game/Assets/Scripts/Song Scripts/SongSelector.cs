@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 /// <summary>
 /// Main menu song picker. Shows one song at a time with Previous / Next
@@ -49,6 +50,18 @@ public class SongSelector : MonoBehaviour
     [Header("Play")]
     [Tooltip("Exact name of the gameplay scene to load (must be in Build Settings).")]
     [SerializeField] private string gameplaySceneName = "Endless";
+    [Tooltip("Optional. The menu's Play button. Its whole GameObject is hidden while the shown song is locked, and shown when it's owned. This script must NOT be on the Play button or one of its children.")]
+    [SerializeField] private Button playButton;
+
+    [Header("Locked Songs")]
+    [Tooltip("Optional. One object (with the price text and purchase button as children) that is shown only while the shown song is locked, and hidden otherwise.")]
+    [SerializeField] private GameObject purchasePanel;
+    [Tooltip("Optional. Shows the shown song's price.")]
+    [SerializeField] private TMP_Text priceText;
+    [Tooltip("How the price is written. {0} is replaced by the number of coins, e.g. 'Buy for {0} coins'.")]
+    [SerializeField] private string priceFormat = "{0}";
+    [Tooltip("The purchase button. This script hooks its click by itself (don't also add it to the button's OnClick). It's disabled while the player can't afford the song.")]
+    [SerializeField] private Button purchaseButton;
 
     private int index;
     private bool previewing;
@@ -57,6 +70,17 @@ public class SongSelector : MonoBehaviour
 
     private void Start()
     {
+        if (purchaseButton != null)
+        {
+            purchaseButton.onClick.AddListener(PurchaseCurrent);
+        }
+
+        // So the purchase button greys out/in as the coin total changes.
+        if (CoinManager.Instance != null)
+        {
+            CoinManager.Instance.OnCoinsChanged.AddListener(OnCoinsChanged);
+        }
+
         if (library == null || library.Count == 0)
         {
             Debug.LogWarning("SongSelector: no Song Library assigned, or it has no songs.");
@@ -75,6 +99,36 @@ public class SongSelector : MonoBehaviour
         if (previewOnOpen)
         {
             PlayPreview();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (purchaseButton != null)
+        {
+            purchaseButton.onClick.RemoveListener(PurchaseCurrent);
+        }
+
+        if (CoinManager.Instance != null)
+        {
+            CoinManager.Instance.OnCoinsChanged.RemoveListener(OnCoinsChanged);
+        }
+    }
+
+    private void OnCoinsChanged(int total)
+    {
+        ShowCurrent();
+    }
+
+    /// <summary>Buys the shown song with coins, if it's locked and the player can afford it.</summary>
+    public void PurchaseCurrent()
+    {
+        SongLibrary.SongEntry song = library != null ? library.Get(index) : null;
+        if (song == null) return;
+
+        if (SongOwnership.TryPurchase(song))
+        {
+            ShowCurrent();
         }
     }
 
@@ -124,6 +178,13 @@ public class SongSelector : MonoBehaviour
         if (song == null)
         {
             Debug.LogWarning("SongSelector: no song to play.");
+            return;
+        }
+
+        // Locked songs can't be played, even if the Play button is somehow pressed.
+        if (!SongOwnership.IsOwned(song))
+        {
+            Debug.LogWarning($"SongSelector: '{song.title}' is locked, so it can't be played until it's bought.");
             return;
         }
 
@@ -247,6 +308,38 @@ public class SongSelector : MonoBehaviour
         if (highScoreText != null)
         {
             highScoreText.text = song != null ? $"HIGHSCORE: {SongHighScores.Get(song.title)}" : "";
+        }
+
+        RefreshLockState(song);
+    }
+
+    // Play is only available for owned songs. The purchase panel is shown
+    // only for locked ones, with the price, and its button is only usable
+    // when the player has enough coins.
+    private void RefreshLockState(SongLibrary.SongEntry song)
+    {
+        bool owned = SongOwnership.IsOwned(song);
+
+        if (playButton != null)
+        {
+            playButton.gameObject.SetActive(owned);
+        }
+
+        if (purchasePanel != null)
+        {
+            purchasePanel.SetActive(song != null && !owned);
+        }
+
+        if (priceText != null && song != null)
+        {
+            // A plain replace rather than string.Format, so a typo in the
+            // format text can't throw an error.
+            priceText.text = priceFormat.Replace("{0}", song.coinPrice.ToString());
+        }
+
+        if (purchaseButton != null)
+        {
+            purchaseButton.interactable = song != null && !owned && SongOwnership.CanAfford(song);
         }
     }
 }

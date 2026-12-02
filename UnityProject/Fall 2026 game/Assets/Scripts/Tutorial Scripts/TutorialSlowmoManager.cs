@@ -16,7 +16,11 @@ using UnityEngine.UI;
 ///
 /// Rules:
 /// - The first directional input after the prompt appears ends the stop,
-///   even if it comes while the game is still slowing down.
+///   even if it comes while the game is still slowing down. But until the
+///   row's prefab is inside the HitZone, inputs are held back (no animation,
+///   nothing happens) and the held one fires the moment it gets there. If
+///   the game fully stops without it arriving, input is accepted anyway so
+///   the tutorial can't lock up.
 /// - A second prompt that reaches the zone while one is slowing or waiting is
 ///   ignored. Space prompt rows apart so this can't happen. One that arrives
 ///   while the game is speeding back up is fine.
@@ -59,10 +63,14 @@ public class TutorialSlowmoManager : MonoBehaviour
     [Header("Input")]
     [Tooltip("The scene's PlayerInputHandler. Found automatically if left empty.")]
     [SerializeField] private PlayerInputHandler inputHandler;
+    [Tooltip("The scene's HitZone. Found automatically if left empty. Inputs are held back until the row's prefab is inside it.")]
+    [SerializeField] private HitZone hitZone;
 
     private State state = State.Idle;
     private float currentScale = 1f;
     private Coroutine routine;
+    private Transform watchedRoot;
+    private bool warnedFallback;
 
     private bool IsGameOver => GameOverManager.Instance != null && GameOverManager.Instance.IsGameOver;
     private bool IsPaused => PauseManager.Instance != null && PauseManager.Instance.IsPaused;
@@ -84,6 +92,11 @@ public class TutorialSlowmoManager : MonoBehaviour
         if (inputHandler == null)
         {
             inputHandler = FindFirstObjectByType<PlayerInputHandler>();
+        }
+
+        if (hitZone == null)
+        {
+            hitZone = FindFirstObjectByType<HitZone>();
         }
 
         if (inputHandler == null)
@@ -127,7 +140,7 @@ public class TutorialSlowmoManager : MonoBehaviour
     /// Returns false (and does nothing) if one is already slowing or
     /// waiting, or the row's prompt has already been shown.
     /// </summary>
-    public bool TryShowPrompt(TutorialPromptInfo info)
+    public bool TryShowPrompt(TutorialPromptInfo info, Transform prefabRoot)
     {
         if (info == null || info.triggered) return false;
         if (state == State.Slowing || state == State.Waiting) return false;
@@ -136,6 +149,7 @@ public class TutorialSlowmoManager : MonoBehaviour
         info.triggered = true;
         ShowPrompt(info);
         ApplyInputRestrictions(info.allowed);
+        InstallInputGate(prefabRoot);
         StartScaling(State.Slowing, 0f, slowdownSeconds, slowdownCurve);
         return true;
     }
@@ -152,9 +166,44 @@ public class TutorialSlowmoManager : MonoBehaviour
         if (inputHandler != null)
         {
             inputHandler.ClearInputRestrictions();
+            inputHandler.SetInputGate(null);
         }
 
         StartScaling(State.Resuming, 1f, resumeSeconds, resumeCurve);
+    }
+
+    // Until the row's prefab is inside the HitZone, inputs are held back (not
+    // fired, no animation) and released together once it is. Only exists
+    // during a tutorial stop.
+    private void InstallInputGate(Transform prefabRoot)
+    {
+        watchedRoot = prefabRoot;
+        warnedFallback = false;
+        if (inputHandler != null)
+        {
+            inputHandler.SetInputGate(InputGateOpen);
+        }
+    }
+
+    private bool InputGateOpen()
+    {
+        if (state != State.Slowing && state != State.Waiting) return true;
+        if (hitZone == null || watchedRoot == null) return true;
+        if (hitZone.ContainsWithin(watchedRoot)) return true;
+
+        // The game has fully stopped and the prefab still isn't in the
+        // HitZone, so waiting longer would soft-lock the tutorial.
+        if (state == State.Waiting)
+        {
+            if (!warnedFallback)
+            {
+                warnedFallback = true;
+                Debug.LogWarning("TutorialSlowmoManager: the game stopped but the prefab isn't inside the HitZone. Move the Slowmo Zone closer to (or the HitZone nearer) so prefabs come to rest inside it. Accepting input anyway.");
+            }
+            return true;
+        }
+
+        return false;
     }
 
     private void ApplyInputRestrictions(AllowedInputs allowed)
@@ -255,6 +304,7 @@ public class TutorialSlowmoManager : MonoBehaviour
         if (inputHandler != null)
         {
             inputHandler.ClearInputRestrictions();
+            inputHandler.SetInputGate(null);
         }
 
         if (PauseManager.Instance != null)

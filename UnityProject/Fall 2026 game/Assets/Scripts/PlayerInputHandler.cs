@@ -73,6 +73,30 @@ public class PlayerInputHandler : MonoBehaviour
         rightAllowed = right;
     }
 
+    // Optional gate (used by the tutorial). While set and returning false, a
+    // clean input is "eaten": held back instead of fired, then released the
+    // moment the gate opens. Null (the normal case) costs one null check.
+    private System.Func<bool> inputGate;
+    private SwipeDirection heldDirection = SwipeDirection.None;
+
+    /// <summary>Holds clean inputs back while the gate returns false, releasing the held one when it returns true. Pass null to remove the gate (any held input is dropped).</summary>
+    public void SetInputGate(System.Func<bool> gate)
+    {
+        inputGate = gate;
+        heldDirection = SwipeDirection.None;
+    }
+
+    private void Fire(SwipeDirection direction)
+    {
+        switch (direction)
+        {
+            case SwipeDirection.Up: OnUpInput?.Invoke(); zone?.TryUp(); break;
+            case SwipeDirection.Down: OnDownInput?.Invoke(); zone?.TryDown(); break;
+            case SwipeDirection.Left: OnLeftInput?.Invoke(); zone?.TryLeft(); break;
+            case SwipeDirection.Right: OnRightInput?.Invoke(); zone?.TryRight(); break;
+        }
+    }
+
     /// <summary>Allows all four directions again.</summary>
     public void ClearInputRestrictions()
     {
@@ -106,28 +130,45 @@ public class PlayerInputHandler : MonoBehaviour
         int requestCount = (upRequested ? 1 : 0) + (downRequested ? 1 : 0)
                           + (leftRequested ? 1 : 0) + (rightRequested ? 1 : 0);
 
+        SwipeDirection requested = SwipeDirection.None;
         if (requestCount == 1)
         {
-            if (upRequested)
+            requested = upRequested ? SwipeDirection.Up
+                      : downRequested ? SwipeDirection.Down
+                      : leftRequested ? SwipeDirection.Left
+                      : SwipeDirection.Right;
+        }
+
+        if (inputGate != null)
+        {
+            bool gameOver = GameOverManager.Instance != null && GameOverManager.Instance.IsGameOver;
+            bool paused = PauseManager.Instance != null && PauseManager.Instance.IsPaused;
+
+            if (gameOver)
             {
-                OnUpInput?.Invoke();
-                zone?.TryUp();
+                heldDirection = SwipeDirection.None;
             }
-            else if (downRequested)
+            else if (heldDirection != SwipeDirection.None)
             {
-                OnDownInput?.Invoke();
-                zone?.TryDown();
+                // Already holding one: anything new is eaten too.
+                if (!paused && inputGate())
+                {
+                    SwipeDirection release = heldDirection;
+                    heldDirection = SwipeDirection.None;
+                    Fire(release);
+                }
+                requested = SwipeDirection.None;
             }
-            else if (leftRequested)
+            else if (requested != SwipeDirection.None && !inputGate())
             {
-                OnLeftInput?.Invoke();
-                zone?.TryLeft();
+                heldDirection = requested;
+                requested = SwipeDirection.None;
             }
-            else if (rightRequested)
-            {
-                OnRightInput?.Invoke();
-                zone?.TryRight();
-            }
+        }
+
+        if (requested != SwipeDirection.None)
+        {
+            Fire(requested);
         }
         // requestCount == 0: nothing happened. requestCount > 1: conflicting
         // simultaneous input, ignore all of it.

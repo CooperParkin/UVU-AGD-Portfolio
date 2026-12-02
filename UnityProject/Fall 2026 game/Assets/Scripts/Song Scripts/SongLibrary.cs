@@ -30,6 +30,12 @@ public class SongLibrary : ScriptableObject
         public Difficulty difficulty = Difficulty.Easy;
         [Tooltip("Where in the song the menu preview starts, in seconds. Use it to skip a quiet intro and preview the good part.")]
         [Min(0f)] public float previewStartSeconds = 0f;
+
+        [Header("Unlocking")]
+        [Tooltip("If ticked, the player must buy this song with coins before they can play it. If not ticked, the song is owned automatically.")]
+        public bool costsCoins = false;
+        [Tooltip("How many coins the song costs. Only used when Costs Coins is ticked.")]
+        [Min(0)] public int coinPrice = 100;
     }
 
     [SerializeField] private List<SongEntry> songs = new List<SongEntry>();

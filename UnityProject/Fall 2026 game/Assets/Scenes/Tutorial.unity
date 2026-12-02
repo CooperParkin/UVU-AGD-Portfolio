@@ -2138,6 +2138,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   inputHandler: {fileID: 472229624}
+  hitZone: {fileID: 1118308286}
 --- !u!4 &441138374
 Transform:
   m_ObjectHideFlags: 0

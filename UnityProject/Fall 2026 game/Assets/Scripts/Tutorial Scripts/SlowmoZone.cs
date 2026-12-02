@@ -47,6 +47,6 @@ public class SlowmoZone : MonoBehaviour
             return;
         }
 
-        TutorialSlowmoManager.Instance.TryShowPrompt(tag.Info);
+        TutorialSlowmoManager.Instance.TryShowPrompt(tag.Info, tag.transform);
     }
 }
