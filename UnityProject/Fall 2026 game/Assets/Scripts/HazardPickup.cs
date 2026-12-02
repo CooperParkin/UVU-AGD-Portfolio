@@ -52,6 +52,12 @@ public class HazardPickup : FlyAndDespawnPickup, IZoneInteractable
     [SerializeField] private ExitFlight leftFlight = new ExitFlight();
     [SerializeField] private ExitFlight rightFlight = new ExitFlight();
 
+    [Header("Sound")]
+    [Tooltip("Played when the player deflects (Right) this and it actually connects. Leave empty for no sound.")]
+    [SerializeField] private SfxCue deflectSfx;
+    [Tooltip("Played when the player swipes Left on this and it actually connects. Leave empty for no sound.")]
+    [SerializeField] private SfxCue collectSfx;
+
     private static PickupWaypointRegistry Waypoints => PickupWaypointRegistry.Instance;
 
     public void OnUpAction()
@@ -86,6 +92,8 @@ public class HazardPickup : FlyAndDespawnPickup, IZoneInteractable
     {
         if (!TryBeginUse()) return;
 
+        SfxPlayer.Play(collectSfx);
+
         ExitTo(
             Waypoints != null ? Waypoints.HazardLeftPoint : null,
             leftFlight,
@@ -106,6 +114,8 @@ public class HazardPickup : FlyAndDespawnPickup, IZoneInteractable
     public void OnRightAction()
     {
         if (!TryBeginUse()) return;
+
+        SfxPlayer.Play(deflectSfx);
 
         // Successfully avoided: no damage, no effect.
         ExitTo(Waypoints != null ? Waypoints.HazardRightPoint : null, rightFlight);

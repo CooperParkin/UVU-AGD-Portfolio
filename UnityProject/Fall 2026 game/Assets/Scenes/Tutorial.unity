@@ -267,6 +267,13 @@ MonoBehaviour:
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
+  batteryLossSfx: {fileID: 11400000, guid: 52af2b391aeb36447bfd90a3fa0171fa, type: 2}
+  healSfx:
+  - {fileID: 11400000, guid: 274769f368ae0434faed3ead8c7e44c1, type: 2}
+  - {fileID: 11400000, guid: 5e5f387fa32eef445bcf3d60d97934a2, type: 2}
+  - {fileID: 11400000, guid: 5e5f387fa32eef445bcf3d60d97934a2, type: 2}
+  - {fileID: 11400000, guid: 6cf734c16840cb6479272e2a44df749d, type: 2}
+  fullHealthSfx: {fileID: 11400000, guid: e6c176c9bed28014cae82e3c6ecacc9f, type: 2}
 --- !u!4 &16906675
 Transform:
   m_ObjectHideFlags: 0
@@ -2898,6 +2905,13 @@ MonoBehaviour:
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
+  batteryLossSfx: {fileID: 11400000, guid: 52af2b391aeb36447bfd90a3fa0171fa, type: 2}
+  healSfx:
+  - {fileID: 11400000, guid: 274769f368ae0434faed3ead8c7e44c1, type: 2}
+  - {fileID: 11400000, guid: 0e595ada1f225f34093108f44c8c48e0, type: 2}
+  - {fileID: 11400000, guid: 5e5f387fa32eef445bcf3d60d97934a2, type: 2}
+  - {fileID: 11400000, guid: 6cf734c16840cb6479272e2a44df749d, type: 2}
+  fullHealthSfx: {fileID: 11400000, guid: e6c176c9bed28014cae82e3c6ecacc9f, type: 2}
 --- !u!4 &581641184
 Transform:
   m_ObjectHideFlags: 0
@@ -2970,7 +2984,7 @@ AudioSource:
   m_GameObject: {fileID: 704531580}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 8405468186444807918, guid: 3b35d64b23dabbe43b1da13d6894dad1, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 229e464f570771e4696590da43c2fd10, type: 3}
   m_PlayOnAwake: 0
@@ -3308,6 +3322,52 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1947909731}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &873601940
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 873601942}
+  - component: {fileID: 873601941}
+  m_Layer: 0
+  m_Name: SfxTrigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &873601941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873601940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48e5f2409a1d4e446b1e49bad62f41e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SfxTrigger
+  cue: {fileID: 0}
+  playOnEnable: 0
+--- !u!4 &873601942
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873601940}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &937274617
 GameObject:
@@ -3845,6 +3905,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 873601941}
+        m_TargetAssemblyTypeName: SfxTrigger, Assembly-CSharp
+        m_MethodName: PlayCue
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: 3d319fd6c4e25f845ba40ed16c36777d, type: 2}
+          m_ObjectArgumentAssemblyTypeName: SfxCue, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1696290243}
         m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
         m_MethodName: LoadScene
@@ -6171,6 +6243,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1707787130}
   m_CullTransparentMesh: 1
+--- !u!1 &1712751690
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1712751692}
+  - component: {fileID: 1712751691}
+  m_Layer: 0
+  m_Name: SfxPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1712751691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1712751690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d9d30c90df5ceb4f81506e70ac1713d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SfxPlayer
+  voices: 8
+  outputGroup: {fileID: 1374247074947245073, guid: 3b35d64b23dabbe43b1da13d6894dad1, type: 2}
+--- !u!4 &1712751692
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1712751690}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1762278040
 GameObject:
   m_ObjectHideFlags: 0
@@ -6566,6 +6684,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 873601941}
+        m_TargetAssemblyTypeName: SfxTrigger, Assembly-CSharp
+        m_MethodName: PlayCue
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: f4520c75b9ab72c43bdb35342a978209, type: 2}
+          m_ObjectArgumentAssemblyTypeName: SfxCue, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1859409816}
         m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
         m_MethodName: TogglePause
@@ -7153,6 +7283,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 873601941}
+        m_TargetAssemblyTypeName: SfxTrigger, Assembly-CSharp
+        m_MethodName: PlayCue
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: 6e7d89104d65a0e4ba340d35af2df429, type: 2}
+          m_ObjectArgumentAssemblyTypeName: SfxCue, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1859409816}
         m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
         m_MethodName: TogglePause
@@ -8810,3 +8952,5 @@ SceneRoots:
   - {fileID: 1559739133}
   - {fileID: 441138374}
   - {fileID: 1477379038}
+  - {fileID: 1712751692}
+  - {fileID: 873601942}

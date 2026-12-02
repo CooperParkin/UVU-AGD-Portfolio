@@ -17,11 +17,23 @@ public class CoinPickup : FlyAndDespawnPickup, IZoneInteractable
     [SerializeField] private ExitFlight downFlight = new ExitFlight();
     [SerializeField] private ExitFlight rightFlight = new ExitFlight();
 
+    [Header("Sound")]
+    [Tooltip("Played when the player deflects (Right) this and it actually connects. Leave empty for no sound.")]
+    [SerializeField] private SfxCue deflectSfx;
+    [Tooltip("Played when the player collects (Left) this coin. Leave empty for no sound.")]
+    [SerializeField] private SfxCue collectSfx;
+    [Tooltip("Played when the player swipes Up on this coin and it actually connects. Leave empty for no sound.")]
+    [SerializeField] private SfxCue upSfx;
+    [Tooltip("Played when the player swipes Down on this coin and it actually connects. Leave empty for no sound.")]
+    [SerializeField] private SfxCue downSfx;
+
     private static PickupWaypointRegistry Waypoints => PickupWaypointRegistry.Instance;
 
     public void OnLeftAction()
     {
         if (!TryBeginUse()) return;
+
+        SfxPlayer.Play(collectSfx);
 
         if (CoinManager.Instance != null)
         {
@@ -39,6 +51,8 @@ public class CoinPickup : FlyAndDespawnPickup, IZoneInteractable
     {
         if (!TryBeginUse()) return;
 
+        SfxPlayer.Play(upSfx);
+
         ExitTo(Waypoints != null ? Waypoints.CoinUpPoint : null, upFlight);
     }
 
@@ -46,12 +60,16 @@ public class CoinPickup : FlyAndDespawnPickup, IZoneInteractable
     {
         if (!TryBeginUse()) return;
 
+        SfxPlayer.Play(downSfx);
+
         ExitTo(Waypoints != null ? Waypoints.CoinDownPoint : null, downFlight);
     }
 
     public void OnRightAction()
     {
         if (!TryBeginUse()) return;
+
+        SfxPlayer.Play(deflectSfx);
 
         ExitTo(Waypoints != null ? Waypoints.CoinRightPoint : null, rightFlight);
     }

@@ -63,6 +63,14 @@ public class HeartPickup : FlyAndDespawnPickup, IZoneInteractable
     [SerializeField] private ExitFlight leftFlight = new ExitFlight();
     [SerializeField] private ExitFlight rightFlight = new ExitFlight();
 
+    [Header("Sound")]
+    [Tooltip("Played when the player deflects (Right) this and it actually connects. Leave empty for no sound.")]
+    [SerializeField] private SfxCue deflectSfx;
+    [Tooltip("Played when the player swipes Left on this and it actually connects. Leave empty for no sound.")]
+    [SerializeField] private SfxCue collectSfx;
+    [Tooltip("Played when this heart is wasted on a dead character (its waypoints are gone, so it diverts). Usually the same cue as the characters' Full Health Sfx. Leave empty for no sound.")]
+    [SerializeField] private SfxCue deadCharacterSfx;
+
     // rb and mover come from FlyAndDespawnPickup.
     private PodLift heldPod;
 
@@ -113,6 +121,8 @@ public class HeartPickup : FlyAndDespawnPickup, IZoneInteractable
     {
         if (!TryBeginUse()) return;
 
+        SfxPlayer.Play(collectSfx);
+
         PickupWaypointRegistry waypoints = PickupWaypointRegistry.Instance;
         ExitTo(waypoints != null ? waypoints.HeartLeftPoint : null, leftFlight);
     }
@@ -120,6 +130,8 @@ public class HeartPickup : FlyAndDespawnPickup, IZoneInteractable
     public void OnRightAction()
     {
         if (!TryBeginUse()) return;
+
+        SfxPlayer.Play(deflectSfx);
 
         PickupWaypointRegistry waypoints = PickupWaypointRegistry.Instance;
         ExitTo(waypoints != null ? waypoints.HeartRightPoint : null, rightFlight);
@@ -213,6 +225,17 @@ public class HeartPickup : FlyAndDespawnPickup, IZoneInteractable
 
         if (diverted)
         {
+            // A heart wasted on a character at max health or on a dead one
+            // (whose waypoints are gone) gets the "wasted" sound.
+            if (ShouldDivert())
+            {
+                flightTarget.PlayFullHealthSound();
+            }
+            else
+            {
+                SfxPlayer.Play(deadCharacterSfx);
+            }
+
             // The pod was only held for a heart heading to its final stop,
             // and this one isn't going to make it, so let the pod go now.
             ReleasePod();

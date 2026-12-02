@@ -173,6 +173,10 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+  deflectSfx: {fileID: 11400000, guid: 50696217fdc615b43b2beba4b7bdd8b0, type: 2}
+  collectSfx: {fileID: 11400000, guid: 4f20222eb6932c74faf1b34f16f11ef2, type: 2}
+  upSfx: {fileID: 11400000, guid: e6c176c9bed28014cae82e3c6ecacc9f, type: 2}
+  downSfx: {fileID: 11400000, guid: e6c176c9bed28014cae82e3c6ecacc9f, type: 2}
 --- !u!114 &7391590636579432756
 MonoBehaviour:
   m_ObjectHideFlags: 0
