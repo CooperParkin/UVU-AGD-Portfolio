@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: finalEnvironment.ma
-//Last modified: Thu, Dec 03, 2026 05:42:12 PM
+//Last modified: Fri, Dec 04, 2026 05:40:00 PM
 //Codeset: 1252
 requires maya "2027";
 requires "stereoCamera" "10.0";
@@ -15,24 +15,24 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26300)";
-fileInfo "UUID" "FCF2A3F8-40CC-4D45-0AC5-5CB4A3C5BC84";
+fileInfo "UUID" "05040FA6-42E2-58AA-AF49-F6BF086CD175";
 createNode transform -s -n "persp";
 	rename -uid "E5D05D66-40FB-E41E-C445-0BAC7D9DC665";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 3.7123600755271666 20.195495100313828 73.973279478351458 ;
-	setAttr ".r" -type "double3" -18.000000000120309 -2516.4000000002952 0 ;
-	setAttr ".rpt" -type "double3" 9.3767388688497169e-16 -1.0484680121496576e-15 -3.4306334304937024e-15 ;
+	setAttr ".t" -type "double3" 0.046472500496771429 9.0506499060367602 61.597189987593516 ;
+	setAttr ".r" -type "double3" -9.5999999999998966 -1080.399999999461 0 ;
+	setAttr ".rpt" -type "double3" 1.1850516817638493e-15 -1.3535477733470223e-15 -4.1729102836316925e-15 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "C9D905A0-4143-885C-86AB-9BB9878A1065";
 	setAttr -k off ".v" no;
 	setAttr ".rnd" no;
 	setAttr ".fl" 34.999999999999979;
-	setAttr ".coi" 61.995317452821595;
-	setAttr ".ow" 24.511114843010311;
+	setAttr ".coi" 34.067981360972176;
+	setAttr ".ow" 3.6212613053837246;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
-	setAttr ".tp" -type "double3" -0.15196564416968172 -0.096005827188456294 15.2492279181727 ;
+	setAttr ".tp" -type "double3" 8.7886349906451855 1.0871748924255371 29.31714030292644 ;
 	setAttr ".hc" -type "string" "viewSet -p %camera";
 	setAttr ".ai_translator" -type "string" "perspective";
 createNode transform -s -n "top";
@@ -85,333 +85,6 @@ createNode camera -s -n "sideShape" -p "side";
 	setAttr ".hc" -type "string" "viewSet -s %camera";
 	setAttr ".o" yes;
 	setAttr ".ai_translator" -type "string" "orthographic";
-createNode transform -n "blockout1";
-	rename -uid "E004CA76-4AAC-F393-2B8F-CAAE7EC77A67";
-createNode transform -n "floor" -p "blockout1";
-	rename -uid "657096CB-4419-76E7-EDCA-C6A08404A6EE";
-	setAttr ".v" no;
-createNode mesh -n "floorShape" -p "floor";
-	rename -uid "6063C70E-4296-5AF2-FB75-1B851F543A9D";
-	setAttr -k off ".v";
-	setAttr ".vir" yes;
-	setAttr ".vif" yes;
-	setAttr -s 5 ".gtag";
-	setAttr ".gtag[0].gtagnm" -type "string" "back";
-	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "e[3]";
-	setAttr ".gtag[1].gtagnm" -type "string" "front";
-	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "e[0]";
-	setAttr ".gtag[2].gtagnm" -type "string" "left";
-	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "e[1]";
-	setAttr ".gtag[3].gtagnm" -type "string" "right";
-	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "e[2]";
-	setAttr ".gtag[4].gtagnm" -type "string" "rim";
-	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "e[0:3]";
-	setAttr ".pv" -type "double2" 0.5 0 ;
-	setAttr ".uvst[0].uvsn" -type "string" "map1";
-	setAttr -s 4 ".uvst[0].uvsp[0:3]" -type "float2" 0 0 1 0 0 1 1 1;
-	setAttr ".cuvs" -type "string" "map1";
-	setAttr ".dcc" -type "string" "Ambient+Diffuse";
-	setAttr ".covm[0]"  0 1 1;
-	setAttr ".cdvm[0]"  0 1 1;
-	setAttr -s 4 ".vt[0:3]"  -14.53396702 0 52.53689575 14.53396702 0 52.53689575
-		 -14.53396702 0 -24.00018501282 14.53396702 0 -24.00018501282;
-	setAttr -s 4 ".ed[0:3]"  0 1 0 0 2 0 1 3 0 2 3 0;
-	setAttr -ch 4 ".fc[0]" -type "polyFaces" 
-		f 4 0 2 -4 -2
-		mu 0 4 0 1 3 2;
-	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
-	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
-	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
-	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "northwall1" -p "blockout1";
-	rename -uid "FECE892F-4D1E-FFBC-042A-29977DAB0D38";
-	setAttr ".rp" -type "double3" 0 1.7763568394002505e-15 -23.166072845458984 ;
-	setAttr ".sp" -type "double3" 0 1.0658141036401503e-14 -23.166072845458984 ;
-createNode mesh -n "northwallShape1" -p "northwall1";
-	rename -uid "E7E6C234-4134-91D2-C7C6-8184AB285E14";
-	setAttr -k off ".v";
-	setAttr ".vir" yes;
-	setAttr ".vif" yes;
-	setAttr -s 6 ".gtag";
-	setAttr ".gtag[0].gtagnm" -type "string" "back";
-	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
-	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
-	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
-	setAttr ".gtag[2].gtagnm" -type "string" "front";
-	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
-	setAttr ".gtag[3].gtagnm" -type "string" "left";
-	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
-	setAttr ".gtag[4].gtagnm" -type "string" "right";
-	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
-	setAttr ".gtag[5].gtagnm" -type "string" "top";
-	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
-	setAttr ".pv" -type "double2" 0.5 0.375 ;
-	setAttr ".uvst[0].uvsn" -type "string" "map1";
-	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.625 0 0.375
-		 0.25 0.625 0.25 0.375 0.5 0.625 0.5 0.375 0.75 0.625 0.75 0.375 1 0.625 1 0.875 0
-		 0.875 0.25 0.125 0 0.125 0.25;
-	setAttr ".cuvs" -type "string" "map1";
-	setAttr ".dcc" -type "string" "Ambient+Diffuse";
-	setAttr ".covm[0]"  0 1 1;
-	setAttr ".cdvm[0]"  0 1 1;
-	setAttr -s 8 ".vt[0:7]"  -3.98555255 0 -23.16607285 3.98555255 0 -23.16607285
-		 -3.98555255 16.7528286 -23.16607285 3.98555255 16.7528286 -23.16607285 -3.98555255 16.7528286 -23.90628433
-		 3.98555255 16.7528286 -23.90628433 -3.98555255 0 -23.90628433 3.98555255 0 -23.90628433;
-	setAttr -s 12 ".ed[0:11]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
-		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0;
-	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
-		f 4 0 5 -2 -5
-		mu 0 4 0 1 3 2
-		f 4 1 7 -3 -7
-		mu 0 4 2 3 5 4
-		f 4 2 9 -4 -9
-		mu 0 4 4 5 7 6
-		f 4 3 11 -1 -11
-		mu 0 4 6 7 9 8
-		f 4 -12 -10 -8 -6
-		mu 0 4 1 10 11 3
-		f 4 10 4 6 8
-		mu 0 4 12 0 2 13;
-	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
-	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
-	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
-	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "northwall2" -p "blockout1";
-	rename -uid "97B62551-4835-67B4-226F-BF8C2A7E5212";
-	setAttr ".rp" -type "double3" -3.9855525493621817 0 -23.166072845458984 ;
-	setAttr ".sp" -type "double3" -3.9855525493621817 0 -23.166072845458984 ;
-createNode transform -n "pCube3" -p "northwall2";
-	rename -uid "EE3007C5-46AC-C9A3-6023-DF9DCA07D010";
-	setAttr ".rp" -type "double3" -7.4626104773820972 8.3764143392673258 -21.183227373722499 ;
-	setAttr ".sp" -type "double3" -7.4626104773820972 8.3764143392673258 -21.183227373722499 ;
-createNode mesh -n "pCubeShape3" -p "pCube3";
-	rename -uid "FB7C4438-4E58-FEC6-6B22-E29DB9B268DF";
-	setAttr -k off ".v";
-	setAttr ".iog[0].og[0].gcl" -type "componentList" 1 "f[0:5]";
-	setAttr ".vir" yes;
-	setAttr ".vif" yes;
-	setAttr -s 6 ".gtag";
-	setAttr ".gtag[0].gtagnm" -type "string" "back";
-	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
-	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
-	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
-	setAttr ".gtag[2].gtagnm" -type "string" "front";
-	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
-	setAttr ".gtag[3].gtagnm" -type "string" "left";
-	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
-	setAttr ".gtag[4].gtagnm" -type "string" "right";
-	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
-	setAttr ".gtag[5].gtagnm" -type "string" "top";
-	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
-	setAttr ".pv" -type "double2" 0.25 0.375 ;
-	setAttr ".uvst[0].uvsn" -type "string" "map1";
-	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.625 0 0.625
-		 0.25 0.375 0.25 0.625 0.5 0.375 0.5 0.625 0.75 0.375 0.75 0.625 1 0.375 1 0.875 0
-		 0.875 0.25 0.125 0 0.125 0.25;
-	setAttr ".cuvs" -type "string" "map1";
-	setAttr ".dcc" -type "string" "Ambient+Diffuse";
-	setAttr ".covm[0]"  0 1 1;
-	setAttr ".cdvm[0]"  0 1 1;
-	setAttr -s 4 ".pt[4:7]" -type "float3"  -0.31564426 0 0.60634613 
-		0.42456889 0 -0.13386536 -0.31564426 0 0.60634613 0.42456889 0 -0.13386536;
-	setAttr -s 8 ".vt[0:7]"  -10.51509953 0 -18.5940361 -3.98555183 0 -23.16607285
-		 -10.51509953 16.75282669 -18.5940361 -3.98555183 16.75282669 -23.16607285 -10.93966866 16.75282669 -19.20038223
-		 -4.41012144 16.75282669 -23.77241898 -10.93966866 0 -19.20038223 -4.41012144 0 -23.77241898;
-	setAttr -s 12 ".ed[0:11]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
-		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0;
-	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
-		f 4 0 5 -2 -5
-		mu 0 4 0 1 2 3
-		f 4 1 7 -3 -7
-		mu 0 4 3 2 4 5
-		f 4 2 9 -4 -9
-		mu 0 4 5 4 6 7
-		f 4 3 11 -1 -11
-		mu 0 4 7 6 8 9
-		f 4 -12 -10 -8 -6
-		mu 0 4 1 10 11 2
-		f 4 10 4 6 8
-		mu 0 4 12 0 3 13;
-	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
-	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
-	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
-	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "norhtwall3" -p "blockout1";
-	rename -uid "AD878312-4803-9018-F86F-DEB0044FCAE6";
-	setAttr ".rp" -type "double3" -7.4626104773820972 8.3764143392673258 -21.183227373722499 ;
-	setAttr ".sp" -type "double3" -7.4626104773820972 8.3764143392673258 -21.183227373722499 ;
-createNode mesh -n "norhtwallShape3" -p "norhtwall3";
-	rename -uid "E1DA4D8B-4CC6-6261-09D1-A791B0AF6466";
-	setAttr -k off ".v";
-	setAttr ".iog[0].og[0].gcl" -type "componentList" 1 "f[0:5]";
-	setAttr ".vir" yes;
-	setAttr ".vif" yes;
-	setAttr -s 6 ".gtag";
-	setAttr ".gtag[0].gtagnm" -type "string" "back";
-	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
-	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
-	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
-	setAttr ".gtag[2].gtagnm" -type "string" "front";
-	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
-	setAttr ".gtag[3].gtagnm" -type "string" "left";
-	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
-	setAttr ".gtag[4].gtagnm" -type "string" "right";
-	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
-	setAttr ".gtag[5].gtagnm" -type "string" "top";
-	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
-	setAttr ".pv" -type "double2" 0.25 0.375 ;
-	setAttr ".uvst[0].uvsn" -type "string" "map1";
-	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.375 0.25
-		 0.625 0.25 0.625 0 0.375 0.5 0.625 0.5 0.375 0.75 0.625 0.75 0.375 1 0.625 1 0.875
-		 0.25 0.875 0 0.125 0 0.125 0.25;
-	setAttr ".cuvs" -type "string" "map1";
-	setAttr ".dcc" -type "string" "Ambient+Diffuse";
-	setAttr ".covm[0]"  0 1 1;
-	setAttr ".cdvm[0]"  0 1 1;
-	setAttr -s 4 ".pt[4:7]" -type "float3"  0.31564522 0 0.60634804 -0.42456746 
-		0 -0.13386536 0.31564522 0 0.60634804 -0.42456746 0 -0.13386536;
-	setAttr -s 8 ".vt[0:7]"  10.51509857 0 -18.5940361 3.98555088 0 -23.16607285
-		 10.51509857 16.75282669 -18.5940361 3.98555088 16.75282669 -23.16607285 10.93966866 16.75282669 -19.20038414
-		 4.41012001 16.75282669 -23.77241898 10.93966866 0 -19.20038414 4.41012001 0 -23.77241898;
-	setAttr -s 12 ".ed[0:11]"  0 1 0 1 3 0 2 3 0 0 2 0 3 5 0 4 5 0 2 4 0
-		 5 7 0 6 7 0 4 6 0 7 1 0 6 0 0;
-	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
-		f 4 3 2 -2 -1
-		mu 0 4 0 1 2 3
-		f 4 6 5 -5 -3
-		mu 0 4 1 4 5 2
-		f 4 9 8 -8 -6
-		mu 0 4 4 6 7 5
-		f 4 11 0 -11 -9
-		mu 0 4 6 8 9 7
-		f 4 1 4 7 10
-		mu 0 4 3 2 10 11
-		f 4 -10 -7 -4 -12
-		mu 0 4 12 13 1 0;
-	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
-	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
-	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
-	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "westwall" -p "blockout1";
-	rename -uid "0C0366EB-4262-99EE-0ADD-87ACBE68F709";
-	setAttr ".rp" -type "double3" -10.51509952545166 0 -18.594036102294922 ;
-	setAttr ".sp" -type "double3" -10.51509952545166 0 -18.594036102294922 ;
-createNode transform -n "pCube6" -p "westwall";
-	rename -uid "2A39BDC8-4E30-B666-446D-A48D4A808F54";
-	setAttr ".rp" -type "double3" -10.515099525451662 -1.7763568394002505e-15 -18.594036102294929 ;
-	setAttr ".sp" -type "double3" -10.515099525451662 -1.7763568394002505e-15 -18.594036102294929 ;
-createNode mesh -n "pCubeShape6" -p "pCube6";
-	rename -uid "9BCCD4F2-432F-911A-6561-52AC490BE307";
-	setAttr -k off ".v";
-	setAttr ".iog[0].og[0].gcl" -type "componentList" 1 "f[0:5]";
-	setAttr ".vir" yes;
-	setAttr ".vif" yes;
-	setAttr -s 6 ".gtag";
-	setAttr ".gtag[0].gtagnm" -type "string" "back";
-	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
-	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
-	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
-	setAttr ".gtag[2].gtagnm" -type "string" "front";
-	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
-	setAttr ".gtag[3].gtagnm" -type "string" "left";
-	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
-	setAttr ".gtag[4].gtagnm" -type "string" "right";
-	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
-	setAttr ".gtag[5].gtagnm" -type "string" "top";
-	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
-	setAttr ".pv" -type "double2" 0.5 0.375 ;
-	setAttr ".uvst[0].uvsn" -type "string" "map1";
-	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.625 0 0.625
-		 0.25 0.375 0.25 0.625 0.5 0.375 0.5 0.625 0.75 0.375 0.75 0.625 1 0.375 1 0.875 0
-		 0.875 0.25 0.125 0 0.125 0.25;
-	setAttr ".cuvs" -type "string" "map1";
-	setAttr ".dcc" -type "string" "Ambient+Diffuse";
-	setAttr ".covm[0]"  0 1 1;
-	setAttr ".cdvm[0]"  0 1 1;
-	setAttr -s 8 ".vt[0:7]"  -10.51509953 0 52.89060974 -10.51509953 0 -18.5940361
-		 -10.51509953 16.75282669 52.89060974 -10.51509953 16.75282669 -18.5940361 -11.25531292 16.75282669 52.89060974
-		 -11.25531292 16.75282669 -18.5940361 -11.25531292 0 52.89060974 -11.25531292 0 -18.5940361;
-	setAttr -s 12 ".ed[0:11]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
-		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0;
-	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
-		f 4 0 5 -2 -5
-		mu 0 4 0 1 2 3
-		f 4 1 7 -3 -7
-		mu 0 4 3 2 4 5
-		f 4 2 9 -4 -9
-		mu 0 4 5 4 6 7
-		f 4 3 11 -1 -11
-		mu 0 4 7 6 8 9
-		f 4 -12 -10 -8 -6
-		mu 0 4 1 10 11 2
-		f 4 10 4 6 8
-		mu 0 4 12 0 3 13;
-	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
-	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
-	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
-	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "eastwall" -p "blockout1";
-	rename -uid "A6D268B5-4A51-237A-6631-9087F98C8FE9";
-	setAttr ".rp" -type "double3" 10.515098571777347 -1.7763568394002505e-15 -18.594036102294918 ;
-	setAttr ".sp" -type "double3" 10.515098571777347 -1.7763568394002505e-15 -18.594036102294918 ;
-createNode mesh -n "eastwallShape" -p "eastwall";
-	rename -uid "FFE0D09C-44B6-9611-43F4-9C86C886ADEB";
-	setAttr -k off ".v";
-	setAttr ".iog[0].og[0].gcl" -type "componentList" 1 "f[0:5]";
-	setAttr ".vir" yes;
-	setAttr ".vif" yes;
-	setAttr -s 6 ".gtag";
-	setAttr ".gtag[0].gtagnm" -type "string" "back";
-	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
-	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
-	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
-	setAttr ".gtag[2].gtagnm" -type "string" "front";
-	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
-	setAttr ".gtag[3].gtagnm" -type "string" "left";
-	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
-	setAttr ".gtag[4].gtagnm" -type "string" "right";
-	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
-	setAttr ".gtag[5].gtagnm" -type "string" "top";
-	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
-	setAttr ".pv" -type "double2" 0.5 0.375 ;
-	setAttr ".uvst[0].uvsn" -type "string" "map1";
-	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.375 0.25
-		 0.625 0.25 0.625 0 0.375 0.5 0.625 0.5 0.375 0.75 0.625 0.75 0.375 1 0.625 1 0.875
-		 0.25 0.875 0 0.125 0 0.125 0.25;
-	setAttr ".cuvs" -type "string" "map1";
-	setAttr ".dcc" -type "string" "Ambient+Diffuse";
-	setAttr ".covm[0]"  0 1 1;
-	setAttr ".cdvm[0]"  0 1 1;
-	setAttr -s 8 ".vt[0:7]"  10.51509857 0 52.89060974 10.51509857 0 -18.5940361
-		 10.51509857 16.75282669 52.89060974 10.51509857 16.75282669 -18.5940361 11.25531387 16.75282669 52.89060974
-		 11.25531387 16.75282669 -18.5940361 11.25531387 0 52.89060974 11.25531387 0 -18.5940361;
-	setAttr -s 12 ".ed[0:11]"  0 1 0 1 3 0 2 3 0 0 2 0 3 5 0 4 5 0 2 4 0
-		 5 7 0 6 7 0 4 6 0 7 1 0 6 0 0;
-	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
-		f 4 3 2 -2 -1
-		mu 0 4 0 1 2 3
-		f 4 6 5 -5 -3
-		mu 0 4 1 4 5 2
-		f 4 9 8 -8 -6
-		mu 0 4 4 6 7 5
-		f 4 11 0 -11 -9
-		mu 0 4 6 8 9 7
-		f 4 1 4 7 10
-		mu 0 4 3 2 10 11
-		f 4 -10 -7 -4 -12
-		mu 0 4 12 13 1 0;
-	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
-	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
-	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
-	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "bookshelf1" -p "blockout1";
-	rename -uid "B6406EC5-423E-0CA8-34ED-11A33D403180";
-	setAttr ".rp" -type "double3" -10.51509952545166 0 -0.60333168506622314 ;
-	setAttr ".sp" -type "double3" -10.51509952545166 0 -0.60333168506622314 ;
-createNode transform -n "table1" -p "blockout1";
-	rename -uid "AC08B996-4C3D-07F8-94CC-25BE9AC521AD";
-	setAttr ".rp" -type "double3" -7.0907042549825912 0 30.837918743915573 ;
-	setAttr ".sp" -type "double3" -7.0907042549825912 0 30.837918743915573 ;
 createNode transform -n "bookshelf";
 	rename -uid "2D95D786-4BA8-0CE5-BA60-DBA28EEF1918";
 	setAttr ".t" -type "double3" 0.66718064130278076 0 0 ;
@@ -58127,6 +57800,489 @@ createNode mesh -n "flameShape1" -p "|chandelier|chandelierPieces3|chandelierPie
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "chains" -p "chandelier";
+	rename -uid "C03BE5BF-4DF6-EB05-85AA-B6AB769F45F2";
+createNode transform -n "chain1" -p "chains";
+	rename -uid "3AFA9F27-4F35-0115-4706-74A265E5BAB0";
+	setAttr ".rp" -type "double3" 3.5735563397309988e-09 14.86309814453125 7.5417089462280273 ;
+	setAttr ".sp" -type "double3" 3.5735563397309988e-09 14.86309814453125 7.5417089462280273 ;
+createNode mesh -n "chainShape1" -p "chain1";
+	rename -uid "7C09704A-4232-DE02-771F-13A8530AF9EC";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr -s 6 ".gtag";
+	setAttr ".gtag[0].gtagnm" -type "string" "back";
+	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
+	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
+	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
+	setAttr ".gtag[2].gtagnm" -type "string" "front";
+	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
+	setAttr ".gtag[3].gtagnm" -type "string" "left";
+	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
+	setAttr ".gtag[4].gtagnm" -type "string" "right";
+	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
+	setAttr ".gtag[5].gtagnm" -type "string" "top";
+	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.625 0 0.375
+		 0.25 0.625 0.25 0.375 0.5 0.625 0.5 0.375 0.75 0.625 0.75 0.375 1 0.625 1 0.875 0
+		 0.875 0.25 0.125 0 0.125 0.25;
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 8 ".vt[0:7]"  -0.012876983 10.96090698 9.3060627 0.012876962 10.96090698 9.3060627
+		 -0.012876983 14.86749458 7.88700533 0.012876962 14.86749458 7.88700533 -0.012876983 14.85870171 7.86279917
+		 0.012876962 14.85870171 7.86279917 -0.012876983 10.95211411 9.28185558 0.012876962 10.95211411 9.28185558;
+	setAttr -s 12 ".ed[0:11]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
+		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0;
+	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
+		f 4 0 5 -2 -5
+		mu 0 4 0 1 3 2
+		f 4 1 7 -3 -7
+		mu 0 4 2 3 5 4
+		f 4 2 9 -4 -9
+		mu 0 4 4 5 7 6
+		f 4 3 11 -1 -11
+		mu 0 4 6 7 9 8
+		f 4 -12 -10 -8 -6
+		mu 0 4 1 10 11 3
+		f 4 10 4 6 8
+		mu 0 4 12 0 2 13;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "chain2" -p "chains";
+	rename -uid "6B235430-4E39-4D1B-113F-B7B1A7BB3D83";
+	setAttr ".r" -type "double3" 0 45.000000000000007 0 ;
+	setAttr -av ".rx";
+	setAttr -av ".ry";
+	setAttr -av ".rz";
+	setAttr ".rp" -type "double3" 3.5735563397309988e-09 14.86309814453125 7.5417089462280273 ;
+	setAttr ".sp" -type "double3" 3.5735563397309988e-09 14.86309814453125 7.5417089462280273 ;
+createNode mesh -n "chainShape2" -p "chain2";
+	rename -uid "947713D9-41E1-F46A-0E71-CFA2458E5E7A";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr -s 6 ".gtag";
+	setAttr ".gtag[0].gtagnm" -type "string" "back";
+	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
+	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
+	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
+	setAttr ".gtag[2].gtagnm" -type "string" "front";
+	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
+	setAttr ".gtag[3].gtagnm" -type "string" "left";
+	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
+	setAttr ".gtag[4].gtagnm" -type "string" "right";
+	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
+	setAttr ".gtag[5].gtagnm" -type "string" "top";
+	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.625 0 0.375
+		 0.25 0.625 0.25 0.375 0.5 0.625 0.5 0.375 0.75 0.625 0.75 0.375 1 0.625 1 0.875 0
+		 0.875 0.25 0.125 0 0.125 0.25;
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 8 ".vt[0:7]"  -0.012876983 10.96090698 9.3060627 0.012876962 10.96090698 9.3060627
+		 -0.012876983 14.86749458 7.88700533 0.012876962 14.86749458 7.88700533 -0.012876983 14.85870171 7.86279917
+		 0.012876962 14.85870171 7.86279917 -0.012876983 10.95211411 9.28185558 0.012876962 10.95211411 9.28185558;
+	setAttr -s 12 ".ed[0:11]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
+		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0;
+	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
+		f 4 0 5 -2 -5
+		mu 0 4 0 1 3 2
+		f 4 1 7 -3 -7
+		mu 0 4 2 3 5 4
+		f 4 2 9 -4 -9
+		mu 0 4 4 5 7 6
+		f 4 3 11 -1 -11
+		mu 0 4 6 7 9 8
+		f 4 -12 -10 -8 -6
+		mu 0 4 1 10 11 3
+		f 4 10 4 6 8
+		mu 0 4 12 0 2 13;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "chain3" -p "chains";
+	rename -uid "FA0A7EF8-493A-D512-BB54-CF91E7F492F6";
+	setAttr ".t" -type "double3" -7.5417089426544717 0 7.5417089498015875 ;
+	setAttr ".r" -type "double3" 0 89.999999999999986 0 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1 1.0000000000000002 ;
+	setAttr ".rp" -type "double3" 3.5735563397309997e-09 14.86309814453125 7.5417089462280291 ;
+	setAttr ".rpt" -type "double3" 7.5417089426544743 0 -7.541708949801591 ;
+	setAttr ".sp" -type "double3" 3.5735563397309988e-09 14.86309814453125 7.5417089462280273 ;
+	setAttr ".spt" -type "double3" 8.2718061255302804e-25 0 1.7763568394002513e-15 ;
+createNode mesh -n "chainShape3" -p "chain3";
+	rename -uid "66B7C2EC-4FF8-5D78-9EBD-00957A7EF6CE";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr -s 6 ".gtag";
+	setAttr ".gtag[0].gtagnm" -type "string" "back";
+	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
+	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
+	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
+	setAttr ".gtag[2].gtagnm" -type "string" "front";
+	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
+	setAttr ".gtag[3].gtagnm" -type "string" "left";
+	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
+	setAttr ".gtag[4].gtagnm" -type "string" "right";
+	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
+	setAttr ".gtag[5].gtagnm" -type "string" "top";
+	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.625 0 0.375
+		 0.25 0.625 0.25 0.375 0.5 0.625 0.5 0.375 0.75 0.625 0.75 0.375 1 0.625 1 0.875 0
+		 0.875 0.25 0.125 0 0.125 0.25;
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 8 ".vt[0:7]"  -0.012876983 10.96090698 9.3060627 0.012876962 10.96090698 9.3060627
+		 -0.012876983 14.86749458 7.88700533 0.012876962 14.86749458 7.88700533 -0.012876983 14.85870171 7.86279917
+		 0.012876962 14.85870171 7.86279917 -0.012876983 10.95211411 9.28185558 0.012876962 10.95211411 9.28185558;
+	setAttr -s 12 ".ed[0:11]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
+		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0;
+	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
+		f 4 0 5 -2 -5
+		mu 0 4 0 1 3 2
+		f 4 1 7 -3 -7
+		mu 0 4 2 3 5 4
+		f 4 2 9 -4 -9
+		mu 0 4 4 5 7 6
+		f 4 3 11 -1 -11
+		mu 0 4 6 7 9 8
+		f 4 -12 -10 -8 -6
+		mu 0 4 1 10 11 3
+		f 4 10 4 6 8
+		mu 0 4 12 0 2 13;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "chain4" -p "chains";
+	rename -uid "E840B447-450B-8FFA-4E85-F0B21851600F";
+	setAttr ".t" -type "double3" -5.3327935315126478 0 12.874502486368003 ;
+	setAttr ".r" -type "double3" 0 135 0 ;
+	setAttr -av ".rx";
+	setAttr -av ".ry";
+	setAttr -av ".rz";
+	setAttr ".s" -type "double3" 1.0000000000000004 1 1.0000000000000004 ;
+	setAttr ".rp" -type "double3" 3.5735563397310005e-09 14.86309814453125 7.5417089462280309 ;
+	setAttr ".rpt" -type "double3" 5.3327935315126513 0 -12.874502486368012 ;
+	setAttr ".sp" -type "double3" 3.5735563397309988e-09 14.86309814453125 7.5417089462280273 ;
+	setAttr ".spt" -type "double3" 1.6543612251060568e-24 0 3.5527136788005041e-15 ;
+createNode mesh -n "chainShape4" -p "chain4";
+	rename -uid "4B669DE1-4299-CA03-4A23-9FB2E2EF8C21";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr -s 6 ".gtag";
+	setAttr ".gtag[0].gtagnm" -type "string" "back";
+	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
+	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
+	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
+	setAttr ".gtag[2].gtagnm" -type "string" "front";
+	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
+	setAttr ".gtag[3].gtagnm" -type "string" "left";
+	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
+	setAttr ".gtag[4].gtagnm" -type "string" "right";
+	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
+	setAttr ".gtag[5].gtagnm" -type "string" "top";
+	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.625 0 0.375
+		 0.25 0.625 0.25 0.375 0.5 0.625 0.5 0.375 0.75 0.625 0.75 0.375 1 0.625 1 0.875 0
+		 0.875 0.25 0.125 0 0.125 0.25;
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 8 ".vt[0:7]"  -0.012876983 10.96090698 9.3060627 0.012876962 10.96090698 9.3060627
+		 -0.012876983 14.86749458 7.88700533 0.012876962 14.86749458 7.88700533 -0.012876983 14.85870171 7.86279917
+		 0.012876962 14.85870171 7.86279917 -0.012876983 10.95211411 9.28185558 0.012876962 10.95211411 9.28185558;
+	setAttr -s 12 ".ed[0:11]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
+		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0;
+	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
+		f 4 0 5 -2 -5
+		mu 0 4 0 1 3 2
+		f 4 1 7 -3 -7
+		mu 0 4 2 3 5 4
+		f 4 2 9 -4 -9
+		mu 0 4 4 5 7 6
+		f 4 3 11 -1 -11
+		mu 0 4 6 7 9 8
+		f 4 -12 -10 -8 -6
+		mu 0 4 1 10 11 3
+		f 4 10 4 6 8
+		mu 0 4 12 0 2 13;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "chain5" -p "chains";
+	rename -uid "85B9428F-40F6-61EA-49B9-689DEA3CCB55";
+	setAttr ".t" -type "double3" 7.147117564443306e-09 0 15.083417892456055 ;
+	setAttr ".r" -type "double3" 0 180 0 ;
+	setAttr -av ".rx";
+	setAttr -av ".ry";
+	setAttr -av ".rz";
+	setAttr ".s" -type "double3" 1.0000000000000004 1 1.0000000000000004 ;
+	setAttr ".rp" -type "double3" 3.5735563397310005e-09 14.86309814453125 7.5417089462280309 ;
+	setAttr ".rpt" -type "double3" -7.1471117558690287e-09 0 -15.083417892456062 ;
+	setAttr ".sp" -type "double3" 3.5735563397309988e-09 14.86309814453125 7.5417089462280273 ;
+	setAttr ".spt" -type "double3" 1.6543612251060568e-24 0 3.5527136788005041e-15 ;
+createNode mesh -n "chainShape5" -p "chain5";
+	rename -uid "718AFD15-496E-8E33-B807-6D95692586BB";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr -s 6 ".gtag";
+	setAttr ".gtag[0].gtagnm" -type "string" "back";
+	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
+	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
+	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
+	setAttr ".gtag[2].gtagnm" -type "string" "front";
+	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
+	setAttr ".gtag[3].gtagnm" -type "string" "left";
+	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
+	setAttr ".gtag[4].gtagnm" -type "string" "right";
+	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
+	setAttr ".gtag[5].gtagnm" -type "string" "top";
+	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.625 0 0.375
+		 0.25 0.625 0.25 0.375 0.5 0.625 0.5 0.375 0.75 0.625 0.75 0.375 1 0.625 1 0.875 0
+		 0.875 0.25 0.125 0 0.125 0.25;
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 8 ".vt[0:7]"  -0.012876983 10.96090698 9.3060627 0.012876962 10.96090698 9.3060627
+		 -0.012876983 14.86749458 7.88700533 0.012876962 14.86749458 7.88700533 -0.012876983 14.85870171 7.86279917
+		 0.012876962 14.85870171 7.86279917 -0.012876983 10.95211411 9.28185558 0.012876962 10.95211411 9.28185558;
+	setAttr -s 12 ".ed[0:11]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
+		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0;
+	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
+		f 4 0 5 -2 -5
+		mu 0 4 0 1 3 2
+		f 4 1 7 -3 -7
+		mu 0 4 2 3 5 4
+		f 4 2 9 -4 -9
+		mu 0 4 4 5 7 6
+		f 4 3 11 -1 -11
+		mu 0 4 6 7 9 8
+		f 4 -12 -10 -8 -6
+		mu 0 4 1 10 11 3
+		f 4 10 4 6 8
+		mu 0 4 12 0 2 13;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "chain6" -p "chains";
+	rename -uid "F18C60E9-45C9-2B64-BF5B-B3BBBB85DB73";
+	setAttr ".t" -type "double3" 5.3327935437135405 0 12.874502481314229 ;
+	setAttr ".r" -type "double3" 0 225 0 ;
+	setAttr -av ".rx";
+	setAttr -av ".ry";
+	setAttr -av ".rz";
+	setAttr ".s" -type "double3" 1.0000000000000004 1 1.0000000000000004 ;
+	setAttr ".rp" -type "double3" 3.5735563397310005e-09 14.86309814453125 7.5417089462280309 ;
+	setAttr ".rpt" -type "double3" -5.3327935437135325 0 -12.874502481314236 ;
+	setAttr ".sp" -type "double3" 3.5735563397309988e-09 14.86309814453125 7.5417089462280273 ;
+	setAttr ".spt" -type "double3" 1.6543612251060568e-24 0 3.5527136788005041e-15 ;
+createNode mesh -n "chainShape6" -p "chain6";
+	rename -uid "84C794A7-4C69-2824-AD91-62B58D070BC4";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr -s 6 ".gtag";
+	setAttr ".gtag[0].gtagnm" -type "string" "back";
+	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
+	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
+	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
+	setAttr ".gtag[2].gtagnm" -type "string" "front";
+	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
+	setAttr ".gtag[3].gtagnm" -type "string" "left";
+	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
+	setAttr ".gtag[4].gtagnm" -type "string" "right";
+	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
+	setAttr ".gtag[5].gtagnm" -type "string" "top";
+	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.625 0 0.375
+		 0.25 0.625 0.25 0.375 0.5 0.625 0.5 0.375 0.75 0.625 0.75 0.375 1 0.625 1 0.875 0
+		 0.875 0.25 0.125 0 0.125 0.25;
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 8 ".vt[0:7]"  -0.012876983 10.96090698 9.3060627 0.012876962 10.96090698 9.3060627
+		 -0.012876983 14.86749458 7.88700533 0.012876962 14.86749458 7.88700533 -0.012876983 14.85870171 7.86279917
+		 0.012876962 14.85870171 7.86279917 -0.012876983 10.95211411 9.28185558 0.012876962 10.95211411 9.28185558;
+	setAttr -s 12 ".ed[0:11]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
+		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0;
+	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
+		f 4 0 5 -2 -5
+		mu 0 4 0 1 3 2
+		f 4 1 7 -3 -7
+		mu 0 4 2 3 5 4
+		f 4 2 9 -4 -9
+		mu 0 4 4 5 7 6
+		f 4 3 11 -1 -11
+		mu 0 4 6 7 9 8
+		f 4 -12 -10 -8 -6
+		mu 0 4 1 10 11 3
+		f 4 10 4 6 8
+		mu 0 4 12 0 2 13;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "chain7" -p "chains";
+	rename -uid "59AE265E-4A0C-BEB7-19DB-A1B8818F8420";
+	setAttr ".t" -type "double3" 7.5417089498015946 0 7.5417089426544637 ;
+	setAttr ".r" -type "double3" 0 -89.999999999999986 0 ;
+	setAttr -av ".rx";
+	setAttr -av ".ry";
+	setAttr -av ".rz";
+	setAttr ".s" -type "double3" 1.0000000000000004 1 1.0000000000000004 ;
+	setAttr ".rp" -type "double3" 3.5735563397310005e-09 14.86309814453125 7.5417089462280309 ;
+	setAttr ".rpt" -type "double3" -7.5417089498015892 0 -7.5417089426544797 ;
+	setAttr ".sp" -type "double3" 3.5735563397309988e-09 14.86309814453125 7.5417089462280273 ;
+	setAttr ".spt" -type "double3" 1.6543612251060568e-24 0 3.5527136788005041e-15 ;
+createNode mesh -n "chainShape7" -p "chain7";
+	rename -uid "3AD674EF-42D1-F70C-B6A1-A3853E911211";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr -s 6 ".gtag";
+	setAttr ".gtag[0].gtagnm" -type "string" "back";
+	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
+	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
+	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
+	setAttr ".gtag[2].gtagnm" -type "string" "front";
+	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
+	setAttr ".gtag[3].gtagnm" -type "string" "left";
+	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
+	setAttr ".gtag[4].gtagnm" -type "string" "right";
+	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
+	setAttr ".gtag[5].gtagnm" -type "string" "top";
+	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.625 0 0.375
+		 0.25 0.625 0.25 0.375 0.5 0.625 0.5 0.375 0.75 0.625 0.75 0.375 1 0.625 1 0.875 0
+		 0.875 0.25 0.125 0 0.125 0.25;
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 8 ".vt[0:7]"  -0.012876983 10.96090698 9.3060627 0.012876962 10.96090698 9.3060627
+		 -0.012876983 14.86749458 7.88700533 0.012876962 14.86749458 7.88700533 -0.012876983 14.85870171 7.86279917
+		 0.012876962 14.85870171 7.86279917 -0.012876983 10.95211411 9.28185558 0.012876962 10.95211411 9.28185558;
+	setAttr -s 12 ".ed[0:11]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
+		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0;
+	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
+		f 4 0 5 -2 -5
+		mu 0 4 0 1 3 2
+		f 4 1 7 -3 -7
+		mu 0 4 2 3 5 4
+		f 4 2 9 -4 -9
+		mu 0 4 4 5 7 6
+		f 4 3 11 -1 -11
+		mu 0 4 6 7 9 8
+		f 4 -12 -10 -8 -6
+		mu 0 4 1 10 11 3
+		f 4 10 4 6 8
+		mu 0 4 12 0 2 13;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "chain8" -p "chains";
+	rename -uid "45EFFE31-43F6-3EA4-4E36-73A105D1891C";
+	setAttr ".t" -type "double3" 5.3327935386597671 0 2.2089154060880327 ;
+	setAttr ".r" -type "double3" 0 -44.999999999999993 0 ;
+	setAttr ".s" -type "double3" 1.0000000000000007 1 1.0000000000000007 ;
+	setAttr ".rp" -type "double3" 3.5735563397310013e-09 14.86309814453125 7.5417089462280327 ;
+	setAttr ".rpt" -type "double3" -5.3327935386597645 0 -2.2089154060880545 ;
+	setAttr ".sp" -type "double3" 3.5735563397309988e-09 14.86309814453125 7.5417089462280273 ;
+	setAttr ".spt" -type "double3" 2.481541837659086e-24 0 5.3290705182007577e-15 ;
+createNode mesh -n "chainShape8" -p "chain8";
+	rename -uid "3E44ACDF-45D5-CC92-3364-10B9B2950B3A";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr -s 6 ".gtag";
+	setAttr ".gtag[0].gtagnm" -type "string" "back";
+	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[2]";
+	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
+	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "f[3]";
+	setAttr ".gtag[2].gtagnm" -type "string" "front";
+	setAttr ".gtag[2].gtagcmp" -type "componentList" 1 "f[0]";
+	setAttr ".gtag[3].gtagnm" -type "string" "left";
+	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "f[5]";
+	setAttr ".gtag[4].gtagnm" -type "string" "right";
+	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
+	setAttr ".gtag[5].gtagnm" -type "string" "top";
+	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.375 0 0.625 0 0.375
+		 0.25 0.625 0.25 0.375 0.5 0.625 0.5 0.375 0.75 0.625 0.75 0.375 1 0.625 1 0.875 0
+		 0.875 0.25 0.125 0 0.125 0.25;
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 8 ".vt[0:7]"  -0.012876983 10.96090698 9.3060627 0.012876962 10.96090698 9.3060627
+		 -0.012876983 14.86749458 7.88700533 0.012876962 14.86749458 7.88700533 -0.012876983 14.85870171 7.86279917
+		 0.012876962 14.85870171 7.86279917 -0.012876983 10.95211411 9.28185558 0.012876962 10.95211411 9.28185558;
+	setAttr -s 12 ".ed[0:11]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
+		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0;
+	setAttr -s 6 -ch 24 ".fc[0:5]" -type "polyFaces" 
+		f 4 0 5 -2 -5
+		mu 0 4 0 1 3 2
+		f 4 1 7 -3 -7
+		mu 0 4 2 3 5 4
+		f 4 2 9 -4 -9
+		mu 0 4 4 5 7 6
+		f 4 3 11 -1 -11
+		mu 0 4 6 7 9 8
+		f 4 -12 -10 -8 -6
+		mu 0 4 1 10 11 3
+		f 4 10 4 6 8
+		mu 0 4 12 0 2 13;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "chainMain" -p "chains";
+	rename -uid "B731C8F2-4927-D8C2-26A1-3EA8F151195A";
+	setAttr ".t" -type "double3" 3.5735563397309988e-09 15.36309814453125 7.5417089462280273 ;
+	setAttr ".s" -type "double3" 0.035222683063861594 5.7200060480745138 0.035222683063861594 ;
+	setAttr ".rp" -type "double3" 0 -0.5 0 ;
+	setAttr ".sp" -type "double3" 0 -0.5 0 ;
+createNode mesh -n "chainMainShape" -p "chainMain";
+	rename -uid "FC5A4B26-482E-38E0-A516-7B8B9E437D53";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr ".pv" -type "double2" 0.5 0.375 ;
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 4 ".pt[2:5]" -type "float3"  0 -0.66962785 0 0 -0.66962785 
+		0 0 -0.66962785 0 0 -0.66962785 0;
 createNode transform -n "desk";
 	rename -uid "11FA4DBC-4B92-0EFD-5329-4EB76C6CAD0B";
 	setAttr ".t" -type "double3" -5.1102420090798049 -0.058690858062926253 28.790816258559271 ;
@@ -296874,15 +297030,9 @@ createNode mesh -n "bookCoverShape" -p "|books|book18|bookCover";
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "aiSkyDomeLight1";
-	rename -uid "5C7AAB23-4ABC-DE6F-F6EF-9C86D1F4C1BA";
-createNode aiSkyDomeLight -n "aiSkyDomeLightShape1" -p "aiSkyDomeLight1";
-	rename -uid "65A24130-41D8-999A-685D-ECA94F00702B";
-	setAttr -k off ".v";
-	setAttr ".ai_exposure" 1.5267175436019897;
-	setAttr ".ai_use_color_temperature" yes;
-	setAttr ".ai_color_temperature" 5900;
-createNode transform -n "floorPlanks";
+createNode transform -n "floor";
+	rename -uid "721E9897-4088-606C-BADB-75864DE6E460";
+createNode transform -n "floorPlanks" -p "floor";
 	rename -uid "34FEF126-4AA8-480A-A5C7-2AAB6320ECBC";
 	setAttr ".t" -type "double3" 0 0 -21.157510746724174 ;
 	setAttr ".rp" -type "double3" 0 0 -2.238922119140625 ;
@@ -296891,11 +297041,11 @@ createNode transform -n "floorPlankFull" -p "floorPlanks";
 	rename -uid "E2548320-49E1-7458-902E-5CA9BC7EF2CD";
 	setAttr ".rp" -type "double3" -2.9383678436279297 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".sp" -type "double3" -2.9383678436279297 -0.096005827188491821 32.190804481506348 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull";
 	rename -uid "CB5BACD5-4489-1A49-D169-F2B8BCE8FE3A";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull|floorPlank";
 	rename -uid "C6BC3226-4264-505D-70E7-24A651A7F33B";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -297014,7 +297164,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull|floorPlank"
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull|floorPlank";
 	rename -uid "587A17D1-4D5B-706F-F935-238F1C65F22A";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -297071,11 +297221,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull";
 	rename -uid "50261EBC-4815-FA78-FA0A-95A1D5D2594B";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull|floorPlank1";
 	rename -uid "53EC6FAB-4694-2DDB-E6F8-26A819D2571A";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -297194,7 +297344,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull|floorPlank
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull|floorPlank1";
 	rename -uid "3CBCCEAE-4C2A-16B4-3EF0-81A29273594D";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -297256,11 +297406,11 @@ createNode transform -n "floorPlankFull1" -p "floorPlanks";
 	setAttr ".t" -type "double3" 6.4896201242461045 0 -1.0931531266672891 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull1";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull1";
 	rename -uid "A30B55C1-488F-8EB1-B35B-FD823D26B813";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull1|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull1|floorPlank";
 	rename -uid "F0FFA288-4CB6-72A1-94B3-5694998AAD32";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -297379,7 +297529,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull1|floorPlank
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull1|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull1|floorPlank";
 	rename -uid "047C7C57-4898-1386-61AD-6490E35E7902";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -297436,13 +297586,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull1|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull1";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull1";
 	rename -uid "77C6BEA7-4829-89AD-C207-0AB9C860B389";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 -1.0658141036401503e-14 -3.694822225952521e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull1|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull1|floorPlank1";
 	rename -uid "9DDC74CF-48FA-BD98-8582-E58460AD6F26";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -297561,7 +297711,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull1|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull1|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull1|floorPlank1";
 	rename -uid "EE747856-4140-FC4F-9C5E-F3B2215107DE";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -297623,13 +297773,13 @@ createNode transform -n "floorPlankFull2" -p "floorPlanks";
 	setAttr ".t" -type "double3" 4.668999069932557 0 -2.1861531266672891 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull2";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull2";
 	rename -uid "5FFDA928-4E44-3084-D05C-4CA8BD536BE8";
 	setAttr ".r" -type "double3" 180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 1.2789769243681803e-13 -7.3896444519050419e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull2|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull2|floorPlank";
 	rename -uid "445332DD-4749-D752-D663-24A12CC982B8";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -297748,7 +297898,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull2|floorPlank
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull2|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull2|floorPlank";
 	rename -uid "2F6F03A6-4487-87C2-DFFA-3184309B0045";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -297805,11 +297955,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull2|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull2";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull2";
 	rename -uid "59A46F1E-436A-0597-7151-34B2C6D62A52";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull2|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull2|floorPlank1";
 	rename -uid "5DE46EB4-49CC-FDDE-6FF7-AB83147F4C9F";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -297928,7 +298078,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull2|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull2|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull2|floorPlank1";
 	rename -uid "8C214536-418F-2A5E-3DB6-0390EE0D755B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -297990,11 +298140,11 @@ createNode transform -n "floorPlankFull3" -p "floorPlanks";
 	setAttr ".t" -type "double3" -1.3879185465602069 0 -3.2791531266672891 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull3";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull3";
 	rename -uid "D58007CA-4B18-0DA4-E953-A5B5DE668F7E";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull3|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull3|floorPlank";
 	rename -uid "954319F5-4CBB-0966-4D18-EBA44EBA7ABC";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -298113,7 +298263,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull3|floorPlank
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull3|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull3|floorPlank";
 	rename -uid "305172A0-473C-C29F-B96F-94961490CF24";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -298170,11 +298320,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull3|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull3";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull3";
 	rename -uid "3A018DB8-493D-E88F-916E-5E853B440F92";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull3|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull3|floorPlank1";
 	rename -uid "09147206-4B4D-5D8A-ABD6-DD85E47FD88A";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -298293,7 +298443,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull3|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull3|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull3|floorPlank1";
 	rename -uid "0C8BC61F-4464-375D-3FEA-26B5A244F7D2";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -298355,11 +298505,11 @@ createNode transform -n "floorPlankFull4" -p "floorPlanks";
 	setAttr ".t" -type "double3" 6.9607229454767028 0 -4.3721531266672891 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull4";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull4";
 	rename -uid "F150301E-4DA8-47EE-77C8-2B85E88E931A";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull4|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull4|floorPlank";
 	rename -uid "4B84CA2F-40DD-593D-0126-C8AAA14BCCBF";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -298478,7 +298628,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull4|floorPlank
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull4|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull4|floorPlank";
 	rename -uid "0264C6FA-40A4-EA4F-601D-DB9EFB031F61";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -298535,11 +298685,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull4|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull4";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull4";
 	rename -uid "258A3CA0-4BAC-0975-5787-A2A9204D109F";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull4|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull4|floorPlank1";
 	rename -uid "ACC9B383-4C33-2674-9AD9-F78E6DD5097E";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -298658,7 +298808,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull4|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull4|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull4|floorPlank1";
 	rename -uid "3251922E-40D7-DEAD-AA11-D7943238C0AF";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -298720,11 +298870,11 @@ createNode transform -n "floorPlankFull5" -p "floorPlanks";
 	setAttr ".t" -type "double3" 2.7201110922828917 0 -5.465153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull5";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull5";
 	rename -uid "4FD4F89F-4A6F-94E1-2AC4-90BB355373DD";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull5|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull5|floorPlank";
 	rename -uid "F3BA2DA3-45A8-4D59-20BE-B6AF7ECF3CF6";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -298843,7 +298993,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull5|floorPlank
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull5|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull5|floorPlank";
 	rename -uid "37A144E3-4138-96C2-825F-BA8DF588309F";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -298900,11 +299050,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull5|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull5";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull5";
 	rename -uid "E36219A4-4A23-695E-D18B-1B9E10699B8A";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull5|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull5|floorPlank1";
 	rename -uid "EBCC2953-43DE-C795-B90D-3EAEE2F7E10E";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -299023,7 +299173,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull5|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull5|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull5|floorPlank1";
 	rename -uid "4C4EA8C0-4CDF-680B-8613-839FDF49FC1C";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -299085,11 +299235,11 @@ createNode transform -n "floorPlankFull6" -p "floorPlanks";
 	setAttr ".t" -type "double3" 4.1232992271861004 0 -6.558153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull6";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull6";
 	rename -uid "57907729-4E78-C697-C4CA-BB8F6A19E092";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull6|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull6|floorPlank";
 	rename -uid "78A8885F-4E01-B88A-8848-35A16066353B";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -299208,7 +299358,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull6|floorPlank
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull6|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull6|floorPlank";
 	rename -uid "9F04BAEE-4080-DD28-AF19-37AB9D4A4217";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -299265,13 +299415,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull6|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull6";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull6";
 	rename -uid "889EC486-49C3-9A85-7990-22ACAC198C42";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 -1.4210854715202004e-14 -2.5579538487363607e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull6|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull6|floorPlank1";
 	rename -uid "88F4ED26-48A2-4E09-C013-51A8473BB860";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -299390,7 +299540,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull6|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull6|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull6|floorPlank1";
 	rename -uid "86700D57-46F0-29A5-1332-528C367FD6FE";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -299452,11 +299602,11 @@ createNode transform -n "floorPlankFull7" -p "floorPlanks";
 	setAttr ".t" -type "double3" 0.30220750704453359 0 -7.651153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull7";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull7";
 	rename -uid "1425ACDA-4165-530E-C043-4B98E7482284";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull7|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull7|floorPlank";
 	rename -uid "3ECB13D7-4C3F-D72E-D2A0-169C89A448DF";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -299575,7 +299725,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull7|floorPlank
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull7|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull7|floorPlank";
 	rename -uid "0459E638-4896-F925-7B8C-19AD1666020A";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -299632,11 +299782,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull7|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull7";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull7";
 	rename -uid "3116BEB6-4EC3-3429-E0AF-6FB066C611B3";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull7|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull7|floorPlank1";
 	rename -uid "86917AF5-484A-6927-4192-8C8E05AAA8BA";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -299755,7 +299905,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull7|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull7|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull7|floorPlank1";
 	rename -uid "4847519B-4176-2036-6D50-81B697C4B7E8";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -299817,11 +299967,11 @@ createNode transform -n "floorPlankFull8" -p "floorPlanks";
 	setAttr ".t" -type "double3" 3.7782577865176776 0 -8.7441531266672889 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull8";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull8";
 	rename -uid "8336FE5C-48F6-8CCC-FE4C-86A83C586173";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull8|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull8|floorPlank";
 	rename -uid "CBAEA646-45E5-3986-7C75-A1964FFA26AB";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -299940,7 +300090,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull8|floorPlank
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull8|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull8|floorPlank";
 	rename -uid "6434BCE7-4DB6-F269-F781-EF9329B0BBAE";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -299997,11 +300147,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull8|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull8";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull8";
 	rename -uid "625E34DF-40B0-ADC2-5803-959FD31CD255";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull8|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull8|floorPlank1";
 	rename -uid "2F456C46-4C09-DE1A-E85F-D2B97D31FE13";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -300120,7 +300270,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull8|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull8|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull8|floorPlank1";
 	rename -uid "69B70997-4A9C-CB64-99B5-86B48F907ADC";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -300182,11 +300332,11 @@ createNode transform -n "floorPlankFull9" -p "floorPlanks";
 	setAttr ".t" -type "double3" 1.1923539842405644 0 -9.8371531266672889 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull9";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull9";
 	rename -uid "5063E30A-4132-1D87-63A8-A7B78CDC81B4";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull9|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull9|floorPlank";
 	rename -uid "3BAB0FD6-40FF-71BE-4803-9B82087E4E59";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -300305,7 +300455,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull9|floorPlank
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull9|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull9|floorPlank";
 	rename -uid "5AAB4481-4FE3-22C1-9CDE-D5922F2B98EB";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -300362,11 +300512,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull9|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull9";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull9";
 	rename -uid "56CD889E-46D2-FFC7-D8D5-63AFB18CA41F";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull9|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull9|floorPlank1";
 	rename -uid "82893D96-460D-E01F-62D1-6AB1E0843509";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -300485,7 +300635,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull9|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull9|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull9|floorPlank1";
 	rename -uid "15800DFF-49A9-2EF5-6C18-CD89C880137B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -300547,13 +300697,13 @@ createNode transform -n "floorPlankFull10" -p "floorPlanks";
 	setAttr ".t" -type "double3" -1.142646441599549 0 -10.930153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull10";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull10";
 	rename -uid "24338E07-47C0-AF1E-0AC7-5989F7EB7D5F";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 -8.8817841970012523e-15 -8.5265128291212022e-14 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull10|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull10|floorPlank";
 	rename -uid "6BD5AF41-4BF6-B4C6-8F25-14B8A752020F";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -300672,7 +300822,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull10|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull10|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull10|floorPlank";
 	rename -uid "8CB9E528-4936-A5E0-617B-9EA9DA167D74";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -300729,11 +300879,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull10|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull10";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull10";
 	rename -uid "C3599714-4474-2120-79A1-71BE06F008B4";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull10|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull10|floorPlank1";
 	rename -uid "080BD22C-489F-6CB8-F79F-5B841DAC82D4";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -300852,7 +301002,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull10|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull10|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull10|floorPlank1";
 	rename -uid "4D68DD6E-4602-FF1B-5178-D18E32A02513";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -300914,11 +301064,11 @@ createNode transform -n "floorPlankFull11" -p "floorPlanks";
 	setAttr ".t" -type "double3" 5.3328876777956378 0 -12.023153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull11";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull11";
 	rename -uid "76F51171-48ED-95E5-88EE-429A0E6B46B9";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull11|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull11|floorPlank";
 	rename -uid "A9068B70-407D-A832-7FA8-AFAA434D30A6";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -301037,7 +301187,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull11|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull11|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull11|floorPlank";
 	rename -uid "10D8D048-4DFB-C863-C558-DDB948339526";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -301094,13 +301244,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull11|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull11";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull11";
 	rename -uid "AFCDD70B-42EF-CEFC-FD39-529DDC800614";
 	setAttr ".r" -type "double3" 180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 5.5067062021407764e-14 -3.694822225952521e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull11|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull11|floorPlank1";
 	rename -uid "D1F635C6-44C5-05AD-C013-7B871B7F9D52";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -301219,7 +301369,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull11|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull11|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull11|floorPlank1";
 	rename -uid "3F33A368-4973-7E67-88EA-6AB3ADD4AAB2";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -301281,13 +301431,13 @@ createNode transform -n "floorPlankFull12" -p "floorPlanks";
 	setAttr ".t" -type "double3" 6.1354960535238412 0 -13.116153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull12";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull12";
 	rename -uid "A2C62F59-4F73-2CEA-FC2C-CC808384F4C0";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 -5.6843418860808015e-14 -1.9895196601282805e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull12|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull12|floorPlank";
 	rename -uid "614320CA-431F-D4A8-6EA5-A5BF35806677";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -301406,7 +301556,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull12|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull12|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull12|floorPlank";
 	rename -uid "57794CC5-45D5-BA82-320F-1DA799F977A5";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -301463,11 +301613,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull12|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull12";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull12";
 	rename -uid "59ECA459-4F6E-0A21-0C56-BBB32971588B";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull12|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull12|floorPlank1";
 	rename -uid "80BB9F53-4332-FA7D-A7DB-E887FF888C77";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -301586,7 +301736,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull12|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull12|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull12|floorPlank1";
 	rename -uid "A5DAA1EB-4756-63E8-737A-C1A7E7308488";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -301648,11 +301798,11 @@ createNode transform -n "floorPlankFull13" -p "floorPlanks";
 	setAttr ".t" -type "double3" 2.9679012749924132 0 -14.209153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull13";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull13";
 	rename -uid "73C6302F-4591-D8A7-A555-E696008BD862";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull13|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull13|floorPlank";
 	rename -uid "A715C194-4AA3-67AB-4472-81A6A84F7D69";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -301771,7 +301921,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull13|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull13|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull13|floorPlank";
 	rename -uid "1D1FF772-42AD-170D-FD15-0D913EF1D1FF";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -301828,11 +301978,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull13|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull13";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull13";
 	rename -uid "920EE8B5-49D2-0967-B58E-CBA70A72D01E";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull13|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull13|floorPlank1";
 	rename -uid "BA41E659-4346-7078-8BE9-C38032054D99";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -301951,7 +302101,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull13|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull13|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull13|floorPlank1";
 	rename -uid "A63F9913-436E-FAB8-0A33-6081941C5E36";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -302013,11 +302163,11 @@ createNode transform -n "floorPlankFull14" -p "floorPlanks";
 	setAttr ".t" -type "double3" 4.8692912112127908 0 -15.302153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull14";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull14";
 	rename -uid "F84B6894-479D-046A-061E-0998B57C8F94";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull14|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull14|floorPlank";
 	rename -uid "D9CEE2AD-4A9D-511D-1636-928254C90000";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -302136,7 +302286,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull14|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull14|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull14|floorPlank";
 	rename -uid "A92FE32C-4356-428F-2BFC-79AD0ED2BD1D";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -302193,11 +302343,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull14|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull14";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull14";
 	rename -uid "D19C12C2-47CA-107C-4CF6-7CB6F64EDBDC";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull14|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull14|floorPlank1";
 	rename -uid "7CE3DD21-4EE5-E5E4-5506-FD80570B01A7";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -302316,7 +302466,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull14|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull14|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull14|floorPlank1";
 	rename -uid "5CD29444-4BC0-D69A-BBF8-58B8090146F8";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -302378,11 +302528,11 @@ createNode transform -n "floorPlankFull15" -p "floorPlanks";
 	setAttr ".t" -type "double3" 6.8543933655721476 0 -16.395153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull15";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull15";
 	rename -uid "03172C66-40E3-936C-2954-4DB64ECFC478";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull15|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull15|floorPlank";
 	rename -uid "03BBA4F7-4BB7-819E-A2DC-668AAF58EDAB";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -302501,7 +302651,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull15|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull15|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull15|floorPlank";
 	rename -uid "CE470CF9-4FA0-2EDB-D89F-BDABAF7253D7";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -302558,11 +302708,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull15|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull15";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull15";
 	rename -uid "8D7B9EBD-4A04-F876-7916-23A7F2F467B2";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull15|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull15|floorPlank1";
 	rename -uid "C09EB5FE-4C0B-6973-42FE-D98DA82EE0C8";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -302681,7 +302831,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull15|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull15|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull15|floorPlank1";
 	rename -uid "5E65FA35-436D-BFDB-D99C-5FAFDCFA337A";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -302743,11 +302893,11 @@ createNode transform -n "floorPlankFull16" -p "floorPlanks";
 	setAttr ".t" -type "double3" 6.4896201242461045 0 -17.488153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull16";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull16";
 	rename -uid "276097AC-443C-24A8-7CCC-61826A4D6FFF";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull16|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull16|floorPlank";
 	rename -uid "D6D620AC-48E1-8004-1742-88951574C513";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -302866,7 +303016,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull16|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull16|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull16|floorPlank";
 	rename -uid "DA070725-4709-5D66-1476-6AAB3BF1A78E";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -302923,13 +303073,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull16|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull16";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull16";
 	rename -uid "32EE9CAA-4E95-CBA1-EB82-D78223865A11";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 -3.5527136788005009e-14 -4.5474735088646412e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull16|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull16|floorPlank1";
 	rename -uid "ADC9C3B1-4DB1-6FF0-2266-B0B64C9EBCF9";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -303048,7 +303198,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull16|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull16|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull16|floorPlank1";
 	rename -uid "A1C67C38-44C0-D381-230D-C8A36E2B42F8";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -303110,13 +303260,13 @@ createNode transform -n "floorPlankFull17" -p "floorPlanks";
 	setAttr ".t" -type "double3" 1.3742516925311907 0 -18.581153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull17";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull17";
 	rename -uid "1FEF8B7F-4138-D70A-F0A1-1684C23D5AF5";
 	setAttr ".r" -type "double3" 180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 5.6843418860808015e-14 -3.694822225952521e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull17|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull17|floorPlank";
 	rename -uid "7CF92143-46F1-C3B6-C432-AEBBC7C98C0B";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -303235,7 +303385,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull17|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull17|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull17|floorPlank";
 	rename -uid "0A4DD50C-4911-5BFC-B403-E4A67051142D";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -303292,11 +303442,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull17|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull17";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull17";
 	rename -uid "2055103B-4BBA-D3FC-6507-B98227C92C18";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull17|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull17|floorPlank1";
 	rename -uid "68A6E556-4494-2ADD-DC26-0F91A8487A23";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -303415,7 +303565,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull17|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull17|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull17|floorPlank1";
 	rename -uid "9BE731C5-47DD-0AA9-2F85-E9AB59F3E0C3";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -303477,11 +303627,11 @@ createNode transform -n "floorPlankFull18" -p "floorPlanks";
 	setAttr ".t" -type "double3" 2.0522557976225242 0 -19.674153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull18";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull18";
 	rename -uid "F2543CC0-4FB8-CFAE-2555-53A2673AD2CE";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull18|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull18|floorPlank";
 	rename -uid "6DA7E972-497C-3158-9937-E3A20E1C2340";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -303600,7 +303750,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull18|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull18|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull18|floorPlank";
 	rename -uid "450077AE-4A3D-4A99-87D2-5B9011AFCD18";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -303657,11 +303807,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull18|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull18";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull18";
 	rename -uid "CD95EAF0-4880-314D-EBB7-A984C72316C9";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull18|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull18|floorPlank1";
 	rename -uid "604CB854-4F4F-603A-F863-AE8875DB00A7";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -303780,7 +303930,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull18|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull18|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull18|floorPlank1";
 	rename -uid "C65FEF43-43C6-5862-F801-9CA3C38E0A83";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -303842,11 +303992,11 @@ createNode transform -n "floorPlankFull19" -p "floorPlanks";
 	setAttr ".t" -type "double3" 4.3309254209975645 0 -20.767153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull19";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull19";
 	rename -uid "A8001DB2-43D2-F10D-F11B-49A6CA21742F";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull19|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull19|floorPlank";
 	rename -uid "4BCC1CE3-4172-CC25-4691-B8B9465F5367";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -303965,7 +304115,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull19|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull19|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull19|floorPlank";
 	rename -uid "7567C3C5-438B-EE38-AD99-1CBF600291FC";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -304022,11 +304172,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull19|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull19";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull19";
 	rename -uid "D89EF6A5-4692-A6B0-119E-02A5D47E15C5";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull19|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull19|floorPlank1";
 	rename -uid "FD3D1786-4AA6-5059-F562-91A7E5C68FB6";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -304145,7 +304295,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull19|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull19|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull19|floorPlank1";
 	rename -uid "1C3D7AFD-4818-16CA-102A-B798A3C5F5D0";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -304207,13 +304357,13 @@ createNode transform -n "floorPlankFull20" -p "floorPlanks";
 	setAttr ".t" -type "double3" 6.7294942275351488 0 -21.860153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull20";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull20";
 	rename -uid "0F2A4176-4964-C53E-7C7D-0491B144D977";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 -3.0198066269804258e-14 -2.2737367544323206e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull20|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull20|floorPlank";
 	rename -uid "2E7F0442-47C6-69E5-3D61-F8B550350587";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -304332,7 +304482,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull20|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull20|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull20|floorPlank";
 	rename -uid "AE8D03CC-4A02-0D3B-065E-9D8C02A3B0DB";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -304389,11 +304539,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull20|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull20";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull20";
 	rename -uid "40CBD4B9-45AE-3EB1-2E7E-28A6C87F4601";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull20|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull20|floorPlank1";
 	rename -uid "E90B6BD6-44FB-D556-325D-90AF261F75B4";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -304512,7 +304662,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull20|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull20|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull20|floorPlank1";
 	rename -uid "B4BAF72E-472C-81A9-9E05-69BA4B342B7A";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -304574,11 +304724,11 @@ createNode transform -n "floorPlankFull21" -p "floorPlanks";
 	setAttr ".t" -type "double3" 3.5289025888566568 0 -22.953153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull21";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull21";
 	rename -uid "6045A1AB-44FF-93AD-485F-18A6B5BDB0D3";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull21|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull21|floorPlank";
 	rename -uid "9B2A7711-4502-D31E-67BF-94965FF9BC7F";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -304697,7 +304847,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull21|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull21|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull21|floorPlank";
 	rename -uid "DA3C09DB-4237-3309-3F84-8F8D11BD1968";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -304754,11 +304904,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull21|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull21";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull21";
 	rename -uid "508A4F21-4A43-6D84-F129-B5A407CAB4A9";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull21|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull21|floorPlank1";
 	rename -uid "A3A80BD1-447D-38F3-6236-D695F7FF7866";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -304877,7 +305027,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull21|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull21|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull21|floorPlank1";
 	rename -uid "F5ECB49A-40EF-A03B-6455-76948C783417";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -304939,13 +305089,13 @@ createNode transform -n "floorPlankFull22" -p "floorPlanks";
 	setAttr ".t" -type "double3" 5.6436488016962958 0 -24.046153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull22";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull22";
 	rename -uid "959B836F-4224-2619-0F18-82B71D3545A1";
 	setAttr ".r" -type "double3" 180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 8.1712414612411521e-14 -4.5474735088646412e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull22|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull22|floorPlank";
 	rename -uid "3E822F6A-493F-1846-F0AD-59BD53633FC1";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -305064,7 +305214,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull22|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull22|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull22|floorPlank";
 	rename -uid "6CA47463-45C9-CF3D-B8C3-91AE824C2C2E";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -305121,11 +305271,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull22|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull22";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull22";
 	rename -uid "60929662-4EBD-E70F-22D3-BA9D0B400062";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull22|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull22|floorPlank1";
 	rename -uid "5B62BEDA-4393-BEA2-D73E-47B9E73E4D88";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -305244,7 +305394,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull22|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull22|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull22|floorPlank1";
 	rename -uid "9BF4963B-411B-0CF8-83BE-18B52368296B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -305306,11 +305456,11 @@ createNode transform -n "floorPlankFull23" -p "floorPlanks";
 	setAttr ".t" -type "double3" -0.855898468939988 0 -25.139153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull23";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull23";
 	rename -uid "2CA6FB10-4323-DA73-3905-F284C51320D6";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull23|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull23|floorPlank";
 	rename -uid "F7FB5ACC-4A7F-4FCA-0822-38BB08B47A6E";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -305429,7 +305579,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull23|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull23|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull23|floorPlank";
 	rename -uid "C204A4CC-4974-2391-2D8B-8AB91447DAFB";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -305486,13 +305636,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull23|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull23";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull23";
 	rename -uid "C744124F-4767-6BBC-8286-82B398B739B8";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 -3.1974423109204508e-14 -3.4106051316484809e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull23|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull23|floorPlank1";
 	rename -uid "5E0FCC48-4BF5-DA8E-D129-8FB978022D93";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -305611,7 +305761,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull23|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull23|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull23|floorPlank1";
 	rename -uid "72539B27-4676-C165-D98F-EBAB6C8FD627";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -305673,11 +305823,11 @@ createNode transform -n "floorPlankFull24" -p "floorPlanks";
 	setAttr ".t" -type "double3" 0.016272314801708987 0 -26.232153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull24";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull24";
 	rename -uid "0BEA0A98-4D44-75C3-F33D-56ACC90546CF";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull24|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull24|floorPlank";
 	rename -uid "4C5C7066-4316-107D-109B-D78D8925AE27";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -305796,7 +305946,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull24|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull24|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull24|floorPlank";
 	rename -uid "C1B736B2-4895-B33C-0575-9B853ADF7801";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -305853,11 +306003,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull24|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull24";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull24";
 	rename -uid "2750B7BE-463A-1F83-3DA3-75B30093AA6F";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull24|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull24|floorPlank1";
 	rename -uid "B71DE2E5-472B-79BE-8147-87846F28280E";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -305976,7 +306126,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull24|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull24|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull24|floorPlank1";
 	rename -uid "E5457E85-4607-DA00-C085-0FA16C76501B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -306038,11 +306188,11 @@ createNode transform -n "floorPlankFull25" -p "floorPlanks";
 	setAttr ".t" -type "double3" 2.7732674815335576 0 -27.325153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull25";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull25";
 	rename -uid "C5EB29E6-465A-8BF2-97CE-35985F785761";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull25|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull25|floorPlank";
 	rename -uid "EB62559E-4A21-65A9-ABE4-648018ABC6C5";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -306161,7 +306311,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull25|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull25|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull25|floorPlank";
 	rename -uid "3600CFCA-499B-8B97-2BEF-1793E55ED734";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -306218,11 +306368,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull25|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull25";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull25";
 	rename -uid "7191BFD2-4D31-20B6-F846-AABC3D470043";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull25|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull25|floorPlank1";
 	rename -uid "CD918228-4954-FB1C-901D-74A3F69F9297";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -306341,7 +306491,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull25|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull25|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull25|floorPlank1";
 	rename -uid "E5F7FD7F-412E-2342-6115-9FAC3A495F4E";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -306403,11 +306553,11 @@ createNode transform -n "floorPlankFull26" -p "floorPlanks";
 	setAttr ".t" -type "double3" 6.6929323205600744 0 -28.418153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull26";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull26";
 	rename -uid "C0BCC24F-4860-A26D-A417-EC83F07CE0E0";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull26|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull26|floorPlank";
 	rename -uid "CF8DD6C2-466C-2E4A-2397-C0AA84484F29";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -306526,7 +306676,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull26|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull26|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull26|floorPlank";
 	rename -uid "D5D9823C-4195-80FF-B04B-67B8EA05BC28";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -306583,13 +306733,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull26|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull26";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull26";
 	rename -uid "917296C2-437E-6822-C6C8-47B221CC01FB";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 -1.7763568394002505e-15 -2.8421709430404007e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull26|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull26|floorPlank1";
 	rename -uid "20885B0E-49EF-0C2B-064C-B6971269FFCD";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -306708,7 +306858,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull26|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull26|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull26|floorPlank1";
 	rename -uid "E28F521A-4528-827F-28CF-63BD4388605D";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -306770,11 +306920,11 @@ createNode transform -n "floorPlankFull27" -p "floorPlanks";
 	setAttr ".t" -type "double3" 5.3373007243410395 0 -29.511153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull27";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull27";
 	rename -uid "7E2C156F-4F56-E9DF-360C-9EB2945AADEB";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull27|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull27|floorPlank";
 	rename -uid "A5674FA5-4F31-5FF3-81BE-FEB9420F2C28";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -306893,7 +307043,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull27|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull27|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull27|floorPlank";
 	rename -uid "4D6127D6-44FE-9D72-3D29-8B9CA82D7586";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -306950,11 +307100,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull27|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull27";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull27";
 	rename -uid "E0BD7804-48AA-C5A4-0257-CE94A94B7BA8";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull27|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull27|floorPlank1";
 	rename -uid "275CEF67-4363-3C7C-AD30-E8A99784CAEE";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -307073,7 +307223,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull27|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull27|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull27|floorPlank1";
 	rename -uid "75BB77FC-4174-B423-930B-10ADE753898C";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -307135,13 +307285,13 @@ createNode transform -n "floorPlankFull28" -p "floorPlanks";
 	setAttr ".t" -type "double3" 0.98514749988071326 0 -30.604153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull28";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull28";
 	rename -uid "033BD0E2-47DA-A564-1D2A-1EAFA133034F";
 	setAttr ".r" -type "double3" 180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 3.5527136788005009e-14 -1.8474111129762605e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull28|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull28|floorPlank";
 	rename -uid "1C894E52-4788-15B0-2C9F-7DA7D27D25EE";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -307260,7 +307410,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull28|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull28|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull28|floorPlank";
 	rename -uid "20264282-4EF3-493F-99AC-15940C4C5D38";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -307317,11 +307467,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull28|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull28";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull28";
 	rename -uid "E0C606B9-44DD-A10D-3B92-7DAF8E793A4B";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull28|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull28|floorPlank1";
 	rename -uid "61029D97-4CF7-7722-23EB-0EA75DB2B541";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -307440,7 +307590,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull28|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull28|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull28|floorPlank1";
 	rename -uid "F1DD2573-4DF4-93C3-EC3B-53BD92CB047B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -307502,11 +307652,11 @@ createNode transform -n "floorPlankFull29" -p "floorPlanks";
 	setAttr ".t" -type "double3" 3.9975195217112525 0 -31.697153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull29";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull29";
 	rename -uid "49CF5C08-4581-0022-8336-14AA9CFDA5D1";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull29|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull29|floorPlank";
 	rename -uid "7FDC21B7-4268-5F37-3426-60A7B36B86FD";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -307625,7 +307775,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull29|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull29|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull29|floorPlank";
 	rename -uid "85571625-45B8-C3F6-2A38-A7883C0DCCA5";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -307682,11 +307832,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull29|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull29";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull29";
 	rename -uid "99E1A2A3-430B-3D62-DE2C-5FBA3D7028BD";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull29|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull29|floorPlank1";
 	rename -uid "F424354B-4396-FC07-838A-60995F80A236";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -307805,7 +307955,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull29|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull29|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull29|floorPlank1";
 	rename -uid "A863BD8B-48A6-92F2-BF8D-748A888D43BC";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -307867,11 +308017,11 @@ createNode transform -n "floorPlankFull30" -p "floorPlanks";
 	setAttr ".t" -type "double3" 5.0199990677855562 0 -32.790153126667292 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull30";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull30";
 	rename -uid "747908DD-407D-00E5-EAFA-709937CEACC3";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull30|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull30|floorPlank";
 	rename -uid "324A1BCC-48F1-E247-DCF3-CB85481511F2";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -307990,7 +308140,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull30|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull30|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull30|floorPlank";
 	rename -uid "CF5C67EA-41F4-2423-13BD-23BE95CA239E";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -308047,13 +308197,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull30|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull30";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull30";
 	rename -uid "17DA0F1F-4855-2E36-573B-948F2CC97495";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 0 -4.5474735088646412e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull30|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull30|floorPlank1";
 	rename -uid "1A8D6C65-425D-8FA1-7360-8CB71CBB22BA";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -308172,7 +308322,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull30|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull30|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull30|floorPlank1";
 	rename -uid "1C0B1414-4CFC-6199-4900-8DB53579A415";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -308234,11 +308384,11 @@ createNode transform -n "floorPlankFull31" -p "floorPlanks";
 	setAttr ".t" -type "double3" 3.2602120015810909 0 -33.883153126667295 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks|floorPlankFull31";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks|floorPlankFull31";
 	rename -uid "8B9A81D9-4A30-9DA6-848E-449309C32336";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull31|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks|floorPlankFull31|floorPlank";
 	rename -uid "00C09A93-4EB8-7B43-087B-438010CC0108";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -308357,7 +308507,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks|floorPlankFull31|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull31|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull31|floorPlank";
 	rename -uid "2CC12E91-4053-5A76-86DB-00B851C73739";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -308414,11 +308564,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull31|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks|floorPlankFull31";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks|floorPlankFull31";
 	rename -uid "FCDD052E-40F3-9313-3049-D68A65947E88";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull31|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks|floorPlankFull31|floorPlank1";
 	rename -uid "8ECD9DD5-4ED9-5F53-B616-FE9D231CA305";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -308537,7 +308687,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks|floorPlankFull31|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull31|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks|floorPlankFull31|floorPlank1";
 	rename -uid "8A30F7AD-43CB-6C4C-790C-1D89BC95020D";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -308594,7 +308744,7 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks|floorPlankFull31|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlanks1";
+createNode transform -n "floorPlanks1" -p "floor";
 	rename -uid "E9169E78-47B4-0AD4-0C05-D6B2ABE2C896";
 	setAttr ".t" -type "double3" 0 0 13.818792353861763 ;
 	setAttr ".rp" -type "double3" 0 0 -2.238922119140625 ;
@@ -308603,11 +308753,11 @@ createNode transform -n "floorPlankFull" -p "floorPlanks1";
 	rename -uid "A004714B-4814-C060-3F75-EFA1F4106D8E";
 	setAttr ".rp" -type "double3" -2.9383678436279297 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".sp" -type "double3" -2.9383678436279297 -0.096005827188491821 32.190804481506348 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull";
 	rename -uid "01911CAC-43F0-BB4C-283F-5588857858C7";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull|floorPlank";
 	rename -uid "24346149-41FC-2960-C494-8C875E3820C3";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -308726,7 +308876,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull|floorPlank
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull|floorPlank";
 	rename -uid "744C0A3C-4A12-6A8E-F719-578AB3935227";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -308783,11 +308933,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull";
 	rename -uid "2585C701-4B39-8A34-E11E-B68D8C2E6255";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull|floorPlank1";
 	rename -uid "7FCD1CD5-4416-D25B-7B0C-FA954DB87D24";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -308906,7 +309056,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull|floorPlank1";
 	rename -uid "CE48D26A-472B-5B00-2055-51A878B857DC";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -308968,11 +309118,11 @@ createNode transform -n "floorPlankFull1" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 6.4896201242461045 0 -1.0931531266672891 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull1";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull1";
 	rename -uid "DA7EBFE0-4F69-6177-1104-309C834182B6";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull1|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull1|floorPlank";
 	rename -uid "415F784D-4A58-CA7A-1C40-319AD992E1D2";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -309091,7 +309241,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull1|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull1|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull1|floorPlank";
 	rename -uid "EA5738A3-438F-DFCA-E8F0-2A8FF807C6C7";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -309148,13 +309298,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull1|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull1";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull1";
 	rename -uid "F3DDA895-4BEB-7EF5-1E3A-A8A80586869E";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 -1.0658141036401503e-14 -3.694822225952521e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull1|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull1|floorPlank1";
 	rename -uid "762E1658-4D3A-8F1C-7B51-029E06E8A20D";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -309273,7 +309423,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull1|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull1|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull1|floorPlank1";
 	rename -uid "C8D73BC4-4F63-24B2-59D0-CAB25BE5592E";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -309335,13 +309485,13 @@ createNode transform -n "floorPlankFull2" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 4.668999069932557 0 -2.1861531266672891 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull2";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull2";
 	rename -uid "459100E7-42A4-EB62-9997-36884EE45559";
 	setAttr ".r" -type "double3" 180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 1.2789769243681803e-13 -7.3896444519050419e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull2|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull2|floorPlank";
 	rename -uid "5B368B05-4DF4-5D06-9C8F-A88854EB61F4";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -309460,7 +309610,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull2|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull2|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull2|floorPlank";
 	rename -uid "F1CAD417-4692-19BD-8B9D-BBA3EF64EFAE";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -309517,11 +309667,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull2|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull2";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull2";
 	rename -uid "7490E729-4FBD-AD58-F381-F5A26776ACC1";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull2|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull2|floorPlank1";
 	rename -uid "A18DD982-4CA0-E549-75B8-CCA6012B2586";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -309640,7 +309790,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull2|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull2|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull2|floorPlank1";
 	rename -uid "4E280D5F-4568-2A82-06F5-EA844906A018";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -309702,11 +309852,11 @@ createNode transform -n "floorPlankFull3" -p "floorPlanks1";
 	setAttr ".t" -type "double3" -1.3879185465602069 0 -3.2791531266672891 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull3";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull3";
 	rename -uid "854285B7-49C5-090C-DEDF-BD94667E79E5";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull3|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull3|floorPlank";
 	rename -uid "2B5DC9A4-4172-BBF9-0380-44B7E7936F32";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -309825,7 +309975,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull3|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull3|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull3|floorPlank";
 	rename -uid "8C079F4D-4218-5EA4-6CEA-E5BA327B77F1";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -309882,11 +310032,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull3|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull3";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull3";
 	rename -uid "DB7DD736-4B86-944F-16A4-1C905104B08C";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull3|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull3|floorPlank1";
 	rename -uid "7C49F9E8-4C93-227A-85C1-CE80BECD89B6";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -310005,7 +310155,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull3|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull3|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull3|floorPlank1";
 	rename -uid "D6757445-485D-A368-E410-239FBF611954";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -310067,11 +310217,11 @@ createNode transform -n "floorPlankFull4" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 6.9607229454767028 0 -4.3721531266672891 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull4";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull4";
 	rename -uid "4E1ECDC8-401A-8F2B-5E89-9D85670D78CD";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull4|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull4|floorPlank";
 	rename -uid "7861F74D-4E3F-7AAA-85EB-389C34E53F22";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -310190,7 +310340,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull4|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull4|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull4|floorPlank";
 	rename -uid "1FA9B01D-43D4-4970-02B4-708D448E2D41";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -310247,11 +310397,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull4|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull4";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull4";
 	rename -uid "8F2BFC80-433E-D646-3CCE-BBBAF2011570";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull4|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull4|floorPlank1";
 	rename -uid "1ABD8788-42DA-CAC9-50B2-528E6786AD3D";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -310370,7 +310520,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull4|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull4|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull4|floorPlank1";
 	rename -uid "C867575C-4DEE-7D5F-387D-BAB4735D16B8";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -310432,11 +310582,11 @@ createNode transform -n "floorPlankFull5" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 2.7201110922828917 0 -5.465153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull5";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull5";
 	rename -uid "E9F6C204-448B-5686-B4B0-99A081F72BC5";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull5|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull5|floorPlank";
 	rename -uid "E641D127-4749-F8F5-6D4D-64A32D24DE3D";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -310555,7 +310705,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull5|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull5|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull5|floorPlank";
 	rename -uid "E81945D9-4364-8C17-CF89-A7A4EDCBF47B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -310612,11 +310762,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull5|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull5";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull5";
 	rename -uid "BE8C636D-4EE3-B7DF-4CFD-C0A4912DB2A3";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull5|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull5|floorPlank1";
 	rename -uid "A04A0998-4C6F-5EA9-69A7-E8A92A06B725";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -310735,7 +310885,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull5|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull5|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull5|floorPlank1";
 	rename -uid "C526FC1F-4326-1A92-25D7-FC8A5087079B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -310797,11 +310947,11 @@ createNode transform -n "floorPlankFull6" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 4.1232992271861004 0 -6.558153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull6";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull6";
 	rename -uid "27F22AE4-49AA-ED75-8FC4-27876BF417B9";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull6|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull6|floorPlank";
 	rename -uid "FEF0F8CB-4CD0-FA5E-8B3F-CD826D58C720";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -310920,7 +311070,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull6|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull6|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull6|floorPlank";
 	rename -uid "412F2859-4C9B-A2D7-BAAE-FFBBE7442BCC";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -310977,13 +311127,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull6|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull6";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull6";
 	rename -uid "B9CD72FC-4100-2F91-D373-E68A499F010E";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 -1.4210854715202004e-14 -2.5579538487363607e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull6|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull6|floorPlank1";
 	rename -uid "89573786-4E28-BB77-5951-169657751095";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -311102,7 +311252,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull6|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull6|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull6|floorPlank1";
 	rename -uid "6CC3D141-41F4-5EE3-DCC5-5899B429EAA8";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -311164,11 +311314,11 @@ createNode transform -n "floorPlankFull7" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 0.30220750704453359 0 -7.651153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull7";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull7";
 	rename -uid "54F39DDD-47D7-CF2A-A13B-2D88550EDEFA";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull7|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull7|floorPlank";
 	rename -uid "EE70013A-4123-CDF7-A8AB-17BDB3F52846";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -311287,7 +311437,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull7|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull7|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull7|floorPlank";
 	rename -uid "9C70EDF5-4C8F-DEDE-27A6-AB93C4482737";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -311344,11 +311494,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull7|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull7";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull7";
 	rename -uid "27D41AB8-44C6-EF1A-371A-6F897A14F51E";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull7|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull7|floorPlank1";
 	rename -uid "80D5F683-49D0-B828-D711-D69284E48070";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -311467,7 +311617,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull7|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull7|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull7|floorPlank1";
 	rename -uid "C386ADA4-42BA-871B-02A0-73AB12C54DAE";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -311529,11 +311679,11 @@ createNode transform -n "floorPlankFull8" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 3.7782577865176776 0 -8.7441531266672889 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull8";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull8";
 	rename -uid "B552CA8C-4CD6-122C-3DEC-CF801FEFB324";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull8|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull8|floorPlank";
 	rename -uid "AB18BCA2-4630-2D14-5241-3CABEEB794DB";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -311652,7 +311802,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull8|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull8|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull8|floorPlank";
 	rename -uid "2833AAAB-49AD-EA1E-FCF4-5183F9B04231";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -311709,11 +311859,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull8|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull8";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull8";
 	rename -uid "0EF99EC5-4387-4991-F2F2-9A82B0701D92";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull8|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull8|floorPlank1";
 	rename -uid "81CE8D1A-44FA-2AF0-85F9-E08D497D91FB";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -311832,7 +311982,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull8|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull8|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull8|floorPlank1";
 	rename -uid "C4A92219-4277-B3A4-F328-D99C78A971B8";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -311894,11 +312044,11 @@ createNode transform -n "floorPlankFull9" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 1.1923539842405644 0 -9.8371531266672889 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull9";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull9";
 	rename -uid "92038038-4EE8-1BC7-DEF7-88A8B0AC38A4";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull9|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull9|floorPlank";
 	rename -uid "D501CB5B-41D9-5A87-BF2E-F6A38235475C";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -312017,7 +312167,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull9|floorPlan
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull9|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull9|floorPlank";
 	rename -uid "5701F01F-43B5-2AF7-A0F0-58B5ED7E6CFC";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -312074,11 +312224,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull9|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull9";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull9";
 	rename -uid "EC6B7AE1-40B7-3A69-AD4F-68BA48C1E585";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull9|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull9|floorPlank1";
 	rename -uid "7AE2E50A-4A94-264C-C0C5-B4B8A38957B8";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -312197,7 +312347,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull9|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull9|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull9|floorPlank1";
 	rename -uid "EC495F97-4133-A02A-08EB-A7AEA04EF768";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -312259,13 +312409,13 @@ createNode transform -n "floorPlankFull10" -p "floorPlanks1";
 	setAttr ".t" -type "double3" -1.142646441599549 0 -10.930153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull10";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull10";
 	rename -uid "24904BB6-4C44-75C3-BC57-CB8F08253FE8";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 -8.8817841970012523e-15 -8.5265128291212022e-14 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull10|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull10|floorPlank";
 	rename -uid "83622A86-46CD-4246-6E05-8AA2713D3505";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -312384,7 +312534,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull10|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull10|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull10|floorPlank";
 	rename -uid "BDFFA5A9-426F-D1A9-CBDB-2E97188856AC";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -312441,11 +312591,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull10|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull10";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull10";
 	rename -uid "CACE781E-45CA-C8D6-A5FB-82803FFBE67B";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull10|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull10|floorPlank1";
 	rename -uid "E6977A2D-4C0E-23F2-02E1-F1A062E92890";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -312564,7 +312714,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull10|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull10|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull10|floorPlank1";
 	rename -uid "265816A8-4C7E-A736-DB95-539FFBBD362B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -312626,11 +312776,11 @@ createNode transform -n "floorPlankFull11" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 5.3328876777956378 0 -12.023153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull11";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull11";
 	rename -uid "5154FE2A-4FF1-E39E-A94E-2FBA10575D57";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull11|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull11|floorPlank";
 	rename -uid "DA660956-4D03-7413-C223-5D90CE9E8D41";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -312749,7 +312899,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull11|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull11|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull11|floorPlank";
 	rename -uid "FC501EA8-47B7-BB6C-706D-96828ECEFBDF";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -312806,13 +312956,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull11|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull11";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull11";
 	rename -uid "62EF4489-4B36-E316-380B-5185116F73B3";
 	setAttr ".r" -type "double3" 180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 5.5067062021407764e-14 -3.694822225952521e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull11|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull11|floorPlank1";
 	rename -uid "97FEAB17-4140-0814-B6EF-62884C9F7EA8";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -312931,7 +313081,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull11|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull11|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull11|floorPlank1";
 	rename -uid "CE6ED43D-47DD-7527-5AFD-59B28CD6717A";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -312993,13 +313143,13 @@ createNode transform -n "floorPlankFull12" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 6.1354960535238412 0 -13.116153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull12";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull12";
 	rename -uid "AA604B21-4424-1598-944A-528E956E07F8";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 -5.6843418860808015e-14 -1.9895196601282805e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull12|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull12|floorPlank";
 	rename -uid "BEB7AA63-498A-012C-597B-CC808DEF5D56";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -313118,7 +313268,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull12|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull12|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull12|floorPlank";
 	rename -uid "BB8AA990-457C-BF9A-3392-D08BCA056DC0";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -313175,11 +313325,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull12|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull12";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull12";
 	rename -uid "A5A33111-49C7-5BA9-65C5-8F81A8709AB1";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull12|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull12|floorPlank1";
 	rename -uid "608A96F7-42FD-2869-1A72-63A753E8305A";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -313298,7 +313448,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull12|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull12|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull12|floorPlank1";
 	rename -uid "C1D21118-48E3-D1FD-7088-67B9968D8561";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -313360,11 +313510,11 @@ createNode transform -n "floorPlankFull13" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 2.9679012749924132 0 -14.209153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull13";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull13";
 	rename -uid "9864BA73-4CB1-C79B-B98A-8289521EE99D";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull13|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull13|floorPlank";
 	rename -uid "EE207F8B-4137-10F4-BACA-8AB78DAEC659";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -313483,7 +313633,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull13|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull13|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull13|floorPlank";
 	rename -uid "28B2AC29-489B-A613-EEEE-C5B6B74F9652";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -313540,11 +313690,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull13|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull13";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull13";
 	rename -uid "BC664A14-439B-5666-525D-1F8B3895D774";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull13|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull13|floorPlank1";
 	rename -uid "FB281106-4677-CAC3-DDC2-E494F0639BCA";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -313663,7 +313813,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull13|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull13|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull13|floorPlank1";
 	rename -uid "84EB49BF-4E6F-7E5A-BD9F-B1A0F476AD4E";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -313725,11 +313875,11 @@ createNode transform -n "floorPlankFull14" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 4.8692912112127908 0 -15.302153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull14";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull14";
 	rename -uid "F610BEA0-4B43-F93B-9D77-F291329460DB";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull14|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull14|floorPlank";
 	rename -uid "1A8FFE7D-4A57-BBAC-12C5-2FB5BB3DFD10";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -313848,7 +313998,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull14|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull14|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull14|floorPlank";
 	rename -uid "1349FB83-49D9-9516-28B8-63BAD8565E80";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -313905,11 +314055,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull14|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull14";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull14";
 	rename -uid "4C3CE1F1-4F66-8382-C97D-468C0CD05D4C";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull14|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull14|floorPlank1";
 	rename -uid "9604C78A-40E0-7ADC-D6CB-AFA25D403C31";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -314028,7 +314178,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull14|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull14|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull14|floorPlank1";
 	rename -uid "4E846FD8-466D-8DBA-78F0-A9B5E81B761D";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -314090,11 +314240,11 @@ createNode transform -n "floorPlankFull15" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 6.8543933655721476 0 -16.395153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull15";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull15";
 	rename -uid "FB1ECEE7-4BF8-7BF7-41CE-0090F0951733";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull15|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull15|floorPlank";
 	rename -uid "C70A1D33-4A34-F65F-EF08-2290E98F44F0";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -314213,7 +314363,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull15|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull15|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull15|floorPlank";
 	rename -uid "408A4832-4D9F-7B32-1192-A7BDD35401D4";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -314270,11 +314420,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull15|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull15";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull15";
 	rename -uid "BDDDCD45-4D81-712A-3C3B-D7B97C84E2DB";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull15|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull15|floorPlank1";
 	rename -uid "604CF703-4588-CB6B-4D37-C387D992544E";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -314393,7 +314543,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull15|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull15|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull15|floorPlank1";
 	rename -uid "65F79BB2-47A4-5162-5174-29870B26D889";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -314455,11 +314605,11 @@ createNode transform -n "floorPlankFull16" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 6.4896201242461045 0 -17.488153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull16";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull16";
 	rename -uid "E1E832CF-466B-6766-3D64-2C8DC8AEC332";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull16|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull16|floorPlank";
 	rename -uid "326B77BD-4225-1C2F-0287-328AE36B393F";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -314578,7 +314728,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull16|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull16|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull16|floorPlank";
 	rename -uid "F0E9A801-474B-8207-31C3-D1BF1610879B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -314635,13 +314785,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull16|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull16";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull16";
 	rename -uid "BF318B23-470F-CE8F-3805-AC9703B64439";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 -3.5527136788005009e-14 -4.5474735088646412e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull16|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull16|floorPlank1";
 	rename -uid "18419BD3-4CFC-C2D4-38E2-25B9D4CFC8C4";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -314760,7 +314910,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull16|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull16|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull16|floorPlank1";
 	rename -uid "2BDDB208-437F-4C2D-F1F9-B48FE776B873";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -314822,13 +314972,13 @@ createNode transform -n "floorPlankFull17" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 1.3742516925311907 0 -18.581153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull17";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull17";
 	rename -uid "39487747-4D12-AAF2-F6ED-A186C02E48FB";
 	setAttr ".r" -type "double3" 180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 5.6843418860808015e-14 -3.694822225952521e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull17|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull17|floorPlank";
 	rename -uid "B1DD7821-49D2-24D6-3DC3-0F86188FA811";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -314947,7 +315097,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull17|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull17|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull17|floorPlank";
 	rename -uid "DE912B89-4FEB-74C7-7BDB-CEA4F9396815";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -315004,11 +315154,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull17|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull17";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull17";
 	rename -uid "F4552DF4-44CD-11BE-C14F-C689E8407A37";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull17|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull17|floorPlank1";
 	rename -uid "29955841-4BEF-D537-6144-8DBE4B03050E";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -315127,7 +315277,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull17|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull17|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull17|floorPlank1";
 	rename -uid "914F6C24-4853-DB6E-C72F-3BB131572254";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -315189,11 +315339,11 @@ createNode transform -n "floorPlankFull18" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 2.0522557976225242 0 -19.674153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull18";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull18";
 	rename -uid "90DD6EA0-444F-8A32-140E-949F97929762";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull18|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull18|floorPlank";
 	rename -uid "258F9A22-4020-2530-B796-9091AF4F47AB";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -315312,7 +315462,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull18|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull18|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull18|floorPlank";
 	rename -uid "01BEC484-4130-94FF-F4BE-7E96F0BAF3FA";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -315369,11 +315519,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull18|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull18";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull18";
 	rename -uid "37CFDA60-459E-75F2-145C-93A0C5378715";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull18|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull18|floorPlank1";
 	rename -uid "2885AD9D-4C40-F844-FEB2-A78CB946A824";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -315492,7 +315642,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull18|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull18|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull18|floorPlank1";
 	rename -uid "319D18E9-4D27-CF0D-12CF-858E9F5CA587";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -315554,11 +315704,11 @@ createNode transform -n "floorPlankFull19" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 4.3309254209975645 0 -20.767153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull19";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull19";
 	rename -uid "6A5FA7E8-495D-E283-B354-E28E2E3A22DD";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull19|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull19|floorPlank";
 	rename -uid "38643A84-4C20-4537-D3BC-CBA3FC4E9E95";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -315677,7 +315827,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull19|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull19|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull19|floorPlank";
 	rename -uid "3ADDDA2A-491E-B304-2533-988E3ACB587B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -315734,11 +315884,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull19|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull19";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull19";
 	rename -uid "DE57034C-4A18-4413-9A15-46BF44C241E9";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull19|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull19|floorPlank1";
 	rename -uid "A72AAC4C-4122-9552-4A0E-90B2F747DAEF";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -315857,7 +316007,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull19|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull19|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull19|floorPlank1";
 	rename -uid "E576A46A-4169-2E0C-994D-32B9DE7AC264";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -315919,13 +316069,13 @@ createNode transform -n "floorPlankFull20" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 6.7294942275351488 0 -21.860153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull20";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull20";
 	rename -uid "346207FD-4D2C-513D-0ACA-059EE4145B55";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 -3.0198066269804258e-14 -2.2737367544323206e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull20|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull20|floorPlank";
 	rename -uid "620423F5-45AB-10C9-38CB-39A2F3386DFA";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -316044,7 +316194,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull20|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull20|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull20|floorPlank";
 	rename -uid "AEBC073C-4223-1E4A-C798-2BA37001262B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -316101,11 +316251,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull20|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull20";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull20";
 	rename -uid "A8EEF1FD-489D-0E43-6D15-30AAA1205AD5";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull20|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull20|floorPlank1";
 	rename -uid "B03A39EC-4CD5-BC25-71BB-D08F522CE61C";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -316224,7 +316374,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull20|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull20|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull20|floorPlank1";
 	rename -uid "3BFC5EE6-4FCA-16F9-87C2-F3AAEA26573C";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -316286,11 +316436,11 @@ createNode transform -n "floorPlankFull21" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 3.5289025888566568 0 -22.953153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull21";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull21";
 	rename -uid "0AC2EF2C-4CEB-D947-939A-4DA3B26E0D70";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull21|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull21|floorPlank";
 	rename -uid "01BE84AD-4CE3-433F-421B-E388FD3636E5";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -316409,7 +316559,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull21|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull21|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull21|floorPlank";
 	rename -uid "29882CCC-47CF-C11A-01DC-6681A5067FDF";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -316466,11 +316616,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull21|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull21";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull21";
 	rename -uid "CA061994-4C40-0C2B-DB4D-F6AD459D57C9";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull21|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull21|floorPlank1";
 	rename -uid "38973759-4BBE-D25D-9547-6AAE078274D0";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -316589,7 +316739,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull21|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull21|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull21|floorPlank1";
 	rename -uid "AEE4C99F-44E1-B76E-F313-398F1DD3326B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -316651,13 +316801,13 @@ createNode transform -n "floorPlankFull22" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 5.6436488016962958 0 -24.046153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull22";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull22";
 	rename -uid "CA53E247-481F-754E-A57A-E4BE9C365491";
 	setAttr ".r" -type "double3" 180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 8.1712414612411521e-14 -4.5474735088646412e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull22|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull22|floorPlank";
 	rename -uid "C162F061-4655-31CA-0544-29974845BB43";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -316776,7 +316926,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull22|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull22|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull22|floorPlank";
 	rename -uid "53475C3E-404D-5567-3A76-46A40C900CAF";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -316833,11 +316983,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull22|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull22";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull22";
 	rename -uid "A9C6285D-46C6-61F5-8BE1-76A5A075CA88";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull22|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull22|floorPlank1";
 	rename -uid "5710CA16-405D-348E-F912-1AA5206F2985";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -316956,7 +317106,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull22|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull22|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull22|floorPlank1";
 	rename -uid "1BBB5551-44AC-D780-BE29-D190A300D452";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -317018,11 +317168,11 @@ createNode transform -n "floorPlankFull23" -p "floorPlanks1";
 	setAttr ".t" -type "double3" -0.855898468939988 0 -25.139153126667289 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull23";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull23";
 	rename -uid "3CF77D12-4AC6-5D9D-44EB-5E9F1D980EAA";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull23|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull23|floorPlank";
 	rename -uid "B14755BB-4EC6-1DC5-A700-77A03CC21DEC";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -317141,7 +317291,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull23|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull23|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull23|floorPlank";
 	rename -uid "06E4A01C-4EC4-8B07-CD86-76BED60AC2CA";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -317198,13 +317348,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull23|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull23";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull23";
 	rename -uid "C5E14DA0-4878-BEC2-B39F-538D9BCF7601";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 -3.1974423109204508e-14 -3.4106051316484809e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull23|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull23|floorPlank1";
 	rename -uid "2AFDD911-4568-5D7B-7253-CF9785183D5D";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -317323,7 +317473,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull23|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull23|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull23|floorPlank1";
 	rename -uid "0ADB0CD6-4D16-FF85-13C0-F2B1607F6299";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -317385,11 +317535,11 @@ createNode transform -n "floorPlankFull24" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 0.016272314801708987 0 -26.232153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull24";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull24";
 	rename -uid "D27C208F-44C6-9969-B6F9-9C914329C0D2";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull24|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull24|floorPlank";
 	rename -uid "6B0AF0D6-4006-CA8D-A798-F697A19EECD3";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -317508,7 +317658,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull24|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull24|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull24|floorPlank";
 	rename -uid "C19F89ED-4966-D2B3-22F5-3C90B8F84F07";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -317565,11 +317715,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull24|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull24";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull24";
 	rename -uid "E6B56CFC-42F8-1F8D-00AB-27B8E653E601";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull24|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull24|floorPlank1";
 	rename -uid "3929D29F-4580-66CF-BB49-9ABC470C142F";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -317688,7 +317838,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull24|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull24|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull24|floorPlank1";
 	rename -uid "57974CF2-440E-8337-CF2F-07A53B4CD92B";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -317750,11 +317900,11 @@ createNode transform -n "floorPlankFull25" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 2.7732674815335576 0 -27.325153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull25";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull25";
 	rename -uid "B9DBD51B-4EC1-BA49-2BB4-6CAAD3BA70AC";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull25|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull25|floorPlank";
 	rename -uid "5220050A-422A-4382-10AE-F18CAC097395";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -317873,7 +318023,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull25|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull25|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull25|floorPlank";
 	rename -uid "333B8429-45AE-DEFE-6666-26996111B836";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -317930,11 +318080,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull25|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull25";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull25";
 	rename -uid "C2D7E0DC-495A-1E81-C169-5E92660A3561";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull25|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull25|floorPlank1";
 	rename -uid "FBE695FB-4465-B0AF-34E3-228FDB907C33";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -318053,7 +318203,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull25|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull25|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull25|floorPlank1";
 	rename -uid "625D6C5D-41B8-8DA9-62B7-67B741A738B4";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -318115,11 +318265,11 @@ createNode transform -n "floorPlankFull26" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 6.6929323205600744 0 -28.418153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull26";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull26";
 	rename -uid "109BC754-4AD3-0A43-2079-E68CA3E638B6";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull26|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull26|floorPlank";
 	rename -uid "8B67885B-4DA5-E1E9-5A1E-F99E9ECA727A";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -318238,7 +318388,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull26|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull26|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull26|floorPlank";
 	rename -uid "01A25008-46A3-091E-B174-03BEDDE64F43";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -318295,13 +318445,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull26|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull26";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull26";
 	rename -uid "44AED695-4B18-2E93-EC29-5192D84A4ED3";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 -1.7763568394002505e-15 -2.8421709430404007e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull26|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull26|floorPlank1";
 	rename -uid "ACC7EC4E-4D6E-0028-3E6F-9FA5380646A2";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -318420,7 +318570,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull26|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull26|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull26|floorPlank1";
 	rename -uid "9BCB9648-4FD7-2426-0971-4FB4DF6C50B4";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -318482,11 +318632,11 @@ createNode transform -n "floorPlankFull27" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 5.3373007243410395 0 -29.511153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull27";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull27";
 	rename -uid "4322AFD5-4E38-44DD-E888-A099BA1B0A48";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull27|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull27|floorPlank";
 	rename -uid "7F25A1BF-4ED7-D08D-F3F1-08AE1060A215";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -318605,7 +318755,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull27|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull27|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull27|floorPlank";
 	rename -uid "728D1F24-479A-A1B0-05FC-1BAD4CD352DB";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -318662,11 +318812,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull27|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull27";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull27";
 	rename -uid "BEFE91E7-4B11-339A-67F2-49B30CC95D24";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull27|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull27|floorPlank1";
 	rename -uid "5F039830-4050-061E-9ABF-ABA4AB95F971";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -318785,7 +318935,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull27|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull27|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull27|floorPlank1";
 	rename -uid "AE50BF90-4092-79DA-4190-62AF1097B7C4";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -318847,13 +318997,13 @@ createNode transform -n "floorPlankFull28" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 0.98514749988071326 0 -30.604153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull28";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull28";
 	rename -uid "CB78B65A-45AA-780F-021A-848A9B613414";
 	setAttr ".r" -type "double3" 180 0 0 ;
 	setAttr ".rp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
 	setAttr ".rpt" -type "double3" 0 3.5527136788005009e-14 -1.8474111129762605e-13 ;
 	setAttr ".sp" -type "double3" 4.7761001586914062 -0.096005827188491821 32.190805435180664 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull28|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull28|floorPlank";
 	rename -uid "576BB171-41F8-A140-732A-739889F06476";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -318972,7 +319122,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull28|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull28|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull28|floorPlank";
 	rename -uid "1D924086-4016-D3F3-C247-29B4804DE8B6";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -319029,11 +319179,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull28|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull28";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull28";
 	rename -uid "74C5EE6F-421D-71CD-F12D-28B3774BB0B1";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull28|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull28|floorPlank1";
 	rename -uid "03E2190A-4975-9B28-8A3C-A6A288788FDE";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -319152,7 +319302,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull28|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull28|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull28|floorPlank1";
 	rename -uid "F6DDDBE6-40A4-6CE5-0CA6-AF8D34670565";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -319214,11 +319364,11 @@ createNode transform -n "floorPlankFull29" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 3.9975195217112525 0 -31.697153126667288 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull29";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull29";
 	rename -uid "0B3214A4-4F34-A130-2CB0-D0B54EDE7151";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull29|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull29|floorPlank";
 	rename -uid "0A1108E8-4FF3-9B4A-7988-3397FAAEFF11";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -319337,7 +319487,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull29|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull29|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull29|floorPlank";
 	rename -uid "51A6A42D-4FFE-DEA5-A767-FC91A46BBBEC";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -319394,11 +319544,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull29|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull29";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull29";
 	rename -uid "98F1FBC9-4C4B-1902-1003-8594378DDD70";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull29|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull29|floorPlank1";
 	rename -uid "55B2E14D-4D9D-7BBE-76D9-A9BEE5619789";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -319517,7 +319667,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull29|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull29|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull29|floorPlank1";
 	rename -uid "11945682-441A-A3FA-412B-D29BCE9BF0E6";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -319579,11 +319729,11 @@ createNode transform -n "floorPlankFull30" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 5.0199990677855562 0 -32.790153126667292 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull30";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull30";
 	rename -uid "2C9FB021-4715-917F-926A-39A1850EFA5F";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull30|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull30|floorPlank";
 	rename -uid "1154C634-472F-A040-2B0A-96B9B9CB5435";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -319702,7 +319852,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull30|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull30|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull30|floorPlank";
 	rename -uid "6107C3CF-42DB-6220-63A8-F7A1549F5F85";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -319759,13 +319909,13 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull30|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull30";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull30";
 	rename -uid "93E1F489-42B0-F9B7-6EEA-A0BCC8B3CA2D";
 	setAttr ".r" -type "double3" -180 0 0 ;
 	setAttr ".rp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
 	setAttr ".rpt" -type "double3" 0 0 -4.5474735088646412e-13 ;
 	setAttr ".sp" -type "double3" -10.652835607528687 -0.096005827188491821 32.190804481506348 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull30|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull30|floorPlank1";
 	rename -uid "C093820F-4D79-C3D0-C0A2-518C5F30B276";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -319884,7 +320034,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull30|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull30|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull30|floorPlank1";
 	rename -uid "D35EA8F2-4839-5D1F-D321-A99E1308DBEB";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -319946,11 +320096,11 @@ createNode transform -n "floorPlankFull31" -p "floorPlanks1";
 	setAttr ".t" -type "double3" 3.2602120015810909 0 -33.883153126667295 ;
 	setAttr ".rp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
 	setAttr ".sp" -type "double3" -3.0156664848327637 0 32.737381108234672 ;
-createNode transform -n "floorPlank" -p "|floorPlanks1|floorPlankFull31";
+createNode transform -n "floorPlank" -p "|floor|floorPlanks1|floorPlankFull31";
 	rename -uid "2A78034C-4435-E0E8-0298-99AD21764855";
 	setAttr ".rp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
 	setAttr ".sp" -type "double3" -2.9383675434181598 0 32.718181610107422 ;
-createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull31|floorPlank";
+createNode mesh -n "floorPlankShape" -p "|floor|floorPlanks1|floorPlankFull31|floorPlank";
 	rename -uid "08F3C44A-4E8A-0210-FFD2-A98C3E191F84";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -320069,7 +320219,7 @@ createNode mesh -n "floorPlankShape" -p "|floorPlanks1|floorPlankFull31|floorPla
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull31|floorPlank";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull31|floorPlank";
 	rename -uid "48BAA161-4806-B651-0319-35914A30ADBE";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -320126,11 +320276,11 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull31|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "floorPlank1" -p "|floorPlanks1|floorPlankFull31";
+createNode transform -n "floorPlank1" -p "|floor|floorPlanks1|floorPlankFull31";
 	rename -uid "40D14E65-4381-67FA-1F6B-0F810EFBD375";
 	setAttr ".rp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
 	setAttr ".sp" -type "double3" -2.9383675434180958 0 31.663429260253906 ;
-createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull31|floorPlank1";
+createNode mesh -n "floorPlank1Shape" -p "|floor|floorPlanks1|floorPlankFull31|floorPlank1";
 	rename -uid "312A58C3-4EC7-0246-C0E1-BEB0DBC15B26";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
@@ -320249,7 +320399,7 @@ createNode mesh -n "floorPlank1Shape" -p "|floorPlanks1|floorPlankFull31|floorPl
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull31|floorPlank1";
+createNode mesh -n "polySurfaceShape9" -p "|floor|floorPlanks1|floorPlankFull31|floorPlank1";
 	rename -uid "2D7BB54B-4BD4-38C6-95B0-21B3F9F2523C";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -320306,10 +320456,1217 @@ createNode mesh -n "polySurfaceShape9" -p "|floorPlanks1|floorPlankFull31|floorP
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "walls";
+	rename -uid "56F2D2D4-4AB9-8A75-90A6-D48AD8AD0668";
+	setAttr ".rp" -type "double3" 4.76837158203125e-07 8.3764142990112305 14.492162704467773 ;
+	setAttr ".sp" -type "double3" 4.76837158203125e-07 8.3764142990112305 14.492162704467773 ;
+createNode mesh -n "wallsShape" -p "walls";
+	rename -uid "E715BAB5-41A6-4E54-135C-A78F8533197E";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr -s 6 ".gtag";
+	setAttr ".gtag[0].gtagnm" -type "string" "back";
+	setAttr ".gtag[0].gtagcmp" -type "componentList" 5 "f[2]" "f[8]" "f[14]" "f[20]" "f[26]";
+	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
+	setAttr ".gtag[1].gtagcmp" -type "componentList" 5 "f[3]" "f[9]" "f[15]" "f[21]" "f[27]";
+	setAttr ".gtag[2].gtagnm" -type "string" "front";
+	setAttr ".gtag[2].gtagcmp" -type "componentList" 5 "f[0]" "f[6]" "f[12]" "f[18]" "f[24]";
+	setAttr ".gtag[3].gtagnm" -type "string" "left";
+	setAttr ".gtag[3].gtagcmp" -type "componentList" 5 "f[5]" "f[11]" "f[17]" "f[23]" "f[29]";
+	setAttr ".gtag[4].gtagnm" -type "string" "right";
+	setAttr ".gtag[4].gtagcmp" -type "componentList" 5 "f[4]" "f[10]" "f[16]" "f[22]" "f[28]";
+	setAttr ".gtag[5].gtagnm" -type "string" "top";
+	setAttr ".gtag[5].gtagcmp" -type "componentList" 5 "f[1]" "f[7]" "f[13]" "f[19]" "f[25]";
+	setAttr ".pv" -type "double2" 2.439877986907959 -0.90414619445800781 ;
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr -s 20 ".uvst[0].uvsp[0:19]" -type "float2" 0.77181476 0.46992168
+		 0.77182299 0.70419765 0.66034502 0.46992558 0.66035312 0.7042014 0.99853098 0.46990657
+		 0.99854457 0.70418221 0.88707471 0.7041887 0.88706112 0.46991304 0.88555777 0.46993518
+		 0.88556463 0.70421076 0.77408779 0.46993816 0.77409458 0.70421374 0.99965805 0 1
+		 0.23427542 0.00034207106 0.23573457 0 0.0014592409 0.99965876 0.2356247 0.99968469
+		 0.46990031 0 0.23573503 2.5898218e-05 0.4700107;
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 40 ".vt[0:39]"  -10.51509953 0 52.89060974 -10.51509953 0 -18.5940361
+		 -10.51509953 16.75282669 52.89060974 -10.51509953 16.75282669 -18.5940361 -11.25531292 16.75282669 52.89060974
+		 -11.25531292 16.75282669 -18.5940361 -11.25531292 0 52.89060974 -11.25531292 0 -18.5940361
+		 -10.51509953 0 -18.5940361 -3.98555183 0 -23.16607285 -10.51509953 16.75282669 -18.5940361
+		 -3.98555183 16.75282669 -23.16607285 -11.25531292 16.75282669 -18.5940361 -3.98555255 16.75282669 -23.90628433
+		 -11.25531292 0 -18.5940361 -3.98555255 0 -23.90628433 -3.98555255 0 -23.16607285
+		 3.98555255 0 -23.16607285 -3.98555255 16.7528286 -23.16607285 3.98555255 16.7528286 -23.16607285
+		 -3.98555255 16.7528286 -23.90628433 3.98555255 16.7528286 -23.90628433 -3.98555255 0 -23.90628433
+		 3.98555255 0 -23.90628433 10.51509857 0 -18.5940361 3.98555088 0 -23.16607285 10.51509857 16.75282669 -18.5940361
+		 3.98555088 16.75282669 -23.16607285 11.25531387 16.75282669 -18.5940361 3.98555255 16.75282669 -23.90628433
+		 11.25531387 0 -18.5940361 3.98555255 0 -23.90628433 10.51509857 0 52.89060974 10.51509857 0 -18.5940361
+		 10.51509857 16.75282669 52.89060974 10.51509857 16.75282669 -18.5940361 11.25531387 16.75282669 52.89060974
+		 11.25531387 16.75282669 -18.5940361 11.25531387 0 52.89060974 11.25531387 0 -18.5940361;
+	setAttr -s 60 ".ed[0:59]"  0 1 0 2 3 0 4 5 0 6 7 0 0 2 0 1 3 0 2 4 0
+		 3 5 0 4 6 0 5 7 0 6 0 0 7 1 0 8 9 0 10 11 0 12 13 0 14 15 0 8 10 0 9 11 0 10 12 0
+		 11 13 0 12 14 0 13 15 0 14 8 0 15 9 0 16 17 0 18 19 0 20 21 0 22 23 0 16 18 0 17 19 0
+		 18 20 0 19 21 0 20 22 0 21 23 0 22 16 0 23 17 0 24 25 0 25 27 0 26 27 0 24 26 0 27 29 0
+		 28 29 0 26 28 0 29 31 0 30 31 0 28 30 0 31 25 0 30 24 0 32 33 0 33 35 0 34 35 0 32 34 0
+		 35 37 0 36 37 0 34 36 0 37 39 0 38 39 0 36 38 0 39 33 0 38 32 0;
+	setAttr -s 30 -ch 120 ".fc[0:29]" -type "polyFaces" 
+		f 4 0 5 -2 -5
+		mu 0 4 18 16 17 19
+		f 4 1 7 -3 -7
+		f 4 2 9 -4 -9
+		f 4 3 11 -1 -11
+		f 4 -12 -10 -8 -6
+		f 4 10 4 6 8
+		f 4 12 17 -14 -17
+		mu 0 4 2 0 1 3
+		f 4 13 19 -15 -19
+		f 4 14 21 -16 -21
+		f 4 15 23 -13 -23
+		f 4 -24 -22 -20 -18
+		f 4 22 16 18 20
+		f 4 24 29 -26 -29
+		mu 0 4 10 8 9 11
+		f 4 25 31 -27 -31
+		f 4 26 33 -28 -33
+		f 4 27 35 -25 -35
+		f 4 -36 -34 -32 -30
+		f 4 34 28 30 32
+		f 4 39 38 -38 -37
+		mu 0 4 4 5 6 7
+		f 4 42 41 -41 -39
+		f 4 45 44 -44 -42
+		f 4 47 36 -47 -45
+		f 4 37 40 43 46
+		f 4 -46 -43 -40 -48
+		f 4 51 50 -50 -49
+		mu 0 4 12 13 14 15
+		f 4 54 53 -53 -51
+		f 4 57 56 -56 -54
+		f 4 59 48 -59 -57
+		f 4 49 52 55 58
+		f 4 -58 -55 -52 -60;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+	setAttr ".ai_subdiv_type" 1;
+createNode transform -n "chest";
+	rename -uid "265C9619-41C2-F1A4-1021-2DA054129821";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 8.8748291877311338 0.5 29.082421622504398 ;
+	setAttr ".s" -type "double3" 2.0027864483245019 2.0027864483245019 2.0027864483245019 ;
+	setAttr ".rp" -type "double3" 0 -0.5 0 ;
+	setAttr ".sp" -type "double3" 0 -0.5 0 ;
+createNode transform -n "chestBase" -p "chest";
+	rename -uid "5341C0F3-4709-F3B9-20D8-9F914A8A07D7";
+	setAttr ".s" -type "double3" 1.4772735953058931 0.5867147814304674 1 ;
+	setAttr ".rp" -type "double3" 0 -0.5 0 ;
+	setAttr ".sp" -type "double3" 0 -0.5 0 ;
+createNode mesh -n "chestBaseShape" -p "|chest|chestBase";
+	rename -uid "79D79002-4268-5174-5A38-79A3D97EA360";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr ".pv" -type "double2" 0.49609503149986267 0.5 ;
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+createNode transform -n "chestLid" -p "chest";
+	rename -uid "5C530B92-4F17-FBB8-862C-E687431E4E4C";
+	setAttr ".t" -type "double3" 0 0.086714789271354675 0 ;
+	setAttr ".s" -type "double3" 0.73711448142277947 0.49894751491012312 0.49894751491012312 ;
+	setAttr ".rp" -type "double3" 0 0 -0.49999999999999872 ;
+	setAttr ".sp" -type "double3" 0 0 -1.002109410425797 ;
+	setAttr ".spt" -type "double3" 0 0 0.50210941042579549 ;
+createNode mesh -n "chestLidShape" -p "|chest|chestLid";
+	rename -uid "2C28EFB8-4749-81D5-6BDE-2F8106C598C3";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr ".pv" -type "double2" 0.83675872708041454 0.1497333019207685 ;
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+createNode transform -n "chest1";
+	rename -uid "2EE10154-4B52-E1F1-A29F-76A0B2BB294C";
+	setAttr ".t" -type "double3" -0.086194414756150195 0 0.2347189368740068 ;
+	setAttr ".r" -type "double3" 0 -22.212581812525379 0 ;
+	setAttr ".rp" -type "double3" 8.8748291877311338 0 29.082421622504398 ;
+	setAttr ".rpt" -type "double3" -1.0658141036401503e-14 0 5.3290705182007514e-15 ;
+	setAttr ".sp" -type "double3" 8.8748291877311338 0 29.082421622504398 ;
+createNode transform -n "chestBase" -p "chest1";
+	rename -uid "2C596823-4076-A353-B6FB-23954973D4C4";
+	setAttr ".rp" -type "double3" 8.8748291877311338 0 29.082421622504398 ;
+	setAttr ".sp" -type "double3" 8.8748291877311338 0 29.082421622504398 ;
+createNode mesh -n "chestBaseShape" -p "|chest1|chestBase";
+	rename -uid "20389410-4A5D-6F4F-F8A6-87B5631D8FF6";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr -s 6 ".gtag";
+	setAttr ".gtag[0].gtagnm" -type "string" "back";
+	setAttr ".gtag[0].gtagcmp" -type "componentList" 7 "f[2]" "f[7]" "f[11]" "f[18:25]" "f[30:33]" "f[42:49]" "f[54:57]";
+	setAttr ".gtag[1].gtagnm" -type "string" "bottom";
+	setAttr ".gtag[1].gtagcmp" -type "componentList" 3 "f[3]" "f[8]" "f[12]";
+	setAttr ".gtag[2].gtagnm" -type "string" "front";
+	setAttr ".gtag[2].gtagcmp" -type "componentList" 7 "f[0]" "f[9]" "f[13:17]" "f[26:29]" "f[34:41]" "f[50:53]" "f[58:61]";
+	setAttr ".gtag[3].gtagnm" -type "string" "left";
+	setAttr ".gtag[3].gtagcmp" -type "componentList" 3 "f[5]" "f[66:69]" "f[74:77]";
+	setAttr ".gtag[4].gtagnm" -type "string" "right";
+	setAttr ".gtag[4].gtagcmp" -type "componentList" 3 "f[4]" "f[62:65]" "f[70:73]";
+	setAttr ".gtag[5].gtagnm" -type "string" "top";
+	setAttr ".gtag[5].gtagcmp" -type "componentList" 4 "f[1]" "f[6]" "f[10]" "f[78:93]";
+	setAttr ".pv" -type "double2" 0.49609503149986267 0.5 ;
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr -s 136 ".uvst[0].uvsp[0:135]" -type "float2" 0.38994229 0.73953319
+		 0.365666 0.66300201 0.4592858 0.14527392 0.60138315 0.43288386 0.46206203 0.6930126
+		 0.085181952 0.66655916 0.74604684 0.4338938 0.45817137 0.28801286 0.91430473 8.3446503e-07
+		 0.79919523 0.28051329 0.79915661 8.3446503e-07 0.57902735 0.4555577 0.87277102 0.60344219
+		 0.47957885 0.45760393 0.18960914 0.47051132 0.57984817 0.57894826 0.057151943 0.47049022
+		 0.4812898 0.58097708 0.057108819 0.73947966 0.18956608 0.73950076 0.32888672 0.61022073
+		 0.60500658 0.12215185 0.60298514 0.022695661 0.48157972 0.12295139 0.47954154 0.024389982
+		 0.32202289 0.7395215 0.60380936 0.31131744 0.48032004 0.31063259 0.87739873 0.73783302
+		 0.45447969 0.73954272 0.60311776 0.41033709 0.47965604 0.40954387 0.57165194 0.7824496
+		 0.32206562 0.47053266 0.76816595 0.45665574 0.76753318 0.58019841 2.9802322e-08 0.91058135
+		 0.86718512 0.45732129 0.45452282 0.4705534 0.86644608 0.5807997 0.60495996 0.1669842
+		 0.48146379 0.16754675 0.60439909 0.26647401 0.48089826 0.26599097 0.62386221 0.4555912
+		 0.62444824 0.57907951 0.72334391 0.45609808 0.72290283 0.57965398 0.57374281 0.46120334
+		 0.48552394 0.4625113 0.57398123 0.57402992 0.48651671 0.57533956 0.59936988 0.11685419
+		 0.59807158 0.028635025 0.48647946 0.11706805 0.48517963 0.029619098 0.59875023 0.31712079
+		 0.48584193 0.31599116 0.59760493 0.40495813 0.48470408 0.40373993 0.77397144 0.46171486
+		 0.77288932 0.57467139 0.86180902 0.46283627 0.86064005 0.57575476 0.59992003 0.17285752
+		 0.48698944 0.17284834 0.5988884 0.26107645 0.48593575 0.26019204 0.62974471 0.46062076
+		 0.62976277 0.57356167 0.71797943 0.4616369 0.71710175 0.57462072 0.75798941 0.60344684
+		 0.77712607 0.25800252 0.75799847 0.8293978 0.87278026 0.82939327 0.77697468 0.022184372
+		 0.79952306 4.3392181e-05 0.79960698 0.22599441 0.91438866 0.22595179 0.65042984 0.25830269
+		 0 1 0.11478168 1 0.11478174 0.91058135 0.65027064 0.022521377 0.57166523 0.69303083
+		 0.45688364 0.69301367 0.45687032 0.78243232 0.10741425 0.64420861 0.87740827 0.82725167
+		 0.99219 0.82723939 0.99218047 0.73782098 0.34320688 0.64109999 0.32763043 0.52081084
+		 0.21286003 0.52242351 0.21411632 0.61183321 0.10552251 0.51752269 0.57684368 0.69303083
+		 0.57685786 0.60361218 0.46207622 0.60359406 0.34128606 0.51441181 0.27516052 0.73954654
+		 0.27517107 0.82896507 0.38995281 0.82895184 0.7709502 0.25323224 0.77123773 0.02748096
+		 0.65617317 0.25301337 0.65645218 0.027283192 0.11209905 0.63796884 0.3378391 0.63542968
+		 0.11088353 0.52319908 0.336602 0.52065241 0.1896053 0.49203062 0.07866779 0.49201262
+		 0.07863155 0.7179637 0.18956953 0.71798134 0.43300021 0.49206924 0.32206258 0.49205148
+		 0.43296388 0.71802032 0.32202628 0.71800256 0.62768269 0.14452219 0.62656653 0.28920782
+		 0.60216224 0.60124409 0.74492282 0.60237169 0.88985562 0.43517828 0.45691323 0.43161547
+		 0.62525189 0.43301713 0.62824446 0.28048134 0.62819672 1.5735626e-05 0.88852823 0.60353172
+		 0.45687032 0.0024196506 0.45687032 0.43531775 0.36351424 0.49205828 0.62529171 0
+		 0.45930636 0.60364079 0.083067358 0.49561769;
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 96 ".pt[0:95]" -type "float3"  7.8954973 0.5 29.583815 9.8541613 
+		0.5 29.583815 7.8954973 0.67506438 29.583815 9.8541613 0.67506438 29.583815 7.8954973 
+		0.67506438 28.581028 9.8541613 0.67506438 28.581028 7.8954973 0.5 28.581028 9.8541613 
+		0.5 28.581028 9.201273 0.67506438 29.583815 9.201273 0.67506438 28.581028 9.201273 
+		0.5 28.581028 9.201273 0.5 29.583815 8.5483856 0.67506438 29.583815 8.5483856 0.67506438 
+		28.581028 8.5483856 0.5 28.581028 8.5483856 0.5 29.583815 8.0015669 0.52387047 29.583815 
+		8.4423161 0.52387047 29.583815 8.4423161 0.65119398 29.583815 8.0015669 0.65119398 
+		29.583815 8.0015669 0.65119398 28.581028 8.4423161 0.65119398 28.581028 8.4423161 
+		0.52387047 28.581028 8.0015669 0.52387047 28.581028 9.3073425 0.65119398 28.581028 
+		9.3073425 0.52387047 28.581028 9.7480917 0.65119398 28.581028 9.7480917 0.52387047 
+		28.581028 9.3073425 0.52387047 29.583815 9.3073425 0.65119398 29.583815 9.7480917 
+		0.52387047 29.583815 9.7480917 0.65119398 29.583815 8.6544542 0.65119398 28.581028 
+		8.6544542 0.52387047 28.581028 9.0952044 0.65119398 28.581028 9.0952044 0.52387047 
+		28.581028 8.6544542 0.52387047 29.583815 8.6544542 0.65119398 29.583815 9.0952044 
+		0.52387047 29.583815 9.0952044 0.65119398 29.583815 8.0015669 0.52387047 29.553732 
+		8.4423161 0.52387047 29.553732 8.4423161 0.65119398 29.553732 8.0015669 0.65119398 
+		29.553732 8.0015669 0.65119398 28.611113 8.4423161 0.65119398 28.611113 8.4423161 
+		0.52387047 28.611113 8.0015669 0.52387047 28.611113 9.3073425 0.65119398 28.611113 
+		9.3073425 0.52387047 28.611113 9.7480917 0.65119398 28.611113 9.7480917 0.52387047 
+		28.611113 9.3073425 0.52387047 29.553732 9.3073425 0.65119398 29.553732 9.7480917 
+		0.52387047 29.553732 9.7480917 0.65119398 29.553732 8.6544542 0.65119398 28.611113 
+		8.6544542 0.52387047 28.611113 9.0952044 0.65119398 28.611113 9.0952044 0.52387047 
+		28.611113 8.6544542 0.52387047 29.553732 8.6544542 0.65119398 29.553732 9.0952044 
+		0.52387047 29.553732 9.0952044 0.65119398 29.553732 9.8541613 0.52387047 28.661251 
+		9.8541613 0.52387047 29.503592 9.8541613 0.65119398 28.661251 9.8541613 0.65119398 
+		29.503592 7.8954973 0.52387047 28.661251 7.8954973 0.52387047 29.503592 7.8954973 
+		0.65119398 29.503592 7.8954973 0.65119398 28.661251 9.8143854 0.52387047 28.661251 
+		9.8143854 0.52387047 29.503592 9.8143854 0.65119398 28.661251 9.8143854 0.65119398 
+		29.503592 7.9352732 0.52387047 28.661251 7.9352732 0.52387047 29.503592 7.9352732 
+		0.65119398 29.503592 7.9352732 0.65119398 28.661251 8.0015669 0.67506438 29.503592 
+		8.5483856 0.67506438 29.503592 8.5483856 0.67506438 28.661251 8.0015669 0.67506438 
+		28.661251 9.201273 0.67506438 29.503592 9.7480917 0.67506438 29.503592 9.7480917 
+		0.67506438 28.661251 9.201273 0.67506438 28.661251 8.0015669 0.51233739 29.503592 
+		8.5483856 0.51233739 29.503592 8.5483856 0.51233739 28.661251 8.0015669 0.51233739 
+		28.661251 9.201273 0.51233739 29.503592 9.7480917 0.51233739 29.503592 9.7480917 
+		0.51233739 28.661251 9.201273 0.51233739 28.661251;
+	setAttr -s 96 ".vt[0:95]"  -0.5 -0.5 0.5 0.5 -0.5 0.5 -0.5 0.5 0.5 0.5 0.5 0.5
+		 -0.5 0.5 -0.5 0.5 0.5 -0.5 -0.5 -0.5 -0.5 0.5 -0.5 -0.5 0.16666663 0.5 0.5 0.16666663 0.5 -0.5
+		 0.16666663 -0.5 -0.5 0.16666663 -0.5 0.5 -0.16666669 0.5 0.5 -0.16666669 0.5 -0.5
+		 -0.16666669 -0.5 -0.5 -0.16666669 -0.5 0.5 -0.4458462 -0.36364758 0.5 -0.2208205 -0.36364758 0.5
+		 -0.2208205 0.36364758 0.5 -0.4458462 0.36364758 0.5 -0.4458462 0.36364758 -0.5 -0.2208205 0.36364758 -0.5
+		 -0.2208205 -0.36364758 -0.5 -0.4458462 -0.36364758 -0.5 0.22082044 0.36364758 -0.5
+		 0.22082044 -0.36364758 -0.5 0.4458462 0.36364758 -0.5 0.4458462 -0.36364758 -0.5
+		 0.22082044 -0.36364758 0.5 0.22082044 0.36364758 0.5 0.4458462 -0.36364758 0.5 0.4458462 0.36364758 0.5
+		 -0.11251287 0.36364758 -0.5 -0.11251287 -0.36364758 -0.5 0.11251281 0.36364758 -0.5
+		 0.11251281 -0.36364758 -0.5 -0.11251287 -0.36364758 0.5 -0.11251287 0.36364758 0.5
+		 0.11251281 -0.36364758 0.5 0.11251281 0.36364758 0.5 -0.4458462 -0.36364758 0.47
+		 -0.2208205 -0.36364758 0.47 -0.2208205 0.36364758 0.47 -0.4458462 0.36364758 0.47
+		 -0.4458462 0.36364758 -0.47 -0.2208205 0.36364758 -0.47 -0.2208205 -0.36364758 -0.47
+		 -0.4458462 -0.36364758 -0.47 0.22082044 0.36364758 -0.47 0.22082044 -0.36364758 -0.47
+		 0.4458462 0.36364758 -0.47 0.4458462 -0.36364758 -0.47 0.22082044 -0.36364758 0.47
+		 0.22082044 0.36364758 0.47 0.4458462 -0.36364758 0.47 0.4458462 0.36364758 0.47 -0.11251287 0.36364758 -0.47
+		 -0.11251287 -0.36364758 -0.47 0.11251281 0.36364758 -0.47 0.11251281 -0.36364758 -0.47
+		 -0.11251287 -0.36364758 0.47 -0.11251287 0.36364758 0.47 0.11251281 -0.36364758 0.47
+		 0.11251281 0.36364758 0.47 0.5 -0.36364758 -0.42000002 0.5 -0.36364758 0.42000002
+		 0.5 0.36364755 -0.42000002 0.5 0.36364755 0.42000002 -0.5 -0.36364758 -0.42000002
+		 -0.5 -0.36364758 0.42000002 -0.5 0.36364755 0.42000002 -0.5 0.36364755 -0.42000002
+		 0.47969234 -0.36364758 -0.42000002 0.47969234 -0.36364758 0.42000002 0.47969234 0.36364755 -0.42000002
+		 0.47969234 0.36364755 0.42000002 -0.47969234 -0.36364758 -0.42000002 -0.47969234 -0.36364758 0.42000002
+		 -0.47969234 0.36364755 0.42000002 -0.47969234 0.36364755 -0.42000002 -0.4458462 0.5 0.42000002
+		 -0.16666669 0.5 0.42000002 -0.16666669 0.5 -0.42000002 -0.4458462 0.5 -0.42000002
+		 0.16666663 0.5 0.42000002 0.4458462 0.5 0.42000002 0.4458462 0.5 -0.42000002 0.16666663 0.5 -0.42000002
+		 -0.4458462 -0.42952675 0.42000002 -0.16666669 -0.42952675 0.42000002 -0.16666669 -0.42952675 -0.42000002
+		 -0.4458462 -0.42952675 -0.42000002 0.16666663 -0.42952675 0.42000002 0.4458462 -0.42952675 0.42000002
+		 0.4458462 -0.42952675 -0.42000002 0.16666663 -0.42952675 -0.42000002;
+	setAttr -s 188 ".ed";
+	setAttr ".ed[0:165]"  0 15 0 2 12 0 4 13 0 6 14 0 0 2 0 1 3 0 2 4 0 3 5 0
+		 4 6 0 5 7 0 6 0 0 7 1 0 8 3 0 9 5 0 10 7 0 9 10 1 11 1 0 10 11 1 11 8 1 12 8 0 13 9 0
+		 14 10 0 13 14 1 15 11 0 14 15 1 15 12 1 0 16 1 15 17 1 16 17 0 12 18 1 17 18 0 2 19 1
+		 19 18 0 16 19 0 4 20 1 13 21 1 20 21 0 14 22 1 21 22 0 6 23 1 23 22 0 20 23 0 9 24 1
+		 10 25 1 24 25 0 5 26 1 24 26 0 7 27 1 26 27 0 25 27 0 11 28 1 8 29 1 28 29 0 1 30 1
+		 28 30 0 3 31 1 30 31 0 29 31 0 13 32 1 14 33 1 32 33 0 9 34 1 32 34 0 10 35 1 34 35 0
+		 33 35 0 15 36 1 12 37 1 36 37 0 11 38 1 36 38 0 8 39 1 38 39 0 37 39 0 16 40 0 17 41 0
+		 40 41 0 18 42 0 41 42 0 19 43 0 43 42 0 40 43 0 20 44 0 21 45 0 44 45 0 22 46 0 45 46 0
+		 23 47 0 47 46 0 44 47 0 24 48 0 25 49 0 48 49 0 26 50 0 48 50 0 27 51 0 50 51 0 49 51 0
+		 28 52 0 29 53 0 52 53 0 30 54 0 52 54 0 31 55 0 54 55 0 53 55 0 32 56 0 33 57 0 56 57 0
+		 34 58 0 56 58 0 35 59 0 58 59 0 57 59 0 36 60 0 37 61 0 60 61 0 38 62 0 60 62 0 39 63 0
+		 62 63 0 61 63 0 7 64 1 1 65 1 64 65 0 5 66 1 66 64 0 3 67 1 67 66 0 65 67 0 6 68 1
+		 0 69 1 68 69 0 2 70 1 69 70 0 4 71 1 70 71 0 71 68 0 64 72 0 65 73 0 72 73 0 66 74 0
+		 74 72 0 67 75 0 75 74 0 73 75 0 68 76 0 69 77 0 76 77 0 70 78 0 77 78 0 71 79 0 78 79 0
+		 79 76 0 2 80 1 12 81 1 80 81 0 13 82 1 4 83 1 83 82 0 80 83 0 8 84 1 3 85 1 84 85 0
+		 5 86 1 85 86 0;
+	setAttr ".ed[166:187]" 9 87 1 87 86 0 81 84 0 82 87 0 80 88 0 81 89 1 88 89 0
+		 82 90 1 89 90 1 83 91 0 91 90 0 88 91 0 84 92 1 85 93 0 92 93 0 86 94 0 93 94 0 87 95 1
+		 95 94 0 92 95 1 89 92 0 90 95 0;
+	setAttr -s 94 -ch 376 ".fc[0:93]" -type "polyFaces" 
+		f 4 76 78 -81 -82
+		mu 0 4 0 103 102 101
+		f 4 172 174 -177 -178
+		f 4 84 86 -89 -90
+		mu 0 4 4 99 98 97
+		f 4 3 24 -1 -11
+		f 4 -141 -143 -145 -146
+		mu 0 4 8 79 78 77
+		f 4 148 150 152 153
+		mu 0 4 12 75 74 72
+		f 4 180 182 -185 -186
+		f 4 -93 94 96 -98
+		mu 0 4 20 95 94 93
+		f 4 -18 14 11 -17
+		f 4 -101 102 104 -106
+		mu 0 4 28 91 90 89
+		f 4 186 185 -188 -175
+		f 4 -109 110 112 -114
+		mu 0 4 32 87 86 85
+		f 4 -25 21 17 -24
+		f 4 -117 118 120 -122
+		mu 0 4 36 83 82 81
+		f 4 0 27 -29 -27
+		mu 0 4 131 3 11 13
+		f 4 25 29 -31 -28
+		mu 0 4 3 122 15 11
+		f 4 -2 31 32 -30
+		mu 0 4 122 134 17 15
+		f 4 -5 26 33 -32
+		mu 0 4 134 131 13 17
+		f 4 2 35 -37 -35
+		mu 0 4 133 120 21 22
+		f 4 22 37 -39 -36
+		mu 0 4 120 2 23 21
+		f 4 -4 39 40 -38
+		mu 0 4 2 130 24 23
+		f 4 -9 34 41 -40
+		mu 0 4 130 133 22 24
+		f 4 -16 42 44 -44
+		mu 0 4 7 121 26 27
+		f 4 13 45 -47 -43
+		mu 0 4 121 126 30 26
+		f 4 9 47 -49 -46
+		mu 0 4 126 125 31 30
+		f 4 -15 43 49 -48
+		mu 0 4 125 7 27 31
+		f 4 -19 50 52 -52
+		mu 0 4 123 6 34 35
+		f 4 16 53 -55 -51
+		mu 0 4 6 124 37 34
+		f 4 5 55 -57 -54
+		mu 0 4 124 129 39 37
+		f 4 -13 51 57 -56
+		mu 0 4 129 123 35 39
+		f 4 -23 58 60 -60
+		mu 0 4 2 120 40 41
+		f 4 20 61 -63 -59
+		mu 0 4 120 121 42 40
+		f 4 15 63 -65 -62
+		mu 0 4 121 7 43 42
+		f 4 -22 59 65 -64
+		mu 0 4 7 2 41 43
+		f 4 -26 66 68 -68
+		mu 0 4 122 3 44 45
+		f 4 23 69 -71 -67
+		mu 0 4 3 6 46 44
+		f 4 18 71 -73 -70
+		mu 0 4 6 123 47 46
+		f 4 -20 67 73 -72
+		mu 0 4 123 122 45 47
+		f 4 28 75 -77 -75
+		mu 0 4 13 11 48 49
+		f 4 30 77 -79 -76
+		mu 0 4 11 15 50 48
+		f 4 -33 79 80 -78
+		mu 0 4 15 17 51 50
+		f 4 -34 74 81 -80
+		mu 0 4 17 13 49 51
+		f 4 36 83 -85 -83
+		mu 0 4 22 21 52 53
+		f 4 38 85 -87 -84
+		mu 0 4 21 23 54 52
+		f 4 -41 87 88 -86
+		mu 0 4 23 24 55 54
+		f 4 -42 82 89 -88
+		mu 0 4 24 22 53 55
+		f 4 -45 90 92 -92
+		mu 0 4 27 26 56 57
+		f 4 46 93 -95 -91
+		mu 0 4 26 30 58 56
+		f 4 48 95 -97 -94
+		mu 0 4 30 31 59 58
+		f 4 -50 91 97 -96
+		mu 0 4 31 27 57 59
+		f 4 -53 98 100 -100
+		mu 0 4 35 34 60 61
+		f 4 54 101 -103 -99
+		mu 0 4 34 37 62 60
+		f 4 56 103 -105 -102
+		mu 0 4 37 39 63 62
+		f 4 -58 99 105 -104
+		mu 0 4 39 35 61 63
+		f 4 -61 106 108 -108
+		mu 0 4 41 40 64 65
+		f 4 62 109 -111 -107
+		mu 0 4 40 42 66 64
+		f 4 64 111 -113 -110
+		mu 0 4 42 43 67 66
+		f 4 -66 107 113 -112
+		mu 0 4 43 41 65 67
+		f 4 -69 114 116 -116
+		mu 0 4 45 44 68 69
+		f 4 70 117 -119 -115
+		mu 0 4 44 46 70 68
+		f 4 72 119 -121 -118
+		mu 0 4 46 47 71 70
+		f 4 -74 115 121 -120
+		mu 0 4 47 45 69 71
+		f 4 -12 122 124 -124
+		mu 0 4 10 9 73 76
+		f 4 -10 125 126 -123
+		mu 0 4 9 127 80 73
+		f 4 -8 127 128 -126
+		mu 0 4 127 128 84 80
+		f 4 -6 123 129 -128
+		mu 0 4 128 10 76 84
+		f 4 10 131 -133 -131
+		mu 0 4 1 5 88 92
+		f 4 4 133 -135 -132
+		mu 0 4 5 135 96 88
+		f 4 6 135 -137 -134
+		mu 0 4 135 132 100 96
+		f 4 8 130 -138 -136
+		mu 0 4 132 1 92 100
+		f 4 -125 138 140 -140
+		mu 0 4 76 73 104 105
+		f 4 -127 141 142 -139
+		mu 0 4 73 80 106 104
+		f 4 -129 143 144 -142
+		mu 0 4 80 84 107 106
+		f 4 -130 139 145 -144
+		mu 0 4 84 76 105 107
+		f 4 132 147 -149 -147
+		mu 0 4 92 88 108 109
+		f 4 134 149 -151 -148
+		mu 0 4 88 96 110 108
+		f 4 136 151 -153 -150
+		mu 0 4 96 100 111 110
+		f 4 137 146 -154 -152
+		mu 0 4 100 92 109 111
+		f 4 1 155 -157 -155
+		mu 0 4 16 14 112 113
+		f 4 -3 158 159 -158
+		mu 0 4 19 18 114 115
+		f 4 -7 154 160 -159
+		mu 0 4 18 16 113 114
+		f 4 12 162 -164 -162
+		mu 0 4 33 38 116 117
+		f 4 7 164 -166 -163
+		mu 0 4 38 29 118 116
+		f 4 -14 166 167 -165
+		mu 0 4 29 25 119 118
+		f 4 19 161 -169 -156
+		mu 0 4 14 33 117 112
+		f 4 -21 157 169 -167
+		mu 0 4 25 19 115 119
+		f 4 156 171 -173 -171
+		f 4 -160 175 176 -174
+		f 4 -161 170 177 -176
+		f 4 163 179 -181 -179
+		f 4 165 181 -183 -180
+		f 4 -168 183 184 -182
+		f 4 168 178 -187 -172
+		f 4 -170 173 187 -184;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "chestLid" -p "chest1";
+	rename -uid "FA8C9A3D-43C2-0798-256D-20A85F16474B";
+	setAttr ".rp" -type "double3" 8.8748291877311338 1.1750644289842351 28.081028398342148 ;
+	setAttr ".sp" -type "double3" 8.8748291877311338 1.1750644289842351 28.081028398342145 ;
+createNode mesh -n "chestLidShape" -p "|chest1|chestLid";
+	rename -uid "750CA52C-4725-4781-F9C1-0DB8114230C8";
+	setAttr -k off ".v";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr -s 10 ".gtag";
+	setAttr ".gtag[0].gtagnm" -type "string" "bottom";
+	setAttr ".gtag[0].gtagcmp" -type "componentList" 3 "f[8:15]" "f[174:183]" "f[194:203]";
+	setAttr ".gtag[1].gtagnm" -type "string" "bottomRing";
+	setAttr ".gtag[1].gtagcmp" -type "componentList" 1 "e[0:7]";
+	setAttr ".gtag[2].gtagnm" -type "string" "cylBottomCap";
+	setAttr ".gtag[2].gtagcmp" -type "componentList" 2 "vtx[0:8]" "vtx[18]";
+	setAttr ".gtag[3].gtagnm" -type "string" "cylBottomRing";
+	setAttr ".gtag[3].gtagcmp" -type "componentList" 1 "vtx[0:8]";
+	setAttr ".gtag[4].gtagnm" -type "string" "cylSides";
+	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "vtx[0:17]";
+	setAttr ".gtag[5].gtagnm" -type "string" "cylTopCap";
+	setAttr ".gtag[5].gtagcmp" -type "componentList" 2 "vtx[9:17]" "vtx[19]";
+	setAttr ".gtag[6].gtagnm" -type "string" "cylTopRing";
+	setAttr ".gtag[6].gtagcmp" -type "componentList" 1 "vtx[9:17]";
+	setAttr ".gtag[7].gtagnm" -type "string" "sides";
+	setAttr ".gtag[7].gtagcmp" -type "componentList" 4 "f[0:7]" "f[26:32]" "f[35:42]" "f[45:153]";
+	setAttr ".gtag[8].gtagnm" -type "string" "top";
+	setAttr ".gtag[8].gtagcmp" -type "componentList" 3 "f[16:23]" "f[184:193]" "f[204:213]";
+	setAttr ".gtag[9].gtagnm" -type "string" "topRing";
+	setAttr ".gtag[9].gtagcmp" -type "componentList" 1 "e[8:15]";
+	setAttr ".pv" -type "double2" 0.83675872708041454 0.1497333019207685 ;
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr -s 292 ".uvst[0].uvsp";
+	setAttr ".uvst[0].uvsp[0:249]" -type "float2" 0.60225105 0.87294769 0.038545728
+		 0.39149106 0.63148069 0.96209764 0.1272471 0.41135895 0.032225609 0.33953381 0.68063694
+		 0.96210456 0.030030191 0.28639007 0.72979349 0.96211165 0.030411124 0.23316312 0.77894998
+		 0.96211869 0.03277117 0.18031466 0.8281064 0.96212572 0.037189245 0.1282177 0.87726283
+		 0.96213263 0.044544995 0.077867031 0.92641926 0.96213979 0.052345157 0.051229715
+		 0.13221526 0.05955112 0.68150753 0.23893058 0.64187497 0.83857846 0.63263279 0.73657131
+		 0.71784836 0.21447039 0.74206215 0.17796504 0.75046325 0.1349721 0.74177176 0.092037201
+		 0.71731144 0.055696368 0.68080628 0.031482458 0.65934694 0.027289271 0.97853237 0.73782551
+		 0.23470962 0.81956607 0.9785338 0.62983489 0.20988834 0.85406089 0.17312455 0.876315
+		 0.12958455 0.88257575 0.087439179 0.87177348 0.053620577 0.8456409 0.033601046 0.80946392
+		 0.031850815 0.78987253 0.51903474 0.86057621 0.3295877 0.087301493 0.56823528 0.94969773
+		 0.42412746 0.13157439 0.46987844 0.86060059 0.42639148 0.1847204 0.42072189 0.86062485
+		 0.42607319 0.23796129 0.3715657 0.86064911 0.4237504 0.29082823 0.32240915 0.86067343
+		 0.41935778 0.34294546 0.27325273 0.86069751 0.41202569 0.39331543 0.24401027 0.86071205
+		 0.40424085 0.41996562 0.32908243 0.059907913 0.40931261 0.051123261 0.90322256 0.2805146
+		 0.18645519 0.089470029 0.95237774 0.36966085 0.27498746 0.13852823 0.85406601 0.280514
+		 0.27478957 0.18712866 0.80490959 0.28051329 0.27395928 0.23571992 0.7557531 0.28051269
+		 0.2725907 0.28433919 0.70659679 0.28051209 0.2711277 0.3331418 0.65744025 0.2805115
+		 0.27002025 0.38184702 0.62819785 0.28051114 0.2667734 0.4087708 0.18970507 0.062546015
+		 0.27109563 0.062379837 0.30437589 0.13744974 0.30172056 0.086021543 0.32201129 0.08643353
+		 0.3256712 0.13669705 0.0059920549 0.81545895 0.030270696 0.86445189 0.43232799 0.13074136
+		 0.42505884 0.076870322 0.30506128 0.18674266 0.32706785 0.18627918 0.073540926 0.89847445
+		 0.43460047 0.18461645 0.30442572 0.23569691 0.32659733 0.23570824 0.12731659 0.91265595
+		 0.43425322 0.23831773 0.30275154 0.28458858 0.32473958 0.28498256 0.18297672 0.90486425
+		 0.43190348 0.29160058 0.30024266 0.33377683 0.32151484 0.33415461 0.23064387 0.87591136
+		 0.42743278 0.34425855 0.29733974 0.3852663 0.31707191 0.38434291 0.26172423 0.82817459
+		 0.41924858 0.39613402 0.29383689 0.43686938 0.31911707 0.41782129 0.27176023 0.77485484
+		 0.40744448 0.42701638 0.29836589 0.034465551 0.32387936 0.053946376 0 0.7625224 0.4125694
+		 0.043759465 0.15624636 0.1375246 0.15915787 0.086035967 0.17911178 0.088035345 0.17739606
+		 0.13800442 0.28303289 0.13834918 0.28201449 0.088512778 0.15372849 0.18671131 0.17568177
+		 0.18691564 0.28302997 0.18710864 0.15203899 0.2356019 0.17421639 0.23556542 0.28224653
+		 0.23574817 0.15137869 0.2845552 0.17341435 0.28420436 0.28079158 0.28439844 0.15203321
+		 0.33384657 0.17338681 0.33296168 0.27908218 0.33330929 0.15465307 0.38527298 0.17437774
+		 0.38279533 0.27736992 0.38327825 0.157969 0.43683887 0.18091881 0.41549206 0.27107108
+		 0.41517365 0.16267788 0.034442306 0.18541193 0.056141257 0.27545774 0.055816531 0.61778903
+		 0.87296224 0.66988593 0.86179566 0.031217813 0.39423347 0.043671131 0.42737091 0.13244933
+		 0.41732478 0.13434625 0.38484311 0.7162559 0.8328234 0.024021566 0.34034526 0.13072753
+		 0.33457971 0.74586558 0.78642619 0.021820784 0.28647161 0.12936825 0.28499901 0.7547003
+		 0.73152494 0.022233784 0.2327857 0.12986982 0.23557091 0.74148834 0.6769079 0.024620593
+		 0.17952704 0.13174719 0.18629897 0.70801401 0.63230991 0.029117346 0.12689281 0.13498437
+		 0.13713026 0.65746951 0.60605323 0.037325859 0.075039744 0.13943994 0.086945534 0.60342473
+		 0.60127985 0.049147427 0.044175625 0.13740897 0.05346489 0.60300857 0.73800766 0.13573384
+		 0.76106411 0.63673532 0.84405136 0.66290748 0.84199977 0.62446147 0.73697233 0.70086777
+		 0.81705916 0.72539073 0.77813435 0.73257732 0.73198652 0.72137475 0.68617737 0.69351846
+		 0.64901686 0.65259516 0.62641251 0.62575972 0.62754643 0.24193931 0.82133293 0.24343669
+		 0.79451364 0.13466609 0.78251523 0.21543515 0.859851 0.17572367 0.88393879 0.12902975
+		 0.89059448 0.083804727 0.87891316 0.047471404 0.8506881 0.026377439 0.81046367 0.026912332
+		 0.78421688 0.97853512 0.52184463 0.1342696 0.79068625 0.95709008 0.52611005 0.92066652
+		 0.55044675 0.89632881 0.58686984 0.8877821 0.6298337 0.89632773 0.67279816 0.92066443
+		 0.7092216 0.9570874 0.73355937 0.23856294 0.80015868 0.65971202 0.13527894 0.63185382
+		 0.63184476 0.65154344 0.63378036 0.6882993 0.65510356 0.71404123 0.68950975 0.72454321
+		 0.73222113 0.71792811 0.77521908 0.69524026 0.8114363 0.66119999 0.83490944 0.66007698
+		 0.24326873 0.98162007 0.36966121 0.27461833 0.090175152 0.98162138 0.28051555 0.95237875
+		 0.28051519 0.18528849 0.40893102 0.62819672 0.3696568 0.65743917 0.36965716 0.18178105
+		 0.38113666 0.70659554 0.36965775 0.1814363 0.33278656 0.75575197 0.36965847 0.18165624
+		 0.28418827 0.80490839 0.36965895 0.18250299 0.23559773 0.85406482 0.36965954 0.18388021
+		 0.18697882 0.90322119 0.36966014 0.18534636 0.13817608 0.41773796 0.079628706 0.59747779
+		 0.94968331 0.59743369 0.86053759 0.56819129 0.86055201 0.32431138 0.411731 0.24405432
+		 0.94985771 0.27329683 0.94984341 0.32455301 0.3832891 0.32245314 0.94981909 0.32950652
+		 0.33447397 0.37160951 0.94979465 0.33293545 0.28528488 0.42076594 0.94977051 0.33485228
+		 0.23579991 0.46992236 0.94974625 0.33526242 0.18612492 0.51907879 0.94972187 0.33366466
+		 0.13641787 0.95566165 0.96214384 0.13196361 0.087993383 0.95567453 0.87299824 0.92643189
+		 0.87299412 0.12699664 0.13680327 0.87727547 0.87298709 0.12355393 0.18598819 0.82811904
+		 0.87298006;
+	setAttr ".uvst[0].uvsp[250:291]" 0.12161571 0.23547029 0.77896261 0.87297302
+		 0.12117225 0.28514433 0.72980618 0.87296605 0.12273026 0.33485091 0.68064976 0.8729589
+		 0.1267646 0.38396859 0.63149345 0.87295198 0.046938598 0.42001212 0.60223818 0.96209335
+		 0.16361576 0.012688279 0.29648054 0.012895823 0.15983874 0.45841026 0.29290736 0.45862305
+		 0.40564716 2.3841858e-07 0.13644314 0.73949254 0.25152779 0.75082952 0.58147132 0.73941815
+		 0.58149397 0.62376523 0.050539672 0.47114277 0.43056238 0.0189358 0.021509171 0.74050623
+		 0.42512405 0.45145047 0.40155351 0.47055006 0.031498551 0.019724131 0.055070341 0.00065016747
+		 0.025629997 0.45216811 0.5937677 0.85371983 0.4446876 0.071197152 0.4539721 0.12827516
+		 0.45641923 0.18420601 0.45601821 0.23926568 0.45355546 0.29380655 0.44876254 0.3481102
+		 0.43918991 0.40236855 0.017393589 0.06877923 0.0077944398 0.12300885 0.0029742718
+		 0.1772815 0.00047266483 0.23178327 0 0.28681552 0.002368629 0.34274781 0.011574507
+		 0.39985883;
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 208 ".pt";
+	setAttr ".pt[0:165]" -type "float3"  8.3985462 1.1750644 29.083136 8.3985462 
+		1.174791 29.083082 8.3985462 1.1745591 29.082928 8.3985462 1.1744041 29.082695 8.3985462 
+		1.1743498 29.082422 8.3985462 1.1744041 29.082148 8.3985462 1.1745591 29.081917 8.3985462 
+		1.174791 29.08176 8.3985462 1.1750644 29.081707 9.3511124 1.1750644 29.083136 9.3511124 
+		1.174791 29.083082 9.3511124 1.1745591 29.082928 9.3511124 1.1744041 29.082695 9.3511124 
+		1.1743498 29.082422 9.3511124 1.1744041 29.082148 9.3511124 1.1745591 29.081917 9.3511124 
+		1.174791 29.08176 9.3511124 1.1750644 29.081707 8.3985462 1.1750644 29.082422 9.3511124 
+		1.1750644 29.082422 9.0335903 1.174791 29.08176 9.0335903 1.1745591 29.081917 9.0335903 
+		1.1744041 29.082148 9.0335903 1.1743498 29.082422 9.0335903 1.1744041 29.082695 9.0335903 
+		1.1745591 29.082928 9.0335903 1.174791 29.083082 9.0335903 1.1750644 29.083136 9.0335903 
+		1.1750644 29.081707 8.7160683 1.174791 29.08176 8.7160683 1.1745591 29.081917 8.7160683 
+		1.1744041 29.082148 8.7160683 1.1743498 29.082422 8.7160683 1.1744041 29.082695 8.7160683 
+		1.1745591 29.082928 8.7160683 1.174791 29.083082 8.7160683 1.1750644 29.083136 8.7160683 
+		1.1750644 29.081707 9.0852814 1.174791 29.08176 9.0852814 1.1745591 29.081917 9.2994204 
+		1.174791 29.08176 9.2994204 1.1745591 29.081917 9.0852814 1.1744041 29.082148 9.2994204 
+		1.1744041 29.082148 9.0852814 1.1743498 29.082422 9.2994204 1.1743498 29.082422 9.0852814 
+		1.1744041 29.082695 9.2994204 1.1744041 29.082695 9.0852814 1.1745591 29.082928 9.2994204 
+		1.1745591 29.082928 9.0852814 1.174791 29.083082 9.2994204 1.174791 29.083082 9.0852814 
+		1.174952 29.083115 9.2994204 1.174952 29.083115 9.0852814 1.174952 29.08173 9.2994204 
+		1.174952 29.08173 8.7677603 1.174791 29.08176 8.7677603 1.1745591 29.081917 8.9818983 
+		1.174791 29.08176 8.9818983 1.1745591 29.081917 8.7677603 1.1744041 29.082148 8.9818983 
+		1.1744041 29.082148 8.7677603 1.1743498 29.082422 8.9818983 1.1743498 29.082422 8.7677603 
+		1.1744041 29.082695 8.9818983 1.1744041 29.082695 8.7677603 1.1745591 29.082928 8.9818983 
+		1.1745591 29.082928 8.7677603 1.174791 29.083082 8.9818983 1.174791 29.083082 8.7677603 
+		1.174952 29.083115 8.9818983 1.174952 29.083115 8.7677603 1.174952 29.08173 8.9818983 
+		1.174952 29.08173 8.4502382 1.174952 29.083115 8.4502382 1.174791 29.083082 8.6643763 
+		1.174791 29.083082 8.6643763 1.174952 29.083115 8.4502382 1.1745591 29.082928 8.6643763 
+		1.1745591 29.082928 8.4502382 1.1744041 29.082695 8.6643763 1.1744041 29.082695 8.4502382 
+		1.1743498 29.082422 8.6643763 1.1743498 29.082422 8.4502382 1.1744041 29.082148 8.6643763 
+		1.1744041 29.082148 8.4502382 1.1745591 29.081917 8.6643763 1.1745591 29.081917 8.4502382 
+		1.174791 29.08176 8.6643763 1.174791 29.08176 8.4502382 1.174952 29.08173 8.6643763 
+		1.174952 29.08173 8.4502382 1.1749604 29.083073 8.4502382 1.1748077 29.083042 8.6643763 
+		1.1748077 29.083042 8.6643763 1.1749604 29.083073 8.4502382 1.1745901 29.082895 8.6643763 
+		1.1745901 29.082895 8.4502382 1.1744447 29.082678 8.6643763 1.1744447 29.082678 8.4502382 
+		1.1743935 29.082422 8.6643763 1.1743935 29.082422 8.4502382 1.1744447 29.082165 8.6643763 
+		1.1744447 29.082165 8.4502382 1.1745901 29.081947 8.6643763 1.1745901 29.081947 8.4502382 
+		1.1748077 29.081802 8.6643763 1.1748077 29.081802 8.4502382 1.1749604 29.081772 8.6643763 
+		1.1749604 29.081772 9.0852814 1.1748077 29.081802 9.0852814 1.1745901 29.081947 9.2994204 
+		1.1748077 29.081802 9.2994204 1.1745901 29.081947 9.0852814 1.1744447 29.082165 9.2994204 
+		1.1744447 29.082165 9.0852814 1.1743935 29.082422 9.2994204 1.1743935 29.082422 9.0852814 
+		1.1744447 29.082678 9.2994204 1.1744447 29.082678 9.0852814 1.1745901 29.082895 9.2994204 
+		1.1745901 29.082895 9.0852814 1.1748077 29.083042 9.2994204 1.1748077 29.083042 9.0852814 
+		1.1749604 29.083073 9.2994204 1.1749604 29.083073 9.0852814 1.1749604 29.081772 9.2994204 
+		1.1749604 29.081772 8.7677603 1.1748077 29.081802 8.7677603 1.1745901 29.081947 8.9818983 
+		1.1748077 29.081802 8.9818983 1.1745901 29.081947 8.7677603 1.1744447 29.082165 8.9818983 
+		1.1744447 29.082165 8.7677603 1.1743935 29.082422 8.9818983 1.1743935 29.082422 8.7677603 
+		1.1744447 29.082678 8.9818983 1.1744447 29.082678 8.7677603 1.1745901 29.082895 8.9818983 
+		1.1745901 29.082895 8.7677603 1.1748077 29.083042 8.9818983 1.1748077 29.083042 8.7677603 
+		1.1749604 29.083073 8.9818983 1.1749604 29.083073 8.7677603 1.1749604 29.081772 8.9818983 
+		1.1749604 29.081772 8.7160683 1.1750644 29.083021 8.4502382 1.1750644 29.082422 8.4502382 
+		1.1750644 29.083021 8.7160683 1.1750644 29.081821 8.4502382 1.1750644 29.081821 9.2994204 
+		1.1750644 29.083021 9.2994204 1.1750644 29.082422 9.0335903 1.1750644 29.083021 9.0335903 
+		1.1750644 29.081821 9.2994204 1.1750644 29.081821 8.7160683 1.1748191 29.083021 8.7160683 
+		1.1748191 29.082422 8.4502382 1.1748191 29.082422 8.4502382 1.1748191 29.083021 8.7160683 
+		1.1748191 29.081821 8.4502382 1.1748191 29.081821 9.2994204 1.1748191 29.083021 9.2994204 
+		1.1748191 29.082422 9.0335903 1.1748191 29.082422 9.0335903 1.1748191 29.083021;
+	setAttr ".pt[166:207]" 9.0335903 1.1748191 29.081821 9.2994204 1.1748191 29.081821 
+		8.3985462 1.1749499 29.082996 8.3985462 1.1748357 29.082973 8.3985462 1.1749499 29.082422 
+		8.3985462 1.1746417 29.082844 8.3985462 1.1745121 29.082651 8.3985462 1.1744666 29.082422 
+		8.3985462 1.1745121 29.082193 8.3985462 1.1746417 29.081999 8.3985462 1.1748357 29.081869 
+		8.3985462 1.1749499 29.081846 9.3511124 1.1749499 29.082996 9.3511124 1.1748357 29.082973 
+		9.3511124 1.1749499 29.082422 9.3511124 1.1746417 29.082844 9.3511124 1.1745121 29.082651 
+		9.3511124 1.1744666 29.082422 9.3511124 1.1745121 29.082193 9.3511124 1.1746417 29.081999 
+		9.3511124 1.1748357 29.081869 9.3511124 1.1749499 29.081846 8.4179306 1.1749499 29.082996 
+		8.4179306 1.1748357 29.082973 8.4179306 1.1749499 29.082422 8.4179306 1.1746417 29.082844 
+		8.4179306 1.1745121 29.082651 8.4179306 1.1744666 29.082422 8.4179306 1.1745121 29.082193 
+		8.4179306 1.1746417 29.081999 8.4179306 1.1748357 29.081869 8.4179306 1.1749499 29.081846 
+		9.331728 1.1749499 29.082996 9.331728 1.1748357 29.082973 9.331728 1.1749499 29.082422 
+		9.331728 1.1746417 29.082844 9.331728 1.1745121 29.082651 9.331728 1.1744666 29.082422 
+		9.331728 1.1745121 29.082193 9.331728 1.1746417 29.081999 9.331728 1.1748357 29.081869 
+		9.331728 1.1749499 29.081846;
+	setAttr -s 208 ".vt";
+	setAttr ".vt[0:165]"  -1 -5.0663948e-07 -0.99999994 -1 0.38268298 -0.92387915
+		 -1 0.70710647 -0.70710707 -1 0.92387837 -0.38268352 -1 1 -3.5762787e-07 -1 0.92387861 0.38268286
+		 -1 0.70710701 0.70710659 -1 0.38268358 0.92387891 -1 1.4901161e-07 1 1 -5.0663948e-07 -0.99999994
+		 1 0.38268298 -0.92387915 1 0.70710647 -0.70710707 1 0.92387837 -0.38268352 1 1 -3.5762787e-07
+		 1 0.92387861 0.38268286 1 0.70710701 0.70710659 1 0.38268358 0.92387891 1 1.4901161e-07 1
+		 -1 0 0 1 0 0 0.33333325 0.38268358 0.92387891 0.33333325 0.70710701 0.70710659 0.33333325 0.92387861 0.38268286
+		 0.33333325 1 -3.5762787e-07 0.33333325 0.92387837 -0.38268352 0.33333325 0.70710647 -0.70710707
+		 0.33333325 0.38268298 -0.92387921 0.33333325 -5.0663948e-07 -0.99999934 0.33333325 1.4901161e-07 1
+		 -0.33333337 0.38268358 0.92387891 -0.33333337 0.70710701 0.70710659 -0.33333337 0.92387861 0.38268286
+		 -0.33333337 1 -3.5762787e-07 -0.33333337 0.92387837 -0.38268352 -0.33333337 0.70710647 -0.70710707
+		 -0.33333337 0.38268298 -0.92387921 -0.33333337 -5.0663948e-07 -0.99999934 -0.33333337 1.4901161e-07 1
+		 0.44186455 0.38268358 0.92387891 0.44186455 0.70710701 0.70710659 0.89146882 0.38268358 0.92387891
+		 0.89146882 0.70710701 0.70710659 0.44186455 0.92387861 0.38268286 0.89146882 0.92387861 0.38268286
+		 0.44186455 1 -3.5762787e-07 0.89146882 1 -3.5762787e-07 0.44186455 0.92387837 -0.38268352
+		 0.89146882 0.92387837 -0.38268352 0.44186455 0.70710647 -0.70710707 0.89146882 0.70710647 -0.70710707
+		 0.44186455 0.38268298 -0.92387921 0.89146882 0.38268298 -0.92387915 0.44186455 0.1572562 -0.96871966
+		 0.89146882 0.1572562 -0.96871972 0.44186455 0.1572568 0.96871966 0.89146882 0.1572568 0.96871966
+		 -0.22480208 0.38268358 0.92387891 -0.22480208 0.70710701 0.70710659 0.22480197 0.38268358 0.92387891
+		 0.22480197 0.70710701 0.70710659 -0.22480208 0.92387861 0.38268286 0.22480197 0.92387861 0.38268286
+		 -0.22480208 1 -3.5762787e-07 0.22480197 1 -3.5762787e-07 -0.22480208 0.92387837 -0.38268352
+		 0.22480197 0.92387837 -0.38268352 -0.22480208 0.70710647 -0.70710707 0.22480197 0.70710647 -0.70710707
+		 -0.22480208 0.38268298 -0.92387921 0.22480197 0.38268298 -0.92387921 -0.22480208 0.1572562 -0.96871966
+		 0.22480197 0.1572562 -0.96871966 -0.22480208 0.1572568 0.9687196 0.22480197 0.1572568 0.9687196
+		 -0.89146882 0.1572562 -0.96871972 -0.89146882 0.38268298 -0.92387915 -0.44186476 0.38268298 -0.92387921
+		 -0.44186467 0.15725617 -0.96871954 -0.89146882 0.70710647 -0.70710707 -0.44186476 0.70710647 -0.70710707
+		 -0.89146882 0.92387837 -0.38268352 -0.44186476 0.92387837 -0.38268352 -0.89146882 1 -3.5762787e-07
+		 -0.44186476 1 -3.5762787e-07 -0.89146882 0.92387861 0.38268286 -0.44186476 0.92387861 0.38268286
+		 -0.89146882 0.70710701 0.70710659 -0.44186476 0.70710701 0.70710659 -0.89146882 0.38268358 0.92387891
+		 -0.44186476 0.38268358 0.92387891 -0.89146882 0.1572568 0.9687196 -0.44186467 0.1572568 0.9687196
+		 -0.89146882 0.1455261 -0.90974814 -0.89146882 0.35922283 -0.86724144 -0.44186476 0.35922283 -0.86724144
+		 -0.44186467 0.14552604 -0.90974796 -0.89146882 0.66375768 -0.66375822 -0.44186476 0.66375768 -0.66375822
+		 -0.89146882 0.86724097 -0.35922325 -0.44186476 0.86724097 -0.35922325 -0.89146882 0.93869549 -3.3667123e-07
+		 -0.44186476 0.93869549 -3.3667123e-07 -0.89146882 0.8672412 0.35922265 -0.44186476 0.8672412 0.35922265
+		 -0.89146882 0.66375816 0.66375774 -0.44186476 0.66375816 0.66375774 -0.89146882 0.35922331 0.8672412
+		 -0.44186476 0.35922331 0.8672412 -0.89146882 0.14552663 0.90974802 -0.44186467 0.14552663 0.90974802
+		 0.44186455 0.35922337 0.86724132 0.44186455 0.66375816 0.66375774 0.89146882 0.35922337 0.86724132
+		 0.89146882 0.66375816 0.66375774 0.44186455 0.8672412 0.35922268 0.89146882 0.8672412 0.35922268
+		 0.44186455 0.93869561 -3.4365681e-07 0.89146882 0.93869561 -3.4365681e-07 0.44186455 0.86724097 -0.35922328
+		 0.89146882 0.86724097 -0.35922328 0.44186455 0.66375768 -0.66375822 0.89146882 0.66375768 -0.66375822
+		 0.44186455 0.35922283 -0.86724144 0.89146882 0.35922277 -0.86724138 0.44186455 0.14552604 -0.90974808
+		 0.89146882 0.14552604 -0.90974814 0.44186455 0.14552657 0.90974808 0.89146882 0.14552657 0.90974808
+		 -0.22480208 0.35922331 0.8672412 -0.22480208 0.66375816 0.66375774 0.22480197 0.35922331 0.8672412
+		 0.22480197 0.66375816 0.66375774 -0.22480208 0.8672412 0.35922265 0.22480197 0.8672412 0.35922265
+		 -0.22480208 0.93869549 -3.3480845e-07 0.22480197 0.93869549 -3.3480845e-07 -0.22480208 0.86724097 -0.35922325
+		 0.22480197 0.86724097 -0.35922325 -0.22480208 0.66375768 -0.66375822 0.22480197 0.66375768 -0.66375822
+		 -0.22480208 0.35922277 -0.86724144 0.22480197 0.35922277 -0.86724144 -0.22480208 0.1455261 -0.90974808
+		 0.22480197 0.1455261 -0.90974808 -0.22480208 0.14552663 0.90974802 0.22480197 0.14552663 0.90974802
+		 -0.3333334 -4.3213367e-07 -0.8396619 -0.89146882 0 3.59989e-21 -0.89146882 -4.3213367e-07 -0.83966213
+		 -0.33333337 1.1920929e-07 0.83966225 -0.89146882 1.1920929e-07 0.83966225 0.89146882 -4.3213367e-07 -0.83966213
+		 0.89146882 0 3.59989e-21 0.33333331 -4.3213367e-07 -0.8396619 0.33333325 1.1920929e-07 0.83966225
+		 0.89146882 1.1920929e-07 0.83966225 -0.3333334 0.3432343 -0.83966213 -0.33333337 0.34323466 -1.1679813e-07
+		 -0.89146882 0.34323466 -1.1869633e-07 -0.89146882 0.3432343 -0.83966237 -0.33333337 0.34323478 0.83966225
+		 -0.89146882 0.34323478 0.83966225 0.89146882 0.3432343 -0.83966225 0.89146882 0.34323466 -1.1127779e-07
+		 0.33333325 0.34323466 -1.1308884e-07 0.33333331 0.3432343 -0.83966208;
+	setAttr ".vt[166:207]" 0.33333325 0.34323478 0.83966225 0.89146882 0.34323478 0.83966225
+		 -1.000000119209 0.16033708 -0.80462801 -1 0.32012248 -0.77284449 -1 0.16033749 -5.2673613e-08
+		 -1 0.59150958 -0.59151 -1 0.77284408 -0.32012296 -1 0.83652121 -3.0795289e-07 -1 0.77284431 0.32012242
+		 -1 0.59150994 0.59150964 -1 0.32012296 0.77284431 -1 0.16033761 0.8046279 1.000000119209 0.16033708 -0.80462801
+		 1 0.32012248 -0.77284449 1 0.16033749 -5.2673613e-08 1 0.59150958 -0.59151 1 0.77284408 -0.32012296
+		 1 0.83652121 -3.0795289e-07 1 0.77284431 0.32012242 1 0.59150994 0.59150964 1 0.32012296 0.77284431
+		 1 0.16033761 0.8046279 -0.95930099 0.16033696 -0.80462801 -0.95930082 0.32012236 -0.77284449
+		 -0.95930082 0.16033749 -5.2673613e-08 -0.95930082 0.59150958 -0.59151 -0.95930082 0.77284408 -0.32012296
+		 -0.95930082 0.83652121 -3.0795289e-07 -0.95930082 0.77284431 0.32012242 -0.95930082 0.59150982 0.59150964
+		 -0.95930082 0.32012296 0.77284431 -0.95930082 0.16033761 0.8046279 0.95930099 0.16033696 -0.80462801
+		 0.95930082 0.32012248 -0.77284449 0.95930082 0.16033737 -6.160041e-08 0.95930082 0.59150946 -0.59151
+		 0.95930082 0.77284408 -0.32012296 0.95930082 0.83652121 -3.0795289e-07 0.95930082 0.77284431 0.32012242
+		 0.95930082 0.59150982 0.59150964 0.95930082 0.32012296 0.77284431 0.95930082 0.16033761 0.8046279;
+	setAttr -s 420 ".ed";
+	setAttr ".ed[0:165]"  0 1 0 1 2 0 2 3 0 3 4 0 4 5 0 5 6 0 6 7 0 7 8 0 9 10 0
+		 10 11 0 11 12 0 12 13 0 13 14 0 14 15 0 15 16 0 16 17 0 0 36 0 8 37 0 18 0 0 18 8 0
+		 9 19 0 17 19 0 20 21 1 21 22 1 22 23 1 23 24 1 24 25 1 25 26 1 27 9 0 26 27 1 28 17 0
+		 28 20 1 29 30 1 30 31 1 31 32 1 32 33 1 33 34 1 34 35 1 36 27 0 35 36 1 37 28 0 37 29 1
+		 20 38 1 21 39 1 38 39 0 16 40 1 15 41 1 41 40 0 22 42 1 39 42 0 14 43 1 43 41 0 23 44 1
+		 42 44 0 13 45 1 45 43 0 24 46 1 44 46 0 12 47 1 47 45 0 25 48 1 46 48 0 11 49 1 49 47 0
+		 26 50 1 48 50 0 10 51 1 51 49 0 27 52 1 50 52 0 9 53 1 53 51 0 52 53 0 28 54 1 54 38 0
+		 17 55 1 54 55 0 40 55 0 29 56 1 30 57 1 56 57 0 20 58 1 21 59 1 58 59 0 31 60 1 57 60 0
+		 22 61 1 59 61 0 32 62 1 60 62 0 23 63 1 61 63 0 33 64 1 62 64 0 24 65 1 63 65 0 34 66 1
+		 64 66 0 25 67 1 65 67 0 35 68 1 66 68 0 26 69 1 67 69 0 36 70 1 68 70 0 27 71 1 69 71 0
+		 70 71 0 37 72 1 72 56 0 28 73 1 72 73 0 73 58 0 0 74 1 1 75 1 74 75 0 35 76 1 36 77 1
+		 76 77 0 74 77 0 2 78 1 75 78 0 34 79 1 79 76 0 3 80 1 78 80 0 33 81 1 81 79 0 4 82 1
+		 80 82 0 32 83 1 83 81 0 5 84 1 82 84 0 31 85 1 85 83 0 6 86 1 84 86 0 30 87 1 87 85 0
+		 7 88 1 86 88 0 29 89 1 89 87 0 8 90 1 88 90 0 37 91 1 90 91 0 91 89 0 74 92 0 75 93 1
+		 92 93 0 76 94 1 93 94 1 77 95 0 94 95 0 92 95 0 78 96 1 93 96 0 79 97 1 96 97 1 97 94 0
+		 80 98 1 96 98 0 81 99 1;
+	setAttr ".ed[166:331]" 98 99 1 99 97 0 82 100 1 98 100 0 83 101 1 100 101 1
+		 101 99 0 84 102 1 100 102 0 85 103 1 102 103 1 103 101 0 86 104 1 102 104 0 87 105 1
+		 104 105 1 105 103 0 88 106 1 104 106 0 89 107 1 106 107 1 107 105 0 90 108 0 106 108 0
+		 91 109 0 108 109 0 109 107 0 38 110 1 39 111 1 110 111 0 40 112 1 110 112 1 41 113 1
+		 113 112 0 111 113 1 42 114 1 111 114 0 43 115 1 115 113 0 114 115 1 44 116 1 114 116 0
+		 45 117 1 117 115 0 116 117 1 46 118 1 116 118 0 47 119 1 119 117 0 118 119 1 48 120 1
+		 118 120 0 49 121 1 121 119 0 120 121 1 50 122 1 120 122 0 51 123 1 123 121 0 122 123 1
+		 52 124 0 122 124 0 53 125 0 125 123 0 124 125 0 54 126 0 126 110 0 55 127 0 126 127 0
+		 112 127 0 56 128 1 57 129 1 128 129 0 58 130 1 128 130 1 59 131 1 130 131 0 129 131 1
+		 60 132 1 129 132 0 61 133 1 131 133 0 132 133 1 62 134 1 132 134 0 63 135 1 133 135 0
+		 134 135 1 64 136 1 134 136 0 65 137 1 135 137 0 136 137 1 66 138 1 136 138 0 67 139 1
+		 137 139 0 138 139 1 68 140 1 138 140 0 69 141 1 139 141 0 140 141 1 70 142 0 140 142 0
+		 71 143 0 141 143 0 142 143 0 72 144 0 144 128 0 73 145 0 144 145 0 145 130 0 36 146 1
+		 18 147 1 0 148 1 147 148 0 148 146 0 37 149 1 8 150 1 150 149 0 147 150 0 9 151 1
+		 19 152 1 151 152 0 27 153 1 153 151 0 28 154 1 17 155 1 155 152 0 154 155 0 146 153 0
+		 149 154 0 146 156 1 156 157 1 147 158 1 157 158 1 148 159 0 158 159 0 159 156 0 149 160 1
+		 157 160 1 150 161 0 161 160 0 158 161 0 151 162 0 152 163 1 162 163 0 163 164 1 153 165 1
+		 165 164 1 165 162 0 154 166 1 164 166 1 155 167 0 167 163 0 166 167 0 164 157 1 156 165 0
+		 160 166 0 0 168 1 1 169 1 168 169 0 18 170 1 170 168 0 2 171 1;
+	setAttr ".ed[332:419]" 169 171 0 3 172 1 171 172 0 4 173 1 172 173 0 5 174 1
+		 173 174 0 6 175 1 174 175 0 7 176 1 175 176 0 8 177 1 176 177 0 170 177 0 9 178 1
+		 10 179 1 178 179 0 19 180 1 178 180 0 11 181 1 179 181 0 12 182 1 181 182 0 13 183 1
+		 182 183 0 14 184 1 183 184 0 15 185 1 184 185 0 16 186 1 185 186 0 17 187 1 186 187 0
+		 187 180 0 168 188 0 169 189 1 188 189 0 170 190 1 190 188 0 190 189 1 171 191 1 189 191 0
+		 190 191 1 172 192 1 191 192 0 190 192 1 173 193 1 192 193 0 190 193 1 174 194 1 193 194 0
+		 190 194 1 175 195 1 194 195 0 190 195 1 176 196 1 195 196 0 190 196 1 177 197 0 196 197 0
+		 190 197 0 178 198 0 179 199 1 198 199 0 180 200 1 199 200 1 198 200 0 181 201 1 199 201 0
+		 201 200 1 182 202 1 201 202 0 202 200 1 183 203 1 202 203 0 203 200 1 184 204 1 203 204 0
+		 204 200 1 185 205 1 204 205 0 205 200 1 186 206 1 205 206 0 206 200 1 187 207 0 206 207 0
+		 207 200 0;
+	setAttr -s 214 -ch 840 ".fc[0:213]" -type "polyFaces" 
+		f 4 152 154 156 -158
+		mu 0 4 0 257 2 259
+		f 4 159 161 162 -155
+		mu 0 4 257 255 5 2
+		f 4 164 166 167 -162
+		mu 0 4 255 253 7 5
+		f 4 169 171 172 -167
+		mu 0 4 253 251 9 7
+		f 4 174 176 177 -172
+		mu 0 4 251 249 11 9
+		f 4 179 181 182 -177
+		mu 0 4 249 247 13 11
+		f 4 184 186 187 -182
+		mu 0 4 247 245 15 13
+		f 4 189 191 192 -187
+		mu 0 4 245 244 242 15
+		f 3 -369 -371 371
+		mu 0 3 18 205 196
+		f 3 -374 -372 374
+		mu 0 3 21 18 196
+		f 3 -377 -375 377
+		mu 0 3 22 21 196
+		f 3 -380 -378 380
+		mu 0 3 23 22 196
+		f 3 -383 -381 383
+		mu 0 3 24 23 196
+		f 3 -386 -384 386
+		mu 0 3 25 24 196
+		f 3 -389 -387 389
+		mu 0 3 26 25 196
+		f 3 -392 -390 392
+		mu 0 3 27 26 196
+		f 3 395 397 -399
+		mu 0 3 28 194 30
+		f 3 400 401 -398
+		mu 0 3 194 193 30
+		f 3 403 404 -402
+		mu 0 3 193 192 30
+		f 3 406 407 -405
+		mu 0 3 192 191 30
+		f 3 409 410 -408
+		mu 0 3 191 190 30
+		f 3 412 413 -411
+		mu 0 3 190 189 30
+		f 3 415 416 -414
+		mu 0 3 189 188 30
+		f 3 418 419 -417
+		mu 0 3 188 186 30
+		f 4 300 302 304 305
+		f 4 -303 307 -310 -311
+		f 4 -196 197 -200 -201
+		mu 0 4 38 227 40 240
+		f 4 -203 200 -205 -206
+		mu 0 4 42 38 240 238
+		f 4 -208 205 -210 -211
+		mu 0 4 44 42 238 236
+		f 4 -213 210 -215 -216
+		mu 0 4 46 44 236 234
+		f 4 -218 215 -220 -221
+		mu 0 4 48 46 234 232
+		f 4 -223 220 -225 -226
+		mu 0 4 50 48 232 230
+		f 4 -228 225 -230 -231
+		mu 0 4 52 50 230 229
+		f 4 313 314 -317 317
+		f 4 -320 -315 -322 -323
+		f 4 -233 234 -236 -198
+		mu 0 4 227 226 225 40
+		f 4 -239 240 242 -244
+		mu 0 4 56 209 58 222
+		f 4 -246 243 247 -249
+		mu 0 4 60 56 222 220
+		f 4 -251 248 252 -254
+		mu 0 4 62 60 220 218
+		f 4 -256 253 257 -259
+		mu 0 4 64 62 218 216
+		f 4 -261 258 262 -264
+		mu 0 4 66 64 216 214
+		f 4 -266 263 267 -269
+		mu 0 4 68 66 214 212
+		f 4 -271 268 272 -274
+		mu 0 4 70 68 212 211
+		f 4 316 323 -301 324
+		f 4 -308 -324 319 -326
+		f 4 -276 277 278 -241
+		mu 0 4 209 208 206 58
+		f 4 -23 42 44 -44
+		mu 0 4 74 75 76 77
+		f 4 -15 46 47 -46
+		mu 0 4 278 279 80 81
+		f 4 -24 43 49 -49
+		mu 0 4 82 74 77 83
+		f 4 -14 50 51 -47
+		mu 0 4 279 280 85 80
+		f 4 -25 48 53 -53
+		mu 0 4 86 82 83 87
+		f 4 -13 54 55 -51
+		mu 0 4 280 281 89 85
+		f 4 -26 52 57 -57
+		mu 0 4 90 86 87 91
+		f 4 -12 58 59 -55
+		mu 0 4 281 282 93 89
+		f 4 -27 56 61 -61
+		mu 0 4 94 90 91 95
+		f 4 -11 62 63 -59
+		mu 0 4 282 283 97 93
+		f 4 -28 60 65 -65
+		mu 0 4 98 94 95 99
+		f 4 -10 66 67 -63
+		mu 0 4 283 284 101 97
+		f 4 -30 64 69 -69
+		mu 0 4 102 98 99 103
+		f 4 -9 70 71 -67
+		mu 0 4 284 272 105 101
+		f 4 -29 68 72 -71
+		mu 0 4 272 102 103 105
+		f 4 -32 73 74 -43
+		mu 0 4 75 106 107 76
+		f 4 30 75 -77 -74
+		mu 0 4 106 270 109 107
+		f 4 -16 45 77 -76
+		mu 0 4 270 278 81 109
+		f 4 -33 78 80 -80
+		mu 0 4 110 111 112 113
+		f 4 22 82 -84 -82
+		mu 0 4 75 74 114 115
+		f 4 -34 79 85 -85
+		mu 0 4 116 110 113 117
+		f 4 23 86 -88 -83
+		mu 0 4 74 82 118 114
+		f 4 -35 84 89 -89
+		mu 0 4 119 116 117 120
+		f 4 24 90 -92 -87
+		mu 0 4 82 86 121 118
+		f 4 -36 88 93 -93
+		mu 0 4 122 119 120 123
+		f 4 25 94 -96 -91
+		mu 0 4 86 90 124 121
+		f 4 -37 92 97 -97
+		mu 0 4 125 122 123 126
+		f 4 26 98 -100 -95
+		mu 0 4 90 94 127 124
+		f 4 -38 96 101 -101
+		mu 0 4 128 125 126 129
+		f 4 27 102 -104 -99
+		mu 0 4 94 98 130 127
+		f 4 -40 100 105 -105
+		mu 0 4 131 128 129 132
+		f 4 29 106 -108 -103
+		mu 0 4 98 102 133 130
+		f 4 -39 104 108 -107
+		mu 0 4 102 131 132 133
+		f 4 -42 109 110 -79
+		mu 0 4 111 134 135 112
+		f 4 40 111 -113 -110
+		mu 0 4 134 106 136 135
+		f 4 31 81 -114 -112
+		mu 0 4 106 75 115 136
+		f 4 0 115 -117 -115
+		mu 0 4 276 291 139 140
+		f 4 39 118 -120 -118
+		mu 0 4 128 131 141 142
+		f 4 -17 114 120 -119
+		mu 0 4 131 276 140 141
+		f 4 1 121 -123 -116
+		mu 0 4 291 290 144 139
+		f 4 37 117 -125 -124
+		mu 0 4 125 128 142 145
+		f 4 2 125 -127 -122
+		mu 0 4 290 289 147 144
+		f 4 36 123 -129 -128
+		mu 0 4 122 125 145 148
+		f 4 3 129 -131 -126
+		mu 0 4 289 288 150 147
+		f 4 35 127 -133 -132
+		mu 0 4 119 122 148 151
+		f 4 4 133 -135 -130
+		mu 0 4 288 287 153 150
+		f 4 34 131 -137 -136
+		mu 0 4 116 119 151 154
+		f 4 5 137 -139 -134
+		mu 0 4 287 286 156 153
+		f 4 33 135 -141 -140
+		mu 0 4 110 116 154 157
+		f 4 6 141 -143 -138
+		mu 0 4 286 285 159 156
+		f 4 32 139 -145 -144
+		mu 0 4 111 110 157 160
+		f 4 7 145 -147 -142
+		mu 0 4 285 274 162 159
+		f 4 17 147 -149 -146
+		mu 0 4 274 134 163 162
+		f 4 41 143 -150 -148
+		mu 0 4 134 111 160 163
+		f 4 116 151 -153 -151
+		mu 0 4 140 139 1 258
+		f 4 119 155 -157 -154
+		mu 0 4 142 141 3 256
+		f 4 -121 150 157 -156
+		mu 0 4 141 140 258 3
+		f 4 122 158 -160 -152
+		mu 0 4 139 144 4 1
+		f 4 124 153 -163 -161
+		mu 0 4 145 142 256 254
+		f 4 126 163 -165 -159
+		mu 0 4 144 147 6 4
+		f 4 128 160 -168 -166
+		mu 0 4 148 145 254 252
+		f 4 130 168 -170 -164
+		mu 0 4 147 150 8 6
+		f 4 132 165 -173 -171
+		mu 0 4 151 148 252 250
+		f 4 134 173 -175 -169
+		mu 0 4 150 153 10 8
+		f 4 136 170 -178 -176
+		mu 0 4 154 151 250 248
+		f 4 138 178 -180 -174
+		mu 0 4 153 156 12 10
+		f 4 140 175 -183 -181
+		mu 0 4 157 154 248 246
+		f 4 142 183 -185 -179
+		mu 0 4 156 159 14 12
+		f 4 144 180 -188 -186
+		mu 0 4 160 157 246 243
+		f 4 146 188 -190 -184
+		mu 0 4 159 162 16 14
+		f 4 148 190 -192 -189
+		mu 0 4 162 163 17 16
+		f 4 149 185 -193 -191
+		mu 0 4 163 160 243 17
+		f 4 -45 193 195 -195
+		mu 0 4 77 76 39 241
+		f 4 -48 198 199 -197
+		mu 0 4 81 80 41 224
+		f 4 -50 194 202 -202
+		mu 0 4 83 77 241 239
+		f 4 -52 203 204 -199
+		mu 0 4 80 85 43 41
+		f 4 -54 201 207 -207
+		mu 0 4 87 83 239 237
+		f 4 -56 208 209 -204
+		mu 0 4 85 89 45 43
+		f 4 -58 206 212 -212
+		mu 0 4 91 87 237 235
+		f 4 -60 213 214 -209
+		mu 0 4 89 93 47 45
+		f 4 -62 211 217 -217
+		mu 0 4 95 91 235 233
+		f 4 -64 218 219 -214
+		mu 0 4 93 97 49 47
+		f 4 -66 216 222 -222
+		mu 0 4 99 95 233 231
+		f 4 -68 223 224 -219
+		mu 0 4 97 101 51 49
+		f 4 -70 221 227 -227
+		mu 0 4 103 99 231 228
+		f 4 -72 228 229 -224
+		mu 0 4 101 105 53 51
+		f 4 -73 226 230 -229
+		mu 0 4 105 103 228 53
+		f 4 -75 231 232 -194
+		mu 0 4 76 107 54 39
+		f 4 76 233 -235 -232
+		mu 0 4 107 109 55 54
+		f 4 -78 196 235 -234
+		mu 0 4 109 81 224 55
+		f 4 -81 236 238 -238
+		mu 0 4 113 112 57 223
+		f 4 83 241 -243 -240
+		mu 0 4 115 114 59 207
+		f 4 -86 237 245 -245
+		mu 0 4 117 113 223 221
+		f 4 87 246 -248 -242
+		mu 0 4 114 118 61 59
+		f 4 -90 244 250 -250
+		mu 0 4 120 117 221 219
+		f 4 91 251 -253 -247
+		mu 0 4 118 121 63 61
+		f 4 -94 249 255 -255
+		mu 0 4 123 120 219 217
+		f 4 95 256 -258 -252
+		mu 0 4 121 124 65 63
+		f 4 -98 254 260 -260
+		mu 0 4 126 123 217 215
+		f 4 99 261 -263 -257
+		mu 0 4 124 127 67 65
+		f 4 -102 259 265 -265
+		mu 0 4 129 126 215 213
+		f 4 103 266 -268 -262
+		mu 0 4 127 130 69 67
+		f 4 -106 264 270 -270
+		mu 0 4 132 129 213 210
+		f 4 107 271 -273 -267
+		mu 0 4 130 133 71 69
+		f 4 -109 269 273 -272
+		mu 0 4 133 132 210 71
+		f 4 -111 274 275 -237
+		mu 0 4 112 135 72 57
+		f 4 112 276 -278 -275
+		mu 0 4 135 136 73 72
+		f 4 113 239 -279 -277
+		mu 0 4 136 115 207 73
+		f 4 18 281 -283 -281
+		mu 0 4 164 137 277 267
+		f 4 16 279 -284 -282
+		mu 0 4 276 131 262 269
+		f 4 -18 285 286 -285
+		mu 0 4 134 274 275 260
+		f 4 -20 280 287 -286
+		mu 0 4 161 164 267 268
+		f 4 20 289 -291 -289
+		mu 0 4 104 165 265 266
+		f 4 28 288 -293 -292
+		mu 0 4 102 272 273 263
+		f 4 -22 294 295 -290
+		mu 0 4 165 108 271 265
+		f 4 -31 293 296 -295
+		mu 0 4 270 106 261 264
+		f 4 38 291 -298 -280
+		mu 0 4 131 102 263 262
+		f 4 -41 284 298 -294
+		mu 0 4 106 134 260 261
+		f 4 282 303 -305 -302
+		f 4 283 299 -306 -304
+		f 4 -287 308 309 -307
+		f 4 -288 301 310 -309
+		f 4 290 312 -314 -312
+		f 4 292 311 -318 -316
+		f 4 -296 320 321 -313
+		f 4 -297 318 322 -321
+		f 4 297 315 -325 -300
+		f 4 -299 306 325 -319
+		f 4 -1 326 328 -328
+		mu 0 4 138 137 166 167
+		f 4 -19 329 330 -327
+		mu 0 4 137 164 168 166
+		f 4 -2 327 332 -332
+		mu 0 4 143 138 167 169
+		f 4 -3 331 334 -334
+		mu 0 4 146 143 169 170
+		f 4 -4 333 336 -336
+		mu 0 4 149 146 170 171
+		f 4 -5 335 338 -338
+		mu 0 4 152 149 171 172
+		f 4 -6 337 340 -340
+		mu 0 4 155 152 172 173
+		f 4 -7 339 342 -342
+		mu 0 4 158 155 173 174
+		f 4 -8 341 344 -344
+		mu 0 4 161 158 174 175
+		f 4 19 343 -346 -330
+		mu 0 4 164 161 175 168
+		f 4 8 347 -349 -347
+		mu 0 4 104 100 176 177
+		f 4 -21 346 350 -350
+		mu 0 4 165 104 177 178
+		f 4 9 351 -353 -348
+		mu 0 4 100 96 179 176
+		f 4 10 353 -355 -352
+		mu 0 4 96 92 180 179
+		f 4 11 355 -357 -354
+		mu 0 4 92 88 181 180
+		f 4 12 357 -359 -356
+		mu 0 4 88 84 182 181
+		f 4 13 359 -361 -358
+		mu 0 4 84 79 183 182
+		f 4 14 361 -363 -360
+		mu 0 4 79 78 184 183
+		f 4 15 363 -365 -362
+		mu 0 4 78 108 185 184
+		f 4 21 349 -366 -364
+		mu 0 4 108 165 178 185
+		f 4 -329 366 368 -368
+		mu 0 4 167 166 19 204
+		f 4 -331 369 370 -367
+		mu 0 4 166 168 20 19
+		f 4 -333 367 373 -373
+		mu 0 4 169 167 204 203
+		f 4 -335 372 376 -376
+		mu 0 4 170 169 203 202
+		f 4 -337 375 379 -379
+		mu 0 4 171 170 202 201
+		f 4 -339 378 382 -382
+		mu 0 4 172 171 201 200
+		f 4 -341 381 385 -385
+		mu 0 4 173 172 200 199
+		f 4 -343 384 388 -388
+		mu 0 4 174 173 199 198
+		f 4 -345 387 391 -391
+		mu 0 4 175 174 198 197
+		f 4 345 390 -393 -370
+		mu 0 4 168 175 197 20
+		f 4 348 394 -396 -394
+		mu 0 4 177 176 29 195
+		f 4 -351 393 398 -397
+		mu 0 4 178 177 195 187
+		f 4 352 399 -401 -395
+		mu 0 4 176 179 31 29
+		f 4 354 402 -404 -400
+		mu 0 4 179 180 32 31
+		f 4 356 405 -407 -403
+		mu 0 4 180 181 33 32
+		f 4 358 408 -410 -406
+		mu 0 4 181 182 34 33
+		f 4 360 411 -413 -409
+		mu 0 4 182 183 35 34
+		f 4 362 414 -416 -412
+		mu 0 4 183 184 36 35
+		f 4 364 417 -419 -415
+		mu 0 4 184 185 37 36
+		f 4 365 396 -420 -418
+		mu 0 4 185 178 187 37;
+	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
+	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
+	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
+	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "aiSkyDomeLight1";
+	rename -uid "5C7AAB23-4ABC-DE6F-F6EF-9C86D1F4C1BA";
+createNode aiSkyDomeLight -n "aiSkyDomeLightShape1" -p "aiSkyDomeLight1";
+	rename -uid "65A24130-41D8-999A-685D-ECA94F00702B";
+	setAttr -k off ".v";
+	setAttr ".ai_exposure" 1.5267175436019897;
+	setAttr ".ai_use_color_temperature" yes;
+	setAttr ".ai_color_temperature" 5900;
+createNode transform -n "camera1";
+	rename -uid "7C012B45-407A-1A6C-3803-B3BC0C5773EE";
+	setAttr ".t" -type "double3" 0 6.4575423474849227 64.157022228979287 ;
+createNode camera -n "cameraShape1" -p "camera1";
+	rename -uid "729A6006-44E7-AF88-1671-65937DDD4EC4";
+	setAttr -k off ".v";
+	setAttr ".rnd" no;
+	setAttr ".cap" -type "double2" 1.41732 0.94488 ;
+	setAttr ".ff" 0;
+	setAttr ".ow" 30;
+	setAttr ".imn" -type "string" "camera1";
+	setAttr ".den" -type "string" "camera1_depth";
+	setAttr ".man" -type "string" "camera1_mask";
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "45BE8495-4FD7-0DAB-BC22-AE96574868C3";
-	setAttr -s 23 ".lnk";
-	setAttr -s 23 ".slnk";
+	rename -uid "5B72DD2A-4030-6492-FB19-95BDBD3DE44A";
+	setAttr -s 26 ".lnk";
+	setAttr -s 26 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	rename -uid "12E2A29F-49A4-0BEE-D2F7-DB9176758756";
 	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
@@ -320317,19 +321674,18 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "8F680A0D-419C-691E-D487-D78D005B919A";
+	rename -uid "48E462F2-48CA-78E3-AD0E-2CB613852E98";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "07460799-47E9-3EC5-5D44-8993EFA09B9B";
+	rename -uid "31A72E19-4520-114D-FC9D-5F8A613EF61A";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "AA0718BF-4D5A-2DE8-6D18-29BBE619A801";
+	rename -uid "7484A003-443A-1426-199E-34995864D516";
 	setAttr ".cdl" 1;
 	setAttr -s 2 ".dli[1]"  1;
-	setAttr -s 2 ".dli";
 createNode displayLayer -n "defaultLayer";
 	rename -uid "314C3DCD-4D89-8EA6-1D9F-1F8A1774C13F";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "7C57A2B8-4C7E-49C7-23AC-549363CB7CAD";
+	rename -uid "5455E96E-409E-FE4C-5E2E-9DBFCD72D4C4";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "3B8D1A55-4E61-828E-1633-398CDDB97786";
 	setAttr ".g" yes;
@@ -320349,7 +321705,7 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
 		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 1\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
 		+ "            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n"
-		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 0\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1117\n            -height 864\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
+		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 0\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 2479\n            -height 1523\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
 		+ "        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"ToggledOutliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"ToggledOutliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -docTag \"isolOutln_fromSeln\" \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 1\n            -showReferenceMembers 1\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n"
 		+ "            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -isSet 0\n            -isSetMember 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n"
 		+ "            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -selectCommand \"print(\\\"\\\")\" \n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            -renderFilterIndex 0\n            -selectionOrder \"chronological\" \n            -expandAttribute 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"Outliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"Outliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n"
@@ -320377,8 +321733,8 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "                -useBaseRenderer 0\n                -useReducedRenderer 0\n                -smallObjectCulling 0\n                -smallObjectThreshold -1 \n                -interactiveDisableShadows 0\n                -interactiveBackFaceCull 0\n                -sortTransparent 1\n                -controllers 1\n                -nurbsCurves 1\n                -nurbsSurfaces 1\n                -polymeshes 1\n                -subdivSurfaces 1\n                -planes 1\n                -lights 1\n                -cameras 1\n                -controlVertices 1\n                -hulls 1\n                -grid 1\n                -imagePlane 1\n                -joints 1\n                -ikHandles 1\n                -deformers 1\n                -dynamics 1\n                -particleInstancers 1\n                -fluids 1\n                -hairSystems 1\n                -follicles 1\n                -nCloths 1\n                -nParticles 1\n                -nRigids 1\n                -dynamicConstraints 1\n                -locators 1\n                -manipulators 1\n"
 		+ "                -pluginShapes 1\n                -dimensions 1\n                -handles 1\n                -pivots 1\n                -textures 1\n                -strokes 1\n                -motionTrails 1\n                -clipGhosts 1\n                -bluePencil 1\n                -greasePencils 0\n                -excludeObjectPreset \"All\" \n                -shadows 0\n                -captureSequenceNumber -1\n                -width 0\n                -height 0\n                -sceneRenderFilter 0\n                -displayMode \"centerEye\" \n                -viewColor 0 0 0 1 \n                -useCustomBackground 1\n                $editorName;\n            stereoCameraView -e -viewSelected 0 $editorName;\n            stereoCameraView -e \n                -pluginObjects \"gpuCacheDisplayFilter\" 1 \n                -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n                $editorName; };\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n"
 		+ "        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"vacantCell.png\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
-		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 0\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1117\\n    -height 864\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
-		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 0\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1117\\n    -height 864\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 0\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 2479\\n    -height 1523\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 0\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 2479\\n    -height 1523\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
 		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
 	setAttr ".st" 3;
 createNode script -n "sceneConfigurationScriptNode";
@@ -320388,10 +321744,6 @@ createNode script -n "sceneConfigurationScriptNode";
 createNode groupId -n "groupId16";
 	rename -uid "3A4A6F58-4BB4-E558-D8C3-6993B72E35A8";
 	setAttr ".ihi" 0;
-createNode displayLayer -n "blockout";
-	rename -uid "6D7CBA70-4F6A-1347-ED62-5B976F2B7DD0";
-	setAttr ".ufem" -type "stringArray" 0  ;
-	setAttr ".do" 1;
 createNode lambert -n "white";
 	rename -uid "D416E100-46D9-8244-5C59-7285F6E53E5A";
 	setAttr ".c" -type "float3" 1 1 1 ;
@@ -320508,18 +321860,6 @@ createNode materialInfo -n "materialInfo6";
 	rename -uid "EA338E80-40F4-0B4D-E397-B79F2B0D9CFF";
 createNode groupId -n "groupId27";
 	rename -uid "C06773BA-442D-FBE9-1312-11ADD321C637";
-	setAttr ".ihi" 0;
-createNode groupId -n "groupId34";
-	rename -uid "877E8C7D-4C75-0D55-5939-C3A7ED2DB13E";
-	setAttr ".ihi" 0;
-createNode groupId -n "groupId35";
-	rename -uid "B08DC81C-4B5E-3D9B-BAA3-3AB0D26B2CF3";
-	setAttr ".ihi" 0;
-createNode groupId -n "groupId36";
-	rename -uid "2548A817-4A1B-AA82-90EC-80A3150FFFDD";
-	setAttr ".ihi" 0;
-createNode groupId -n "groupId37";
-	rename -uid "1E5A6084-4415-FD93-4C99-E7AFDF66BA42";
 	setAttr ".ihi" 0;
 createNode polyAutoProj -n "polyAutoProj1";
 	rename -uid "2DFCC096-4504-BCD9-736C-388DC04CB1FD";
@@ -324161,69 +325501,1506 @@ createNode shadingEngine -n "bookPurpleSG";
 	setAttr ".ro" yes;
 createNode materialInfo -n "materialInfo21";
 	rename -uid "84FC279E-47EE-15A2-237E-5893554D5C1D";
+createNode lambert -n "black";
+	rename -uid "AC8E904E-4E13-DC29-4FD2-DBAD8239B7C2";
+	setAttr ".c" -type "float3" 0 0 0 ;
+createNode shadingEngine -n "lambert3SG";
+	rename -uid "4DC87A47-4DFB-CE08-A8F9-648524B72FB3";
+	setAttr ".ihi" 0;
+	setAttr -s 9 ".dsm";
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo22";
+	rename -uid "FE5D3F7E-4C0D-6982-DA50-CF94098D2A92";
+createNode polyCube -n "polyCube2";
+	rename -uid "F3D07250-4218-E33B-3F13-8D834B2B1856";
+	setAttr ".cuv" 4;
+createNode openPBRSurface -n "castleMat";
+	rename -uid "255D63AA-469F-D408-9876-F8BF668B3DE8";
+createNode shadingEngine -n "openPBRSurface9SG";
+	rename -uid "68C10407-46FE-FD72-5978-E581B195F926";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo23";
+	rename -uid "50CD9BFF-4B7C-C52F-8031-E59F2E5DADCD";
+createNode file -n "castleWalls_openPBR_shader1_BaseColor_1";
+	rename -uid "0DB10378-4CCF-6E5A-DAD0-4BABFBA515DA";
+	setAttr ".ftn" -type "string" "C:/Users/coope/Documents/AGD UVU Main Repository/UVU-AGD-Portfolio/UnityProject/UnityProjectTest/Assets/Maya//textureMaps/castleWall/castleWalls_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture43";
+	rename -uid "2267BC5F-4A8C-88D0-9F09-E6BBF2366929";
+createNode file -n "castleWalls_openPBR_shader1_Metallic_1";
+	rename -uid "2F56A44D-423C-2576-FF87-23A4D3827369";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/coope/Documents/AGD UVU Main Repository/UVU-AGD-Portfolio/UnityProject/UnityProjectTest/Assets/Maya//textureMaps/castleWall/castleWalls_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode place2dTexture -n "place2dTexture44";
+	rename -uid "1776E87E-4B6F-13A4-EBE7-91BF722D8520";
+createNode file -n "castleWalls_openPBR_shader1_Normal_1";
+	rename -uid "68369030-42D4-0A48-B0AC-49AB1FF6823E";
+	setAttr ".ftn" -type "string" "C:/Users/coope/Documents/AGD UVU Main Repository/UVU-AGD-Portfolio/UnityProject/UnityProjectTest/Assets/Maya//textureMaps/castleWall/castleWalls_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture45";
+	rename -uid "9EDDBED0-4E42-58D0-B9DC-B49B56157F9A";
+createNode aiNormalMap -n "aiNormalMap7";
+	rename -uid "3AC8C70A-46E9-93C2-82A1-0B8D3C702244";
+createNode file -n "castleWalls_openPBR_shader1_Roughness_1";
+	rename -uid "234ADAD9-4E95-14B9-34DA-90A7AA36F126";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/coope/Documents/AGD UVU Main Repository/UVU-AGD-Portfolio/UnityProject/UnityProjectTest/Assets/Maya//textureMaps/castleWall/castleWalls_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode place2dTexture -n "place2dTexture46";
+	rename -uid "0DA1706F-44A2-F768-CB81-16A798942D35";
+createNode polyCube -n "polyCube3";
+	rename -uid "C8AFB9B4-4E2A-53E0-E6DD-2C831C273C8A";
+	setAttr ".cuv" 4;
+createNode polySplitRing -n "polySplitRing12";
+	rename -uid "C2618833-45F8-3CF0-F9E8-B8802778EF68";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "e[0:3]";
+	setAttr ".ix" -type "matrix" 1.4772735953058931 0 0 0 0 0.5867147814304674 0 0 0 0 1 0
+		 0 -0.2066426092847663 0 1;
+	setAttr ".wt" 0.63612210750579834;
+	setAttr ".dr" no;
+	setAttr ".re" 1;
+	setAttr ".sma" 29.999999999999996;
+	setAttr ".stp" 2;
+	setAttr ".p[0]"  0 0 1;
+	setAttr ".fq" yes;
+createNode polyExtrudeFace -n "polyExtrudeFace2";
+	rename -uid "66B5C96A-4D59-9F4B-A158-6D9EC4EBCAD9";
+	setAttr ".ics" -type "componentList" 6 "f[0]" "f[2]" "f[7]" "f[9]" "f[11]" "f[13]";
+	setAttr ".ix" -type "matrix" 1.4772735953058931 0 0 0 0 0.5867147814304674 0 0 0 0 1 0
+		 0 -0.2066426092847663 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 0 -0.20664261 0 ;
+	setAttr ".rs" 57815;
+	setAttr ".off" 0.079999998211860657;
+	setAttr ".kft" no;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".cbn" -type "double3" -0.73863679765294654 -0.5 -0.5 ;
+	setAttr ".cbx" -type "double3" 0.73863679765294654 0.086714781430467403 0.5 ;
+createNode polyExtrudeFace -n "polyExtrudeFace3";
+	rename -uid "AF71AB43-4381-3918-3D21-72AEFD79A427";
+	setAttr ".ics" -type "componentList" 6 "f[0]" "f[2]" "f[7]" "f[9]" "f[11]" "f[13]";
+	setAttr ".ix" -type "matrix" 1.4772735953058931 0 0 0 0 0.5867147814304674 0 0 0 0 1 0
+		 0 -0.2066426092847663 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 0 -0.20664261 0 ;
+	setAttr ".rs" 49119;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".tk" -0.029999999329447746;
+	setAttr ".cbn" -type "double3" -0.65863681881169134 -0.42000001978830831 -0.5 ;
+	setAttr ".cbx" -type "double3" 0.65863681881169134 0.0067148012187757122 0.5 ;
+createNode polyExtrudeFace -n "polyExtrudeFace4";
+	rename -uid "07E14A7E-4A4D-CF04-6F54-B79B0E9AF39A";
+	setAttr ".ics" -type "componentList" 1 "f[4:5]";
+	setAttr ".ix" -type "matrix" 1.4772735953058931 0 0 0 0 0.5867147814304674 0 0 0 0 1 0
+		 0 -0.2066426092847663 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 0 -0.20664261 0 ;
+	setAttr ".rs" 47989;
+	setAttr ".off" 0.079999998211860657;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".cbn" -type "double3" -0.73863679765294654 -0.5 -0.5 ;
+	setAttr ".cbx" -type "double3" 0.73863679765294654 0.086714781430467403 0.5 ;
+createNode polyExtrudeFace -n "polyExtrudeFace5";
+	rename -uid "32CAE62F-4C06-42BE-4589-168ED2E00784";
+	setAttr ".ics" -type "componentList" 1 "f[4:5]";
+	setAttr ".ix" -type "matrix" 1.4772735953058931 0 0 0 0 0.5867147814304674 0 0 0 0 1 0
+		 0 -0.2066426092847663 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 0 -0.20664261 0 ;
+	setAttr ".rs" 47298;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".tk" -0.029999999329447746;
+	setAttr ".cbn" -type "double3" -0.73863679765294654 -0.42000001978830831 -0.42000001668930054 ;
+	setAttr ".cbx" -type "double3" 0.73863679765294654 0.0067147837333126348 0.42000001668930054 ;
+createNode polyCylinder -n "polyCylinder2";
+	rename -uid "0A2A9002-477F-B24C-4E19-489FC3023DB9";
+	setAttr ".sa" 16;
+	setAttr ".sc" 1;
+	setAttr ".cuv" 3;
+createNode transformGeometry -n "transformGeometry1";
+	rename -uid "938B1211-4BCB-0849-4667-F4917B59AE61";
+	setAttr ".txf" -type "matrix" 0 -1 0 0 1 0 0 0 0 0 1 0 0 0 0 1;
+createNode deleteComponent -n "deleteComponent1";
+	rename -uid "78524667-4CAD-2DF5-CB17-A18A1D6EFF5E";
+	setAttr ".dc" -type "componentList" 4 "f[0:2]" "f[11:18]" "f[27:34]" "f[43:47]";
+createNode polyCloseBorder -n "polyCloseBorder1";
+	rename -uid "06A48160-4800-B67B-209D-45A2E2D8AC7E";
+	setAttr ".ics" -type "componentList" 4 "e[16]" "e[24:25]" "e[33:34]" "e[42]";
+createNode polySplit -n "polySplit1";
+	rename -uid "DA81B41F-40EC-6A32-B6A6-BCAE9EE11184";
+	setAttr -s 2 ".e[0:1]"  1 0;
+	setAttr -s 2 ".d[0:1]"  -2147483614 -2147483623;
+	setAttr ".sma" 180;
+	setAttr ".m2015" yes;
+createNode polySplitRing -n "polySplitRing13";
+	rename -uid "96054B8E-47BD-34CB-CC23-12BFA62749F1";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 2 "e[16:24]" "e[43]";
+	setAttr ".ix" -type "matrix" 0.73711448142277947 0 0 0 0 0.49894751491012312 0 0
+		 0 0 0.49894751491012312 0 0 0.086714789271354675 0 1;
+	setAttr ".wt" 0.48643550276756287;
+	setAttr ".re" 23;
+	setAttr ".sma" 29.999999999999996;
+	setAttr ".stp" 2;
+	setAttr ".p[0]"  0 0 1;
+	setAttr ".fq" yes;
+createNode polyExtrudeFace -n "polyExtrudeFace6";
+	rename -uid "C088BDC5-412B-B149-1C29-008E395C858B";
+	setAttr ".ics" -type "componentList" 2 "f[26:32]" "f[35]";
+	setAttr ".ix" -type "matrix" 0.73711448142277947 0 0 0 0 0.49894751491012312 0 0
+		 0 0 0.49894751491012312 0 0 0.086714789271354675 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 0.49140963 0.33618841 1.4869794e-08 ;
+	setAttr ".rs" 34004;
+	setAttr ".off" 0.079999998211860657;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".cbn" -type "double3" 0.24570476856033072 0.086714536484844881 -0.49894748517053372 ;
+	setAttr ".cbx" -type "double3" 0.73711448142277947 0.5856623041814778 0.49894751491012312 ;
+createNode polyExtrudeFace -n "polyExtrudeFace7";
+	rename -uid "1F213165-4795-0DDD-E37E-9588D82D1423";
+	setAttr ".ics" -type "componentList" 2 "f[36:42]" "f[45]";
+	setAttr ".ix" -type "matrix" 0.73711448142277947 0 0 0 0 0.49894751491012312 0 0
+		 0 0 0.49894751491012312 0 0 0.086714789271354675 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" -4.3935447e-08 0.33618841 4.4609383e-08 ;
+	setAttr ".rs" 34104;
+	setAttr ".off" 0.079999998211860657;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".cbn" -type "double3" -0.24570485643122436 0.086714536484844881 -0.49894742569135497 ;
+	setAttr ".cbx" -type "double3" 0.24570476856033072 0.5856623041814778 0.49894751491012312 ;
+createNode polyExtrudeFace -n "polyExtrudeFace8";
+	rename -uid "CE28A44A-4F9D-6003-9655-A49D2121385B";
+	setAttr ".ics" -type "componentList" 1 "f[0:7]";
+	setAttr ".ix" -type "matrix" 0.73711448142277947 0 0 0 0 0.49894751491012312 0 0
+		 0 0 0.49894751491012312 0 0 0.086714789271354675 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" -0.49140966 0.33618841 1.4869794e-08 ;
+	setAttr ".rs" 65053;
+	setAttr ".off" 0.079999998211860657;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".cbn" -type "double3" -0.73711448142277947 0.086714536484844881 -0.49894748517053372 ;
+	setAttr ".cbx" -type "double3" -0.24570485643122436 0.5856623041814778 0.49894751491012312 ;
+createNode polyExtrudeFace -n "polyExtrudeFace9";
+	rename -uid "6B5D4DDE-49EE-AD14-C877-01BA068D7ED9";
+	setAttr ".ics" -type "componentList" 4 "f[0:7]" "f[26:32]" "f[35:42]" "f[45]";
+	setAttr ".ix" -type "matrix" 0.73711448142277947 0 0 0 0 0.49894751491012312 0 0
+		 0 0 0.49894751491012312 0 0 0.086714789271354675 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 2.1967724e-08 0.37541983 -1.4869794e-08 ;
+	setAttr ".rs" 50372;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".tk" -0.029999999329447746;
+	setAttr ".cbn" -type "double3" -0.65711453520240348 0.16517736504961922 -0.48334029735777279 ;
+	setAttr ".cbx" -type "double3" 0.65711457913785032 0.5856623041814778 0.48334026761818338 ;
+createNode polyExtrudeFace -n "polyExtrudeFace10";
+	rename -uid "4A1158FA-4649-2FBE-9E65-509D917BE755";
+	setAttr ".ics" -type "componentList" 3 "f[24:25]" "f[33:34]" "f[43:44]";
+	setAttr ".ix" -type "matrix" 0.73711448142277947 0 0 0 0 0.49894751491012312 0 0
+		 0 0 0.49894751491012312 0 0 0.086714789271354675 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 0 0.0867147 1.4869794e-08 ;
+	setAttr ".rs" 61353;
+	setAttr ".off" 0.079999998211860657;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".cbn" -type "double3" -0.73711448142277947 0.086714536484844881 -0.49894748517053372 ;
+	setAttr ".cbx" -type "double3" 0.73711448142277947 0.086714863620328139 0.49894751491012312 ;
+createNode polyExtrudeFace -n "polyExtrudeFace11";
+	rename -uid "ADDE3AD5-4260-2188-7E11-62B66357E5B4";
+	setAttr ".ics" -type "componentList" 3 "f[24:25]" "f[33:34]" "f[43:44]";
+	setAttr ".ix" -type "matrix" 0.73711448142277947 0 0 0 0 0.49894751491012312 0 0
+		 0 0 0.49894751491012312 0 0 0.086714789271354675 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 0 0.086714715 2.9739589e-08 ;
+	setAttr ".rs" 46061;
+	setAttr ".lt" -type "double3" -5.5511151231257827e-17 8.3432520311421969e-17 -0.17125610248092168 ;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".cbn" -type "double3" -0.65711453520240348 0.08671457365933162 -0.4189474544047917 ;
+	setAttr ".cbx" -type "double3" 0.65711453520240348 0.086714848750533452 0.41894751388397045 ;
+createNode polyExtrudeFace -n "polyExtrudeFace12";
+	rename -uid "59071569-40E8-0B34-B41E-5CB4925BB4F8";
+	setAttr ".ics" -type "componentList" 1 "f[8:23]";
+	setAttr ".ix" -type "matrix" 0.73711448142277947 0 0 0 0 0.49894751491012312 0 0
+		 0 0 0.49894751491012312 0 0 0.086714789271354675 -1.4988010832439613e-15 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 0 0.33618841 1.4869793e-08 ;
+	setAttr ".rs" 63127;
+	setAttr ".off" 0.079999998211860657;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".cbn" -type "double3" -0.73711448142277947 0.086714536484844881 -0.49894748517053522 ;
+	setAttr ".cbx" -type "double3" 0.73711448142277947 0.5856623041814778 0.49894751491012163 ;
+createNode polyExtrudeFace -n "polyExtrudeFace13";
+	rename -uid "8CF3032D-4ECC-E11B-B503-029378B5979E";
+	setAttr ".ics" -type "componentList" 1 "f[8:23]";
+	setAttr ".ix" -type "matrix" 0.73711448142277947 0 0 0 0 0.49894751491012312 0 0
+		 0 0 0.49894751491012312 0 0 0.086714789271354675 -1.4988010832439613e-15 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 0 0.33540478 -2.973959e-08 ;
+	setAttr ".rs" 64202;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".tk" -0.029999999329447746;
+	setAttr ".cbn" -type "double3" -0.73711456929367314 0.16671457468548428 -0.40146714829403218 ;
+	setAttr ".cbx" -type "double3" 0.73711456929367314 0.50409496731541026 0.40146708881485044 ;
+createNode polyPlanarProj -n "polyPlanarProj2";
+	rename -uid "57D49DA9-40ED-7219-2A06-DFA8C530C000";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "f[0:213]";
+	setAttr ".ix" -type "matrix" 0.73711448142277947 0 0 0 0 0.49894751491012312 0 0
+		 0 0 0.49894751491012312 0 0 0.086714789271354675 -1.4988010832439613e-15 1;
+	setAttr ".ws" yes;
+	setAttr ".pc" -type "double3" -0.03334730863571167 -0.040025085210800171 -0.027981717139482498 ;
+	setAttr ".ro" -type "double3" -24.000001300929778 49.999999451260372 -1.0602091343516207e-06 ;
+	setAttr ".ps" -type "double2" 1.7156176109807504 1.5975597278690785 ;
+	setAttr ".per" yes;
+	setAttr ".cam" -type "matrix" 1.2498648166656494 -0.57161414623260498 -0.69983041286468506 -0.69981640577316284
+		 -5.4008123526398961e-18 1.6759685277938843 -0.40674477815628052 -0.40673664212226868
+		 -1.4895309209823608 -0.47964119911193848 -0.587227463722229 -0.58721572160720825
+		 -0.4414476752281189 0.016996948048472404 2.4402186870574951 2.6401677131652832;
+	setAttr ".prgt" 1603;
+	setAttr ".ptop" 1699;
+createNode polyPlanarProj -n "polyPlanarProj3";
+	rename -uid "73438E74-4955-CB01-A221-948A3575BF87";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "f[0:77]";
+	setAttr ".ix" -type "matrix" 1.4772735953058931 0 0 0 0 0.5867147814304674 0 0 0 0 1 0
+		 0 -0.2066426092847663 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pc" -type "double3" -0.033347301185131073 -0.040025115013122559 -0.027981709688901901 ;
+	setAttr ".ro" -type "double3" -24.000001300929778 49.999999451260372 -1.0602091343516207e-06 ;
+	setAttr ".ps" -type "double2" 1.7156176109807504 1.5975596696445076 ;
+	setAttr ".per" yes;
+	setAttr ".cam" -type "matrix" 1.2498648166656494 -0.57161414623260498 -0.69983041286468506 -0.69981640577316284
+		 -5.4008123526398961e-18 1.6759685277938843 -0.40674477815628052 -0.40673664212226868
+		 -1.4895309209823608 -0.47964119911193848 -0.587227463722229 -0.58721572160720825
+		 -0.4414476752281189 0.016996948048472404 2.4402186870574951 2.6401677131652832;
+	setAttr ".prgt" 1603;
+	setAttr ".ptop" 1699;
+createNode polyTweakUV -n "polyTweakUV36";
+	rename -uid "1A481BEB-4174-52C1-B548-89B25C822560";
+	setAttr ".uopa" yes;
+	setAttr -s 80 ".uvtk[0:79]" -type "float2" -0.077507213 -0.94052029
+		 -0.077507213 -0.94052029 -0.077507213 -0.94052029 -0.077507213 -0.94052029 -0.077507213
+		 -0.94052029 -0.077507213 -0.94052029 -0.07750719 -0.94052029 -0.07750722 -0.94052029
+		 -0.07750722 -0.94052029 -0.07750722 -0.94052029 -0.07750722 -0.94052029 -0.07750722
+		 -0.94052029 -0.07750722 -0.94052029 -0.07750719 -0.94052029 -0.077507213 -0.94052029
+		 -0.077507213 -0.94052029 -0.07750722 -0.94052029 -0.07750719 -0.94052029 -0.07750719
+		 -0.94052029 -0.07750722 -0.94052029 -0.07750722 -0.94052029 -0.077507213 -0.94052029
+		 -0.077507213 -0.94052029 -0.07750722 -0.94052029 -0.07750722 -0.94052029 -0.07750722
+		 -0.94052029 -0.07750719 -0.94052029 -0.07750719 -0.94052029 -0.07750719 -0.94052029
+		 -0.07750719 -0.94052029 -0.07750719 -0.94052029 -0.07750719 -0.94052029 -0.07750722
+		 -0.94052029 -0.07750719 -0.94052029 -0.07750719 -0.94052029 -0.07750722 -0.94052029
+		 -0.07750722 -0.94052029 -0.07750722 -0.94052029 -0.07750722 -0.94052029 -0.07750722
+		 -0.94052029 -0.07750719 -0.94052029 -0.07750719 -0.94052029 -0.07750719 -0.94052029
+		 -0.07750719 -0.94052029 -0.077507213 -0.94052029 -0.077507213 -0.94052029 -0.07750722
+		 -0.94052029 -0.07750722 -0.94052029 -0.077507213 -0.94052029 -0.077507213 -0.94052029
+		 -0.077507213 -0.94052029 -0.077507213 -0.94052029 -0.07750722 -0.94052029 -0.07750722
+		 -0.94052029 -0.07750722 -0.94052029 -0.07750722 -0.94052029 -0.07750719 -0.94052029
+		 -0.07750719 -0.94052029 -0.07750719 -0.94052029 -0.07750719 -0.94052029 -0.07750722
+		 -0.94052029 -0.07750722 -0.94052029 -0.07750722 -0.94052029 -0.07750722 -0.94052029
+		 -0.07750719 -0.94052029 -0.07750719 -0.94052029 -0.07750719 -0.94052029 -0.07750719
+		 -0.94052029 -0.077507213 -0.94052029 -0.077507213 -0.94052029 -0.07750722 -0.94052029
+		 -0.07750722 -0.94052029 -0.07750719 -0.94052029 -0.07750722 -0.94052029 -0.07750719
+		 -0.94052029 -0.07750722 -0.94052029 -0.077507213 -0.94052029 -0.07750722 -0.94052029
+		 -0.077507213 -0.94052029 -0.07750722 -0.94052029;
+createNode polyTweakUV -n "polyTweakUV37";
+	rename -uid "38778E20-4376-1CC6-6C58-CD82E6A92313";
+	setAttr ".uopa" yes;
+	setAttr -s 208 ".uvtk[0:207]" -type "float2" 1.1193831 0.41883707 1.1193831
+		 0.4188371 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.4188371 1.1193831
+		 0.4188371 1.1193831 0.41883704 1.1193831 0.4188371 1.1193831 0.41883704 1.1193831
+		 0.4188371 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.4188371
+		 1.1193831 0.41883707 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831 0.41883707
+		 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.41883704 1.1193831 0.41883704
+		 1.1193831 0.4188371 1.1193831 0.41883704 1.1193831 0.4188371 1.1193831 0.41883704
+		 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831 0.4188371 1.11938298 0.41883704
+		 1.1193831 0.41883707 1.11938322 0.41883704 1.1193831 0.41883707 1.1193831 0.41883707
+		 1.1193831 0.4188371 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.41883707
+		 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831 0.41883704 1.1193831 0.4188371
+		 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831 0.4188371 1.1193831 0.41883707
+		 1.1193831 0.41883707 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.41883704
+		 1.1193831 0.4188371 1.1193831 0.41883704 1.1193831 0.41883704 1.1193831 0.41883704
+		 1.1193831 0.41883707 1.11938322 0.41883707 1.1193831 0.41883704 1.1193831 0.4188371
+		 1.1193831 0.41883707 1.11938322 0.41883707 1.1193831 0.41883707 1.1193831 0.41883704
+		 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.41883707 1.1193831 0.41883704
+		 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.4188371 1.1193831 0.41883707
+		 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.4188371 1.1193831 0.41883704
+		 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.41883704
+		 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831 0.4188371 1.1193831 0.4188371
+		 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.41883704
+		 1.1193831 0.41883704 1.1193831 0.4188371 1.1193831 0.41883707 1.1193831 0.41883704
+		 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.4188371 1.1193831 0.41883707
+		 1.1193831 0.41883704 1.1193831 0.41883704 1.1193831 0.41883704 1.1193831 0.4188371
+		 1.1193831 0.41883704 1.1193831 0.4188371 1.1193831 0.41883707 1.1193831 0.41883704
+		 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.41883707
+		 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.41883704 1.11938322 0.41883707
+		 1.1193831 0.41883707 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831 0.41883707
+		 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.4188371
+		 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.41883707
+		 1.1193831 0.41883707 1.1193831 0.4188371 1.1193831 0.41883707 1.1193831 0.41883707
+		 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.4188371 1.1193831 0.4188371
+		 1.1193831 0.41883704 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.4188371
+		 1.1193831 0.41883704 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.4188371
+		 1.1193831 0.41883704 1.1193831 0.4188371 1.1193831 0.41883707 1.1193831 0.41883707
+		 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.4188371 1.1193831 0.41883707
+		 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.4188371
+		 1.1193831 0.41883704 1.1193831 0.4188371 1.1193831 0.41883704 1.1193831 0.41883707
+		 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831
+		 0.4188371 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.41883704 1.1193831
+		 0.4188371 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.41883704 1.1193831
+		 0.4188371 1.1193831 0.4188371 1.1193831 0.41883704 1.1193831 0.41883704 1.1193831
+		 0.41883704 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831
+		 0.41883707 1.1193831 0.41883707 1.1193831 0.41883704 1.1193831 0.41883704 1.1193831
+		 0.41883707 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831 0.41883704 1.1193831
+		 0.41883707 1.1193831 0.41883707 1.1193831 0.41883704 1.1193831 0.41883704 1.1193831
+		 0.41883707 1.1193831 0.41883707 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831
+		 0.41883707 1.1193831 0.4188371 1.1193831 0.4188371 1.1193831 0.41883704 1.1193831
+		 0.4188371 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831 0.41883707 1.1193831
+		 0.41883704 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831 0.4188371 1.1193831
+		 0.4188371 1.1193831 0.4188371 1.1193831 0.41883704 1.1193831 0.41883707 1.1193831
+		 0.41883707 1.1193831 0.41883707;
+createNode polyMapCut -n "polyMapCut15";
+	rename -uid "5EB3839D-4ED5-B7E2-C88E-6F9170A18B2B";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 24 "e[78]" "e[80]" "e[82:83]" "e[86]" "e[88]" "e[90:91]" "e[94]" "e[96]" "e[98:99]" "e[102]" "e[104]" "e[106:107]" "e[110]" "e[112]" "e[114:115]" "e[118]" "e[120]" "e[122:123]" "e[142]" "e[144]" "e[146:147]" "e[150]" "e[152]" "e[154:155]";
+createNode polyTweakUV -n "polyTweakUV38";
+	rename -uid "FBB0D071-47D8-C546-3DD0-8CAEF2103A23";
+	setAttr ".uopa" yes;
+	setAttr -s 112 ".uvtk[0:111]" -type "float2" -0.22942364 -0.4660224 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 0.93253446 -0.20360835 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 0.045566395 -0.48308361
+		 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 0.9480921 0.32245034
+		 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 0.56946349
+		 -0.5993861 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.12826481
+		 -0.53719074 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521
+		 0.73604435 -0.3540321 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521
+		 -0.13526544 -0.54961264 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224 0.82380521 -0.14089224
+		 0.82380521 1.078569293 0.0021739751 -0.14089224 0.82380521 1.16819751 -0.14849758
+		 1.015332818 0.19516572 -0.14089224 0.82380521 -0.03743954 -0.54282326 -0.056487873
+		 -0.5616895 0.056959733 -0.54056996 -0.14089224 0.82380521 -0.1107127 -0.45560235
+		 -0.1096449 -0.37737674 -0.13879937 -0.48761487 -0.14089224 0.82380521 0.50733262
+		 -0.35933378 0.41411215 -0.41456413 0.64982826 -0.39702132 -0.14089224 0.82380521
+		 -0.10731182 -0.43305019 -0.11638999 -0.3710281 -0.1467551 -0.49454305 -0.14089224
+		 0.82380521 0.28512904 -0.59786022 0.16421989 -0.64112049 0.45972726 -0.6280762 -0.14089224
+		 0.82380521 1.020885825 -0.13820437 0.84331071 -0.16249624 0.75043809 -0.23827609
+		 -0.14089224 0.82380521 -0.13756543 -0.54902852 -0.12114406 -0.53878987 -0.21081799
+		 -0.4422023;
+createNode polyLayoutUV -n "polyLayoutUV9";
+	rename -uid "2A0D67E9-4A13-9AF1-8657-8F9E1A937963";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 7 "f[0]" "f[2]" "f[4:5]" "f[7]" "f[9]" "f[11]" "f[13]";
+	setAttr ".fr" no;
+	setAttr ".l" 0;
+	setAttr ".ps" 0.20000000298023224;
+	setAttr ".sc" 0;
+	setAttr ".dl" yes;
+	setAttr ".rbf" 3;
+	setAttr ".lm" 1;
+createNode polyTweakUV -n "polyTweakUV39";
+	rename -uid "7E370DA7-4352-5526-B900-B4BE07321DC2";
+	setAttr ".uopa" yes;
+	setAttr -s 112 ".uvtk[0:111]" -type "float2" 0.5816282 -0.096400559 0.17108831
+		 0.019552946 0.17108828 0.019553006 0.17108828 0.019552946 0.17108826 0.019552946
+		 0.17108831 0.019552946 0.17108828 0.019552886 0.17108831 0.019553006 -0.8739149 -0.89425045
+		 0.17108834 0.019552946 0.17108828 0.019552946 0.17108828 0.019552886 0.17108831 0.019552886
+		 0.17108828 0.019553006 0.17108829 0.019552946 0.17108829 0.019552946 -0.69775593
+		 -0.16984606 0.17108828 0.019552946 0.17108828 0.019552886 0.17108822 0.019553006
+		 -1.062152267 -0.9169836 0.17108828 0.019553006 0.17108831 0.019553006 0.17108834
+		 0.019552946 0.17108834 0.019553006 0.17108822 0.019552886 0.17108828 0.019553006
+		 0.17108828 0.019552946 -0.88583887 0.27047694 0.17108828 0.019552886 0.17108828 0.019553006
+		 0.17108828 0.019552946 0.17108831 0.019553006 0.17108828 0.019552946 0.17108828 0.019552946
+		 0.17108828 0.019553065 -0.28779435 0.36711967 0.17108825 0.019552946 0.17108828 0.019553006
+		 0.17108831 0.019552946 -0.57760048 -0.401824 0.17108828 0.019552946 0.17108828 0.019552946
+		 0.17108828 0.019552976 0.43021864 0.27643204 0.17108828 0.019552946 0.17108822 0.019552946
+		 0.17108828 0.019552946 0.17108826 0.019553006 0.17108828 0.019552946 0.17108828 0.019552886
+		 0.17108826 0.019552886 0.17108828 0.019552886 0.17108825 0.019553006 0.17108828 0.019552886
+		 0.17108828 0.019552946 0.17108828 0.019552946 0.17108828 0.019552946 0.17108828 0.019553006
+		 0.17108828 0.019552946 0.17108831 0.019552946 0.17108825 0.019553006 0.17108825 0.019552946
+		 0.17108825 0.019552946 0.17108828 0.019553006 0.17108828 0.019552946 0.17108828 0.019552886
+		 0.17108828 0.019552916 0.17108826 0.019552946 0.17108826 0.019552886 0.17108831 0.019552946
+		 0.17108828 0.019552916 0.17108828 0.019552946 0.17108834 0.019552886 0.17108828 0.019552946
+		 0.17108828 0.019552946 0.17108825 0.019552916 0.17108828 0.019552946 0.17108826 0.019552946
+		 0.17108828 0.019552886 -0.95106113 -0.91698813 0.17108825 0.019552946 -0.95106995
+		 -1.13567424 -1.062161207 -1.13566971 0.17108822 0.019553065 -0.76974416 -0.16981924
+		 -0.76969147 -0.028108478 -0.6977033 -0.02813518 0.17108829 0.019552886 0.43021864
+		 0.38182771 0.5655092 0.38182771 0.5655092 0.27643204 0.17108828 0.019552886 -0.57758576
+		 -0.50080174 -0.70463789 -0.50082076 -0.70465261 -0.40184289 0.17108825 0.019552916
+		 -0.21531706 0.3671118 -0.21532698 0.27407682 -0.28780422 0.27408469 0.17108828 0.019552886
+		 -0.88684857 0.19861376 -0.97909528 0.19991004 -0.97808558 0.27177322 0.17108831 0.019553006
+		 -0.72082257 -0.89422607 -0.72080362 -1.013489962 -0.873896 -1.0135144 0.17108831
+		 0.019552916 0.5816474 0.068460703 0.71007955 0.068445563 0.7100603 -0.096415639;
+createNode polyExtrudeFace -n "polyExtrudeFace14";
+	rename -uid "E6DDB738-4CB7-741C-C208-CE8E4B5CEF84";
+	setAttr ".ics" -type "componentList" 3 "f[1]" "f[6]" "f[10]";
+	setAttr ".ix" -type "matrix" 1.4772735953058931 0 0 0 0 0.5867147814304674 0 0 0 0 1 0
+		 0 -0.2066426092847663 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 0 0.086714782 0 ;
+	setAttr ".rs" 56259;
+	setAttr ".off" 0.079999998211860657;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".cbn" -type "double3" -0.73863679765294654 0.086714781430467403 -0.5 ;
+	setAttr ".cbx" -type "double3" 0.73863679765294654 0.086714781430467403 0.5 ;
+createNode polyExtrudeFace -n "polyExtrudeFace15";
+	rename -uid "8A0F3AFD-460B-7D21-6108-D59E2634F1F4";
+	setAttr ".ics" -type "componentList" 3 "f[1]" "f[6]" "f[10]";
+	setAttr ".ix" -type "matrix" 1.4772735953058931 0 0 0 0 0.5867147814304674 0 0 0 0 1 0
+		 0 -0.2066426092847663 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pvt" -type "float3" 0 0.086714782 0 ;
+	setAttr ".rs" 37130;
+	setAttr ".lt" -type "double3" 0 0 -0.54536710003307054 ;
+	setAttr ".c[0]"  0 1 1;
+	setAttr ".cbn" -type "double3" -0.65863681881169134 0.086714781430467403 -0.42000001668930054 ;
+	setAttr ".cbx" -type "double3" 0.65863681881169134 0.086714781430467403 0.42000001668930054 ;
+createNode polyPlanarProj -n "polyPlanarProj4";
+	rename -uid "A8D31D41-424F-B768-4006-66947E851E53";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 7 "f[1]" "f[3]" "f[6]" "f[8]" "f[10]" "f[12]" "f[14:93]";
+	setAttr ".ix" -type "matrix" 1.4772735953058931 0 0 0 0 0.5867147814304674 0 0 0 0 1 0
+		 0 -0.2066426092847663 0 1;
+	setAttr ".ws" yes;
+	setAttr ".pc" -type "double3" 0 -0.20664261281490326 0 ;
+	setAttr ".ro" -type "double3" -10.20000013991864 63.599998799132038 1.9294347640433961e-07 ;
+	setAttr ".ps" -type "double2" 1.5525595884075756 0.89050075632632708 ;
+	setAttr ".per" yes;
+	setAttr ".cam" -type "matrix" 0.86456841230392456 -0.29099470376968384 -0.88157320022583008 -0.88155555725097656
+		 -3.4428464778151339e-17 1.8055815696716309 -0.17708827555179596 -0.17708474397659302
+		 -1.7416617870330811 -0.14445103704929352 -0.4376167356967926 -0.43760800361633301
+		 -0.5097121000289917 0.12174858152866364 2.1671853065490723 2.3671400547027588;
+	setAttr ".prgt" 1603;
+	setAttr ".ptop" 1699;
+createNode polyMapDel -n "polyMapDel4";
+	rename -uid "6C681D8B-4D34-65D4-D9D6-B3A0C502C6D4";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "f[86:93]";
+createNode polyMapDel -n "polyMapDel5";
+	rename -uid "E7962BFF-4C61-C85A-8A47-8E8F4719524C";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 3 "f[1]" "f[6]" "f[10]";
+createNode polyTweakUV -n "polyTweakUV40";
+	rename -uid "7D1EBD36-4423-68BA-4F5E-A698F80C9D9A";
+	setAttr ".uopa" yes;
+	setAttr -s 89 ".uvtk";
+	setAttr ".uvtk[1]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[2]" -type "float2" -0.16503422 0.46539655 ;
+	setAttr ".uvtk[3]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[5]" -type "float2" -0.16503423 0.46539655 ;
+	setAttr ".uvtk[6]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[7]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[9]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[10]" -type "float2" -0.16503423 0.46539655 ;
+	setAttr ".uvtk[11]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[13]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[14]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[15]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[16]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[17]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[18]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[19]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[21]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[22]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[23]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[24]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[25]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[26]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[27]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[29]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[30]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[31]" -type "float2" -0.16503422 0.46539655 ;
+	setAttr ".uvtk[33]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[34]" -type "float2" -0.16503423 0.46539655 ;
+	setAttr ".uvtk[35]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[37]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[38]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[39]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[40]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[41]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[42]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[43]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[44]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[45]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[46]" -type "float2" -0.16503423 0.46539655 ;
+	setAttr ".uvtk[47]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[48]" -type "float2" -0.16503423 0.46539655 ;
+	setAttr ".uvtk[49]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[50]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[51]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[52]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[53]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[54]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[55]" -type "float2" -0.16503422 0.46539655 ;
+	setAttr ".uvtk[56]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[57]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[58]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[59]" -type "float2" -0.16503422 0.46539655 ;
+	setAttr ".uvtk[60]" -type "float2" -0.16503423 0.46539655 ;
+	setAttr ".uvtk[61]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[62]" -type "float2" -0.16503423 0.46539655 ;
+	setAttr ".uvtk[63]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[64]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[65]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[66]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[67]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[68]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[69]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[70]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[71]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[73]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[76]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[80]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[84]" -type "float2" -0.16503423 0.46539655 ;
+	setAttr ".uvtk[88]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[92]" -type "float2" -0.16503422 0.46539655 ;
+	setAttr ".uvtk[96]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[100]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[104]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[105]" -type "float2" -0.16503423 0.46539655 ;
+	setAttr ".uvtk[106]" -type "float2" -0.16503422 0.46539652 ;
+	setAttr ".uvtk[107]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[108]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[109]" -type "float2" -0.16503422 0.46539655 ;
+	setAttr ".uvtk[110]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[111]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[112]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[113]" -type "float2" -0.16503423 0.46539658 ;
+	setAttr ".uvtk[114]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[115]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[116]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[117]" -type "float2" -0.16503423 0.46539652 ;
+	setAttr ".uvtk[118]" -type "float2" -0.16503422 0.46539658 ;
+	setAttr ".uvtk[119]" -type "float2" -0.16503422 0.46539658 ;
+createNode polyMapCut -n "polyMapCut16";
+	rename -uid "802D79E3-4BBA-CBD1-1E5D-BE8605082241";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 4 "e[0:14]" "e[16]" "e[19:21]" "e[23]";
+createNode polyMapDel -n "polyMapDel6";
+	rename -uid "9D3F532B-4B12-5333-FC18-1DABCBCB4C11";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 3 "f[3]" "f[8]" "f[12]";
+createNode polyTweakUV -n "polyTweakUV41";
+	rename -uid "389C443E-46DB-39E5-F751-EFAF2369D51B";
+	setAttr ".uopa" yes;
+	setAttr -s 105 ".uvtk";
+	setAttr ".uvtk[1]" -type "float2" -0.60707819 -0.14554322 ;
+	setAttr ".uvtk[2]" -type "float2" -0.36853772 0.34905797 ;
+	setAttr ".uvtk[3]" -type "float2" -0.62901324 0.66500473 ;
+	setAttr ".uvtk[5]" -type "float2" -0.61506087 -0.03517133 ;
+	setAttr ".uvtk[6]" -type "float2" -0.49771011 0.74149734 ;
+	setAttr ".uvtk[7]" -type "float2" -0.49934435 0.66957664 ;
+	setAttr ".uvtk[9]" -type "float2" 0.55574894 1.2232854 ;
+	setAttr ".uvtk[10]" -type "float2" 0.5707972 1.0690438 ;
+	setAttr ".uvtk[11]" -type "float2" -0.64087719 0.63828677 ;
+	setAttr ".uvtk[13]" -type "float2" -0.74289936 0.61968154 ;
+	setAttr ".uvtk[14]" -type "float2" -0.32068896 1.0255574 ;
+	setAttr ".uvtk[15]" -type "float2" -0.58630311 0.53581983 ;
+	setAttr ".uvtk[16]" -type "float2" -0.34182358 1.1026143 ;
+	setAttr ".uvtk[17]" -type "float2" -0.688205 0.54373282 ;
+	setAttr ".uvtk[18]" -type "float2" -0.64116263 1.201785 ;
+	setAttr ".uvtk[19]" -type "float2" -0.69395185 1.117098 ;
+	setAttr ".uvtk[21]" -type "float2" -0.10965705 0.016272187 ;
+	setAttr ".uvtk[22]" -type "float2" -0.050199896 -0.16682863 ;
+	setAttr ".uvtk[23]" -type "float2" -0.31451309 0.25720036 ;
+	setAttr ".uvtk[24]" -type "float2" -0.25677285 0.055696607 ;
+	setAttr ".uvtk[25]" -type "float2" -0.78798282 1.0399643 ;
+	setAttr ".uvtk[26]" -type "float2" -0.29124779 0.3793782 ;
+	setAttr ".uvtk[27]" -type "float2" -0.48979908 0.67075533 ;
+	setAttr ".uvtk[29]" -type "float2" -0.95123726 0.9755069 ;
+	setAttr ".uvtk[30]" -type "float2" -0.42830464 0.57937694 ;
+	setAttr ".uvtk[31]" -type "float2" -0.62043947 0.90840149 ;
+	setAttr ".uvtk[33]" -type "float2" -0.31671745 0.96123588 ;
+	setAttr ".uvtk[34]" -type "float2" -0.47049218 0.72825623 ;
+	setAttr ".uvtk[35]" -type "float2" -0.41574708 0.55107206 ;
+	setAttr ".uvtk[37]" -type "float2" -0.40066078 0.81257671 ;
+	setAttr ".uvtk[38]" -type "float2" -0.34499294 0.92084098 ;
+	setAttr ".uvtk[39]" -type "float2" -0.34546363 0.57755762 ;
+	setAttr ".uvtk[40]" -type "float2" -0.14607212 0.10082507 ;
+	setAttr ".uvtk[41]" -type "float2" -0.34991878 0.35238659 ;
+	setAttr ".uvtk[42]" -type "float2" -0.23718804 0.2907759 ;
+	setAttr ".uvtk[43]" -type "float2" -0.437895 0.56733626 ;
+	setAttr ".uvtk[44]" -type "float2" -0.59776551 0.65398109 ;
+	setAttr ".uvtk[45]" -type "float2" -0.54295397 0.53651506 ;
+	setAttr ".uvtk[46]" -type "float2" -0.50643748 0.69789958 ;
+	setAttr ".uvtk[47]" -type "float2" -0.45189381 0.54288214 ;
+	setAttr ".uvtk[48]" -type "float2" -0.66543943 0.64467174 ;
+	setAttr ".uvtk[49]" -type "float2" -0.751185 0.6222412 ;
+	setAttr ".uvtk[50]" -type "float2" -0.61547816 0.52996975 ;
+	setAttr ".uvtk[51]" -type "float2" -0.70114362 0.53386635 ;
+	setAttr ".uvtk[52]" -type "float2" -0.10512266 0.009016037 ;
+	setAttr ".uvtk[53]" -type "float2" -0.044137537 -0.15561777 ;
+	setAttr ".uvtk[54]" -type "float2" -0.292878 0.24867022 ;
+	setAttr ".uvtk[55]" -type "float2" -0.23354879 0.065258443 ;
+	setAttr ".uvtk[56]" -type "float2" -0.28189957 0.39103365 ;
+	setAttr ".uvtk[57]" -type "float2" -0.46339282 0.68188387 ;
+	setAttr ".uvtk[58]" -type "float2" -0.41953418 0.57290184 ;
+	setAttr ".uvtk[59]" -type "float2" -0.5947302 0.90187162 ;
+	setAttr ".uvtk[60]" -type "float2" -0.48601609 0.72882259 ;
+	setAttr ".uvtk[61]" -type "float2" -0.43615261 0.54020184 ;
+	setAttr ".uvtk[62]" -type "float2" -0.43447632 0.81543589 ;
+	setAttr ".uvtk[63]" -type "float2" -0.38452712 0.56981713 ;
+	setAttr ".uvtk[64]" -type "float2" -0.13863218 0.11219049 ;
+	setAttr ".uvtk[65]" -type "float2" -0.3253566 0.36259687 ;
+	setAttr ".uvtk[66]" -type "float2" -0.23062885 0.28368044 ;
+	setAttr ".uvtk[67]" -type "float2" -0.41428965 0.55963081 ;
+	setAttr ".uvtk[68]" -type "float2" -0.60905135 0.65590465 ;
+	setAttr ".uvtk[69]" -type "float2" -0.558909 0.52637821 ;
+	setAttr ".uvtk[70]" -type "float2" -0.53482729 0.70299935 ;
+	setAttr ".uvtk[71]" -type "float2" -0.48500592 0.53628212 ;
+	setAttr ".uvtk[73]" -type "float2" 0.51510024 1.2080482 ;
+	setAttr ".uvtk[76]" -type "float2" 0.52937806 1.0656798 ;
+	setAttr ".uvtk[80]" -type "float2" 0.34887898 1.218667 ;
+	setAttr ".uvtk[84]" -type "float2" 0.39202383 1.0037637 ;
+	setAttr ".uvtk[88]" -type "float2" -0.62105197 -0.12554187 ;
+	setAttr ".uvtk[92]" -type "float2" -0.61549705 -0.21400738 ;
+	setAttr ".uvtk[96]" -type "float2" -0.62972206 -0.57982093 ;
+	setAttr ".uvtk[100]" -type "float2" -0.63564134 -0.64327228 ;
+	setAttr ".uvtk[104]" -type "float2" 0.50979316 1.2107315 ;
+	setAttr ".uvtk[105]" -type "float2" 0.54460812 1.0751922 ;
+	setAttr ".uvtk[106]" -type "float2" 0.35735667 1.192795 ;
+	setAttr ".uvtk[107]" -type "float2" 0.42034405 0.98673379 ;
+	setAttr ".uvtk[108]" -type "float2" -0.61606091 -0.13356018 ;
+	setAttr ".uvtk[109]" -type "float2" -0.63154566 -0.2203114 ;
+	setAttr ".uvtk[110]" -type "float2" -0.62165785 -0.56862706 ;
+	setAttr ".uvtk[111]" -type "float2" -0.64878035 -0.62994993 ;
+	setAttr ".uvtk[112]" -type "float2" -0.35847446 1.0324987 ;
+	setAttr ".uvtk[113]" -type "float2" -0.36850768 1.0970827 ;
+	setAttr ".uvtk[114]" -type "float2" -0.62824917 1.1795661 ;
+	setAttr ".uvtk[115]" -type "float2" -0.67095703 1.1094438 ;
+	setAttr ".uvtk[116]" -type "float2" -0.39968368 0.9285084 ;
+	setAttr ".uvtk[117]" -type "float2" -0.36572435 0.96685541 ;
+	setAttr ".uvtk[118]" -type "float2" -0.88472527 0.97899568 ;
+	setAttr ".uvtk[119]" -type "float2" -0.75979483 1.033095 ;
+	setAttr ".uvtk[120]" -type "float2" -0.089763045 0.011085749 ;
+	setAttr ".uvtk[121]" -type "float2" -0.22707719 0.28016567 ;
+	setAttr ".uvtk[122]" -type "float2" -0.55446267 0.51229912 ;
+	setAttr ".uvtk[123]" -type "float2" -0.42347923 0.5117839 ;
+	setAttr ".uvtk[124]" -type "float2" -0.39873132 0.88352132 ;
+	setAttr ".uvtk[125]" -type "float2" -0.69306147 1.0270396 ;
+	setAttr ".uvtk[126]" -type "float2" -0.4340516 0.56048751 ;
+	setAttr ".uvtk[127]" -type "float2" 0.32760715 1.2361027 ;
+	setAttr ".uvtk[128]" -type "float2" 0.39056134 0.96246183 ;
+	setAttr ".uvtk[129]" -type "float2" -0.32363391 0.53498489 ;
+	setAttr ".uvtk[130]" -type "float2" -0.28181633 0.05036819 ;
+	setAttr ".uvtk[131]" -type "float2" -0.77627069 0.62859052 ;
+	setAttr ".uvtk[132]" -type "float2" -0.63456309 -0.72716695 ;
+	setAttr ".uvtk[133]" -type "float2" 0.00048941374 -0.24974298 ;
+	setAttr ".uvtk[134]" -type "float2" -0.70167631 0.53016144 ;
+	setAttr ".uvtk[135]" -type "float2" -0.62370014 -0.65781522 ;
+createNode polyLayoutUV -n "polyLayoutUV10";
+	rename -uid "9A80B292-4F33-759E-DF2A-5A871927A325";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 1 "f[14:85]";
+	setAttr ".fr" no;
+	setAttr ".l" 0;
+	setAttr ".ps" 0.20000000298023224;
+	setAttr ".sc" 0;
+	setAttr ".dl" yes;
+	setAttr ".rbf" 3;
+	setAttr ".lm" 1;
+createNode polyTweakUV -n "polyTweakUV42";
+	rename -uid "EBEDC125-41EA-982C-E344-52A6E1FBBCF4";
+	setAttr ".uopa" yes;
+	setAttr -s 136 ".uvtk[0:135]" -type "float2" 0.019362122 1.80995607 0.63445365
+		 -0.12536699 0.3613767 -1.04433465 1.31136823 -0.97498822 0.091481894 1.99693239 0.85838318
+		 -0.12820691 1.26293445 -0.97532642 0.36212292 -1.1399045 0.84685421 1.53735137 -0.34104031
+		 -2.068701506 -0.34096462 -1.51985359 1.31885302 -0.98257959 0.80355251 1.5509274
+		 1.35214877 -0.98326445 0.56144673 -1.57884085 1.31857824 -1.023891211 0.54957545
+		 -1.57884288 1.35157597 -1.024570227 0.54957151 -1.55473483 0.56144285 -1.5547328
+		 -0.038338333 1.32431054 0.2638104 -1.028853416 0.26516402 -0.96226346 0.34645003
+		 -1.029389024 0.34781477 -0.9633978 0.57331419 -1.55473113 0.26461214 -1.15550816
+		 0.3472935 -1.15504956 1.051225424 1.38559818 0.58518553 -1.55472922 0.26507515 -1.22180581
+		 0.347738 -1.22127485 -0.09856987 1.85289073 0.57331812 -1.57883906 1.25552869 -0.98294699
+		 1.2557404 -1.024309635 -0.37058017 1.68136239 1.22237682 -0.98317003 0.58518946 -1.57883716
+		 1.22262394 -1.024511099 0.26384181 -1.058870792 0.34652767 -1.059247494 0.26421732
+		 -1.12548327 0.34690651 -1.12515986 1.30384243 -0.98259056 1.30364585 -1.02393508
+		 1.27053523 -0.98276031 1.27068293 -1.024127245 1.32062221 -0.98446953 1.35015845
+		 -0.98490763 1.32054234 -1.022244453 1.34982586 -1.022682905 0.2675845 -1.025306582
+		 0.26845378 -0.96623999 0.34316945 -1.025449753 0.34403986 -0.9668991 0.26799953 -1.15939367
+		 0.34359619 -1.15863729 0.26876616 -1.21820474 0.34435835 -1.21738887 1.2535851 -0.98464084
+		 1.25394702 -1.022459269 1.22417688 -0.98501635 1.22456813 -1.022821903 0.26721615
+		 -1.06280303 0.34282809 -1.06279695 0.2679069 -1.12186956 0.34353358 -1.12127745 1.30187249
+		 -0.98427451 1.30186653 -1.022087574 1.27233148 -0.98461473 1.27262521 -1.022442102
+		 0.38912928 1.55094433 -0.29785943 -2.024657249 0.38916218 2.36674833 0.80358583 2.36673164
+		 -0.2975632 -1.56325817 1.03171432 1.53728247 1.031578898 1.17338026 0.84671903 1.17344892
+		 -0.049966872 -2.025244713 -0.37058014 1.53735054 -0.55544019 1.53735054 -0.55544019
+		 1.68136239 -0.049655497 -1.5639174 -0.098591328 1.99690247 0.086268753 1.99693024
+		 0.086290181 1.85291815 0.84063351 -0.11036289 0.81780428 1.47504187 0.93261796 1.77467132
+		 1.16603899 1.68522787 0.65238416 -0.10788089 -0.036315054 1.46830821 0.14852665 1.46571088
+		 0.14650337 1.32171297 0.84214377 -0.0092208982 -0.093378007 1.99690306 -0.093400896
+		 2.14091492 0.091459066 2.14094448 0.65391779 -0.0067373514 -0.095454574 1.51032758
+		 -0.32887456 1.59977365 -0.21405783 1.89940214 -0.28577626 -2.015323639 -0.28633845
+		 -1.57362115 -0.061204076 -2.014896154 -0.061750054 -1.57323432 0.83689332 -0.10538131
+		 0.6566698 -0.1033541 0.83786392 -0.013752639 0.6576575 -0.011719465 0.56144637 -1.57691216
+		 0.55150378 -1.57691395 0.55150056 -1.55666327 0.56144321 -1.55666161 0.5832606 -1.57690883
+		 0.57331777 -1.57691038 0.5832572 -1.55665815 0.57331449 -1.5566597 0.24862802 -1.043831348
+		 0.24937528 -1.14070463 1.3111074 -1.031355858 1.26331079 -1.031733274 1.21478677
+		 -0.97575617 0.36296538 -1.23605275 0.25025541 -1.23699141 -0.0065591931 -2.068639278
+		 -0.0064656138 -1.51988292 1.21523118 -1.032121658 0.36299405 -0.94868767 1.35975182
+		 -0.97580302 0.63617134 0.011109143 0.25022888 -0.94706768 1.35893607 -1.032158136
+		 0.86007142 0.0082674623;
+createNode polyMapCut -n "polyMapCut17";
+	rename -uid "A79E1802-4DC3-FF73-BE90-F3B7E3548718";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 66 "e[152]" "e[156:157]" "e[159]" "e[162]" "e[164]" "e[167]" "e[169]" "e[172]" "e[174]" "e[177]" "e[179]" "e[182]" "e[184]" "e[187]" "e[189]" "e[191:192]" "e[195]" "e[199]" "e[202]" "e[204]" "e[207]" "e[209]" "e[212]" "e[214]" "e[217]" "e[219]" "e[222]" "e[224]" "e[227]" "e[229:230]" "e[232]" "e[234:235]" "e[238]" "e[242]" "e[245]" "e[247]" "e[250]" "e[252]" "e[255]" "e[257]" "e[260]" "e[262]" "e[265]" "e[267]" "e[270]" "e[272:273]" "e[275]" "e[277:278]" "e[368]" "e[370]" "e[373]" "e[376]" "e[379]" "e[382]" "e[385]" "e[388]" "e[391:392]" "e[395]" "e[398]" "e[400]" "e[403]" "e[406]" "e[409]" "e[412]" "e[415]" "e[418:419]";
+createNode polyTweakUV -n "polyTweakUV43";
+	rename -uid "5D329A55-4C80-A050-5FCC-42918A1831BF";
+	setAttr ".uopa" yes;
+	setAttr -s 282 ".uvtk";
+	setAttr ".uvtk[0:249]" -type "float2" -0.076694012 0.23885453 -0.29553589
+		 0.81217641 -0.1038096 0.13170755 -0.29553589 0.81217641 -0.29553595 0.81217647 -0.095764637
+		 0.016695321 -0.29553595 0.81217647 -0.061791182 -0.072576523 -0.29553595 0.81217641
+		 -0.0096689463 -0.12523109 -0.29553589 0.81217647 0.04680264 -0.13495761 -0.29553589
+		 0.81217653 0.089538217 -0.10441029 -0.29553589 0.81217641 0.10136747 -0.047195375
+		 -0.29553589 0.81217641 -0.29553589 0.81217641 0.0081802607 0.061676025 -0.29553595
+		 0.81217647 -0.29553595 0.81217641 0.011675239 -0.066987991 0.012042642 -0.15449578
+		 0.011038303 -0.1847316 0.0083268881 -0.14972377 0.001493454 -0.053068399 -0.011864066
+		 0.089186192 -0.021564245 0.17067939 0.065430403 -0.016293108 -0.29553589 0.81217647
+		 0.010448456 0.010971129 -0.29553589 0.81217653 -0.29553589 0.81217653 -0.29553589
+		 0.81217641 -0.29553589 0.81217653 -0.29553589 0.81217647 -0.29553589 0.81217647 -0.29553589
+		 0.81217641 -0.29553589 0.81217647 -0.29553589 0.81217641 -0.29553595 0.81217647 -0.29553589
+		 0.81217653 -0.29553589 0.81217653 -0.29553589 0.81217653 0.092312336 -0.1262536 -0.29553595
+		 0.81217647 0.089795113 -0.078992426 -0.29553589 0.81217653 0.0499897 -0.14612681
+		 -0.29553589 0.81217641 -0.003603816 -0.11768782 -0.29553589 0.81217647 -0.048063636
+		 -0.037722647 -0.29553589 0.81217647 -0.069395661 0.085625648 -0.29553589 0.81217653
+		 -0.061079264 0.23908591 -0.29553589 0.81217641 -0.037964821 0.34100878 -0.29553589
+		 0.81217647 -0.29553589 0.81217641 -0.29553589 0.81217647 -0.29553589 0.81217653 -0.29553589
+		 0.81217641 -0.29553589 0.81217647 -0.29553589 0.81217647 -0.29553595 0.81217647 -0.29553595
+		 0.81217641 0.081783414 -0.070997477 -0.29553589 0.81217641 0.062431812 -0.044062138
+		 -0.29553595 0.81217653 0.051428914 -0.10195869 -0.29553595 0.81217641 0.0077103376
+		 -0.090933144 -0.29553589 0.81217653 -0.03072691 -0.035153031 -0.29553589 0.81217653
+		 -0.04995501 0.058694124 -0.29553589 0.81217653 -0.042393088 0.17922533 -0.29553589
+		 0.81217641 -0.020660877 0.26022696 -0.29553589 0.81217641 -0.29553589 0.81217647
+		 -0.29553595 0.81217653 -0.29553589 0.81217653 -0.29553595 0.81217647 -0.29553595
+		 0.81217647 -0.29553589 0.81217653 -0.29553589 0.81217647 -0.29553589 0.81217647 -0.29553589
+		 0.81217641 -0.29553595 0.81217641 -0.29553589 0.81217653 -0.29553595 0.81217653 -0.29553589
+		 0.81217641 -0.29553589 0.81217653 -0.29553589 0.81217653 -0.29553589 0.81217653 -0.29553589
+		 0.81217641 -0.29553589 0.81217641 -0.29553589 0.81217641 -0.29553589 0.81217653 -0.29553589
+		 0.81217647 -0.29553589 0.81217653 -0.29553589 0.81217641 -0.29553589 0.81217647 -0.29553589
+		 0.81217641 -0.29553589 0.81217653 -0.29553589 0.81217653 -0.29553589 0.81217641 -0.29553589
+		 0.81217641 -0.29553589 0.81217653 -0.29553589 0.81217647 -0.29553589 0.81217641 -0.29553589
+		 0.81217653 -0.29553589 0.81217647 -0.29553595 0.81217647 -0.29553589 0.81217647 -0.29553595
+		 0.81217653 -0.29553595 0.81217653 -0.29553589 0.81217647 -0.29553589 0.81217653 -0.29553589
+		 0.81217641 -0.29553595 0.81217647 -0.29553595 0.81217653 -0.29553595 0.81217647 -0.29553595
+		 0.81217647 -0.29553595 0.81217641 -0.29553595 0.81217653 -0.29553589 0.81217647 -0.29553595
+		 0.81217647 -0.29553589 0.81217647 -0.29553595 0.81217647 -0.29553589 0.81217647 -0.29553589
+		 0.81217641 -0.29553589 0.81217653 -0.29553589 0.81217653 -0.29553589 0.81217653 -0.29553589
+		 0.81217647 -0.29553589 0.81217647 -0.29553589 0.81217653 -0.29553589 0.81217641 -0.29553589
+		 0.81217653 -0.29553589 0.81217653 -0.29553589 0.81217647 -0.29553589 0.81217647 -0.29553595
+		 0.81217641 -0.29553595 0.81217653 -0.29553589 0.81217641 -0.29553595 0.81217641 -0.29553595
+		 0.81217647 -0.29553589 0.81217641 -0.29553589 0.81217647 -0.29553595 0.81217647 -0.29553595
+		 0.81217647 -0.29553589 0.81217653 -0.29553595 0.81217641 -0.29553589 0.81217641 -0.29553589
+		 0.81217647 -0.29553595 0.81217641 -0.29553595 0.81217653 -0.29553589 0.81217647 -0.29553589
+		 0.81217647 -0.29553589 0.81217647 -0.29553595 0.81217647 -0.29553589 0.81217641 -0.29553589
+		 0.81217641 -0.29553589 0.81217653 -0.29553589 0.81217653 -0.29553589 0.81217653 -0.29553589
+		 0.81217641 -0.29553589 0.81217641 -0.29553589 0.81217641 -0.29553589 0.81217641 -0.29553595
+		 0.81217641 -0.29553589 0.81217653 -0.29553595 0.81217641 -0.29553589 0.81217641 -0.29553589
+		 0.81217641 -0.29553589 0.81217647 -0.29553589 0.81217653 -0.29553589 0.81217641 -0.29553589
+		 0.81217653 -0.29553589 0.81217647 -0.29553595 0.81217647 -0.29553595 0.81217647 -0.29553595
+		 0.81217647 -0.29553595 0.81217653 -0.29553595 0.81217653 -0.29553589 0.81217641 -0.29553589
+		 0.81217647 -0.29553595 0.81217647 -0.29553589 0.81217647 -0.29553589 0.81217653 -0.29553589
+		 0.81217641 -0.29553589 0.81217641 -0.29553589 0.81217647 -0.29553589 0.81217647 -0.29553589
+		 0.81217647 -0.29553589 0.81217641 -0.29553589 0.81217653 -0.29553589 0.81217653 -0.29553589
+		 0.81217653 -0.29553589 0.81217647 -0.29553589 0.81217647 -0.29553589 0.81217647 0.0036497116
+		 0.05732739 -0.29553589 0.81217641 -0.0056087971 0.043823302 -0.025656462 0.01123786
+		 -0.040478349 -0.014933228 -0.041280508 -0.027053356 -0.023709297 -0.026732028 0.0090789795
+		 -0.021182895 0.048125744 -0.017165065 -0.29553589 0.81217647 -0.022978783 0.15075135
+		 -0.29553589 0.81217641 -0.29553589 0.81217653 -0.29553589 0.81217653 -0.29553589
+		 0.81217647 -0.29553595 0.81217647 -0.29553589 0.81217647 -0.29553595 0.81217641 -0.29553595
+		 0.81217641 0.0036501884 0.13671458 0.039085388 0.00055927038 -0.29553595 0.81217647
+		 0.055450797 0.025893986 0.080811143 -0.012475967 -0.29553589 0.81217653 -0.054219604
+		 0.21212429 -0.077750921 0.12751168 -0.29553589 0.81217647 -0.087244272 0.0023485422
+		 -0.29553589 0.81217653 -0.068050265 -0.0939188 -0.29553595 0.81217647 -0.027125955
+		 -0.14869845 -0.29553595 0.81217647 0.021482944 -0.15437853 -0.29553595 0.81217641
+		 0.057942152 -0.11400807 -0.29553595 0.81217647 -0.29553595 0.81217647 0.072768927
+		 -0.038083941 0.082015038 -0.043075323 0.10253048 -0.075747311;
+	setAttr ".uvtk[250:281]" -0.29553589 0.81217653 -0.060401201 0.31069589 -0.086733818
+		 0.20438898 -0.29553589 0.81217641 -0.099690199 0.04550606 -0.29553589 0.81217647
+		 -0.080970407 -0.080349326 -0.29553589 0.81217653 -0.035789132 -0.15824145 -0.29553589
+		 0.81217641 0.022341847 -0.17869055 -0.29553595 0.81217647 0.071938634 -0.14533991
+		 -0.29553595 0.81217641 0.084217668 -0.0094280243 -0.29553589 0.81217653 0.081532598
+		 0.0048187971 0.099922895 -0.028053761 -0.29553589 0.81217647 0.092192769 -0.076640666
+		 -0.29553595 0.81217653 0.054547548 -0.10025597 -0.29553589 0.81217647 0.0026984215
+		 -0.086732209 -0.29553595 0.81217647 -0.046373129 -0.033617556 -0.29553595 0.81217653
+		 -0.079221606 0.053448915 -0.29553589 0.81217647 -0.087806821 0.16450894 -0.29553595
+		 0.81217647 -0.091690183 0.20906508;
+createNode polyLayoutUV -n "polyLayoutUV11";
+	rename -uid "FE969FEC-49A3-A78E-CB33-B9A0A3FC0B19";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 4 "f[0:23]" "f[26:32]" "f[35:42]" "f[45]";
+	setAttr ".fr" no;
+	setAttr ".l" 0;
+	setAttr ".ps" 0.20000000298023224;
+	setAttr ".sc" 0;
+	setAttr ".dl" yes;
+	setAttr ".rbf" 3;
+	setAttr ".lm" 1;
+createNode polyTweakUV -n "polyTweakUV44";
+	rename -uid "10FC380C-42FC-C3DF-B004-9D8F11844CEB";
+	setAttr ".uopa" yes;
+	setAttr -s 282 ".uvtk";
+	setAttr ".uvtk[0:249]" -type "float2" -1.81471622 1.10017157 0 0 -1.69217372
+		 1.059993386 0 0 0 0 -1.69216406 0.99242485 0 0 -1.69215441 0.92485607 0 0 -1.69214475
+		 0.85728735 0 0 -1.6921351 0.78971863 0 0 -1.69212556 0.72214991 0 0 -1.69211578 0.65458107
+		 0 0 0 0 -1.26859164 0.75765228 0 0 0 0 -1.24217772 0.73987371 -1.22457814 0.71334016
+		 -1.218472 0.68209141 -1.22478938 0.65088451 -1.24256802 0.62447065 -1.26910138 0.60687113
+		 -1.28469884 0.6038233 -1.74439108 1.36810493 0 0 -1.74439073 1.34116995 0 0 0 0 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.37527943 0.92111862 0 0 -2.30917192
+		 0.88462341 0 0 -2.37526131 0.95758122 0 0 -2.37524319 0.99404377 0 0 -2.37522531
+		 1.030506253 0 0 -2.37520742 1.066968918 0 0 -2.3751893 1.10343146 0 0 -2.37517858
+		 1.12512255 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.72988892 0.80631012 0 0 -1.63047206
+		 0.75149167 0 0 -1.72988963 0.86113006 0 0 -1.72989035 0.9159497 0 0 -1.72989106 0.97076946
+		 0 0 -1.72989166 1.025589108 0 0 -1.72989237 1.08040905 0 0 -1.72989285 1.11302042
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+		 0 0 0 0 -1.74439037 1.31423497 0 0 -1.74973917 1.31529891 -1.75882387 1.32136893
+		 -1.76489425 1.33045352 -1.76702595 1.3411696 -1.76489449 1.35188568 -1.75882447 1.3609705
+		 -1.74973989 1.36704087 0 0 -1.28443348 0.6823144 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+		 -1.28416824 0.76080549 -1.63047171 0.71888036 0 0 -1.72988784 0.71887892 -1.7298882
+		 0.75149047 0 0 -1.63047671 1.11302161 -1.63047624 1.080410242 0 0 -1.63047552 1.02559042
+		 0 0 -1.63047481 0.97077072 0 0 -1.63047409 0.91595101 0 0 -1.63047349 0.86113131
+		 0 0 -1.6304729 0.80631155 0 0 0 0 -2.30918264 0.86293232 -2.37530804 0.86296505 -2.37529731
+		 0.88465601;
+	setAttr ".uvtk[251:281]" -2.30905342 1.12508965 -2.30906391 1.1033988 0 0 -2.30908203
+		 1.066936255 0 0 -2.30910015 1.030473709 0 0 -2.30911803 0.99401116 0 0 -2.30913591
+		 0.9575485 0 0 -2.30915403 0.92108595 0 0 -1.69211006 0.61438537 0 0 -1.81464672 0.61436784
+		 -1.81465232 0.65456355 0 0 -1.81466198 0.72213221 0 0 -1.81467164 0.7897011 0 0 -1.81468129
+		 0.85726976 0 0 -1.81469095 0.92483854 0 0 -1.8147006 0.9924072 0 0 -1.81471038 1.059975982
+		 0 0 -1.69217944 1.10018921;
+createNode polyMapCut -n "polyMapCut18";
+	rename -uid "DFA7C2A6-4928-9154-A45A-66A018047F91";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 5 "e[282:283]" "e[286:287]" "e[290]" "e[292]" "e[295:298]";
+createNode polyTweakUV -n "polyTweakUV45";
+	rename -uid "0879B977-46AA-FD2A-CCA9-E5B07E5CE0E5";
+	setAttr ".uopa" yes;
+	setAttr -s 197 ".uvtk";
+	setAttr ".uvtk[1]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[3]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[4]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[6]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[8]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[10]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[12]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[14]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[16]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[17]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[19]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[20]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[29]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[31]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[32]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[33]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[34]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[35]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[36]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[37]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[45]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[47]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[49]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[51]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[53]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[55]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[57]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[59]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[66]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[67]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[69]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[71]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[73]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[75]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[77]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[79]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[81]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[83]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[84]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[85]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[86]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[87]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[88]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[89]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[90]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[91]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[92]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[93]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[94]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[95]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[96]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[97]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[98]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[99]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[100]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[101]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[102]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[103]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[104]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[105]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[106]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[107]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[108]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[109]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[110]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[111]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[112]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[113]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[114]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[115]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[116]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[117]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[118]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[119]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[120]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[121]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[122]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[123]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[124]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[125]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[126]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[127]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[128]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[129]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[130]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[131]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[132]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[133]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[134]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[135]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[136]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[137]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[138]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[139]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[140]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[141]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[142]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[143]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[144]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[145]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[146]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[147]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[148]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[149]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[150]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[151]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[152]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[153]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[154]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[155]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[156]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[157]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[158]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[159]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[160]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[161]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[162]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[163]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[164]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[165]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[166]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[167]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[168]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[169]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[170]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[171]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[172]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[173]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[174]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[175]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[176]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[182]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[188]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[189]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[190]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[191]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[192]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[193]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[194]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[195]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[196]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[197]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[198]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[199]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[200]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[201]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[202]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[203]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[204]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[205]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[206]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[207]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[209]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[217]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[219]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[220]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[221]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[222]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[223]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[224]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[225]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[226]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[229]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[232]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[235]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[237]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[239]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[241]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[243]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[245]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[246]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[250]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[253]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[255]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[257]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[259]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[261]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[263]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[265]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[268]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[270]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[272]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[274]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[276]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[278]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[280]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[282]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[283]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[284]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[285]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[286]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[287]" -type "float2" -0.0063888216 0.98707718 ;
+	setAttr ".uvtk[288]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[289]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[290]" -type "float2" -0.0063888216 0.98707706 ;
+	setAttr ".uvtk[291]" -type "float2" -0.0063888216 0.98707718 ;
+createNode polyMapDel -n "polyMapDel7";
+	rename -uid "C1E7FD0E-4FE9-7582-2068-3BBCC3A0A415";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 4 "f[24:25]" "f[33:34]" "f[43:44]" "f[164:173]";
+createNode polyMapCut -n "polyMapCut19";
+	rename -uid "C4646AE8-4D04-F953-7185-FBBD5E68DFDC";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 5 "e[0:15]" "e[281]" "e[285]" "e[288]" "e[294]";
+createNode polyTweakUV -n "polyTweakUV46";
+	rename -uid "57897D15-4AA8-B6D9-6460-088779210DE3";
+	setAttr ".uopa" yes;
+	setAttr -s 219 ".uvtk";
+	setAttr ".uvtk[1]" -type "float2" -0.26713973 -0.86082494 ;
+	setAttr ".uvtk[3]" -type "float2" -0.23636176 -0.81784129 ;
+	setAttr ".uvtk[4]" -type "float2" -0.27082562 -0.99386621 ;
+	setAttr ".uvtk[6]" -type "float2" -0.24544986 -1.1076721 ;
+	setAttr ".uvtk[8]" -type "float2" -0.20035638 -1.1895911 ;
+	setAttr ".uvtk[10]" -type "float2" -0.14946635 -1.2328933 ;
+	setAttr ".uvtk[12]" -type "float2" -0.10936935 -1.239576 ;
+	setAttr ".uvtk[14]" -type "float2" -0.093810156 -1.2210985 ;
+	setAttr ".uvtk[16]" -type "float2" -0.10030569 -1.2041496 ;
+	setAttr ".uvtk[17]" -type "float2" -0.062613264 -1.2024715 ;
+	setAttr ".uvtk[19]" -type "float2" 0.19123191 -0.66248065 ;
+	setAttr ".uvtk[20]" -type "float2" 0.21185559 -0.70958287 ;
+	setAttr ".uvtk[29]" -type "float2" 0.042609435 -1.3741412 ;
+	setAttr ".uvtk[31]" -type "float2" 0.032072287 -1.3655304 ;
+	setAttr ".uvtk[32]" -type "float2" 0.019370776 -1.3485366 ;
+	setAttr ".uvtk[33]" -type "float2" 0.0093387179 -1.3204802 ;
+	setAttr ".uvtk[34]" -type "float2" 0.0073122792 -1.2792573 ;
+	setAttr ".uvtk[35]" -type "float2" 0.010527592 -1.2276769 ;
+	setAttr ".uvtk[36]" -type "float2" 0.013119083 -1.1744982 ;
+	setAttr ".uvtk[37]" -type "float2" 0.011960488 -1.1530303 ;
+	setAttr ".uvtk[39]" -type "float2" 0.016446099 -1.2579886 ;
+	setAttr ".uvtk[41]" -type "float2" -0.033070698 -1.3248823 ;
+	setAttr ".uvtk[43]" -type "float2" -0.08752884 -1.3608733 ;
+	setAttr ".uvtk[45]" -type "float2" -0.1540152 -1.3409795 ;
+	setAttr ".uvtk[47]" -type "float2" -0.21060289 -1.2626429 ;
+	setAttr ".uvtk[49]" -type "float2" -0.24415459 -1.1358123 ;
+	setAttr ".uvtk[51]" -type "float2" -0.2514106 -0.97614193 ;
+	setAttr ".uvtk[53]" -type "float2" -0.2443365 -0.87135398 ;
+	setAttr ".uvtk[54]" -type "float2" 0.0031790584 -1.2185525 ;
+	setAttr ".uvtk[55]" -type "float2" -0.036696687 -1.1989864 ;
+	setAttr ".uvtk[57]" -type "float2" -0.013450876 -1.2414771 ;
+	setAttr ".uvtk[59]" -type "float2" -0.015632525 -1.2984947 ;
+	setAttr ".uvtk[61]" -type "float2" -0.06643118 -1.3200431 ;
+	setAttr ".uvtk[63]" -type "float2" -0.13026001 -1.2950751 ;
+	setAttr ".uvtk[65]" -type "float2" -0.18712617 -1.2205619 ;
+	setAttr ".uvtk[67]" -type "float2" -0.22225393 -1.1042367 ;
+	setAttr ".uvtk[69]" -type "float2" -0.22827674 -0.95941877 ;
+	setAttr ".uvtk[71]" -type "float2" -0.21910061 -0.86398649 ;
+	setAttr ".uvtk[72]" -type "float2" -0.024452046 -1.2139292 ;
+	setAttr ".uvtk[73]" -type "float2" -0.016397491 -1.2088796 ;
+	setAttr ".uvtk[74]" -type "float2" 0.0082284063 -1.3209182 ;
+	setAttr ".uvtk[75]" -type "float2" 0.026796207 -1.2591311 ;
+	setAttr ".uvtk[76]" -type "float2" 0.024590239 -1.2562712 ;
+	setAttr ".uvtk[77]" -type "float2" 0.0048042387 -1.3240201 ;
+	setAttr ".uvtk[78]" -type "float2" -0.0084108301 -1.1480366 ;
+	setAttr ".uvtk[79]" -type "float2" -0.011878271 -1.2059155 ;
+	setAttr ".uvtk[80]" -type "float2" -0.0075119883 -1.3454008 ;
+	setAttr ".uvtk[81]" -type "float2" 0.012876973 -1.2626431 ;
+	setAttr ".uvtk[82]" -type "float2" -0.049388304 -1.351307 ;
+	setAttr ".uvtk[83]" -type "float2" -0.0534022 -1.3575327 ;
+	setAttr ".uvtk[84]" -type "float2" -0.013203282 -1.2662306 ;
+	setAttr ".uvtk[85]" -type "float2" -0.069241777 -1.3882003 ;
+	setAttr ".uvtk[86]" -type "float2" -0.12135805 -1.329836 ;
+	setAttr ".uvtk[87]" -type "float2" -0.12605526 -1.3372232 ;
+	setAttr ".uvtk[88]" -type "float2" -0.0061757751 -1.3130702 ;
+	setAttr ".uvtk[89]" -type "float2" -0.14343955 -1.3704906 ;
+	setAttr ".uvtk[90]" -type "float2" -0.18515219 -1.2534953 ;
+	setAttr ".uvtk[91]" -type "float2" -0.19025077 -1.260551 ;
+	setAttr ".uvtk[92]" -type "float2" 0.013292056 -1.3447762 ;
+	setAttr ".uvtk[93]" -type "float2" -0.20600928 -1.289849 ;
+	setAttr ".uvtk[94]" -type "float2" -0.22534169 -1.1310772 ;
+	setAttr ".uvtk[95]" -type "float2" -0.2311001 -1.1369219 ;
+	setAttr ".uvtk[96]" -type "float2" 0.037856441 -1.3676906 ;
+	setAttr ".uvtk[97]" -type "float2" -0.24304725 -1.1575522 ;
+	setAttr ".uvtk[98]" -type "float2" -0.23302163 -0.97439086 ;
+	setAttr ".uvtk[99]" -type "float2" -0.24103691 -0.97953999 ;
+	setAttr ".uvtk[100]" -type "float2" 0.054120403 -1.3906746 ;
+	setAttr ".uvtk[101]" -type "float2" -0.2518419 -0.98912668 ;
+	setAttr ".uvtk[102]" -type "float2" -0.20918192 -0.8005985 ;
+	setAttr ".uvtk[103]" -type "float2" -0.21844079 -0.87409389 ;
+	setAttr ".uvtk[104]" -type "float2" 0.055705171 -1.3995695 ;
+	setAttr ".uvtk[105]" -type "float2" -0.24692096 -0.87217152 ;
+	setAttr ".uvtk[106]" -type "float2" -0.0039277226 -1.19338 ;
+	setAttr ".uvtk[107]" -type "float2" 0.01097177 -1.2206261 ;
+	setAttr ".uvtk[108]" -type "float2" -0.017762441 -1.1053772 ;
+	setAttr ".uvtk[109]" -type "float2" -0.017359987 -1.2081226 ;
+	setAttr ".uvtk[110]" -type "float2" -0.030756548 -1.2808168 ;
+	setAttr ".uvtk[111]" -type "float2" -0.013364568 -1.2417771 ;
+	setAttr ".uvtk[112]" -type "float2" -0.0067110211 -1.2411638 ;
+	setAttr ".uvtk[113]" -type "float2" -0.024859324 -1.2858473 ;
+	setAttr ".uvtk[114]" -type "float2" 0.010009035 -1.3168415 ;
+	setAttr ".uvtk[115]" -type "float2" 0.030408725 -1.2575014 ;
+	setAttr ".uvtk[116]" -type "float2" -0.082981184 -1.2938471 ;
+	setAttr ".uvtk[117]" -type "float2" -0.077671424 -1.3019994 ;
+	setAttr ".uvtk[118]" -type "float2" -0.047223821 -1.3446312 ;
+	setAttr ".uvtk[119]" -type "float2" -0.14859547 -1.263299 ;
+	setAttr ".uvtk[120]" -type "float2" -0.14442183 -1.2731175 ;
+	setAttr ".uvtk[121]" -type "float2" -0.11835398 -1.3218979 ;
+	setAttr ".uvtk[122]" -type "float2" -0.20706095 -1.1863066 ;
+	setAttr ".uvtk[123]" -type "float2" -0.20404901 -1.1966022 ;
+	setAttr ".uvtk[124]" -type "float2" -0.18151928 -1.2457608 ;
+	setAttr ".uvtk[125]" -type "float2" -0.24301364 -1.0701923 ;
+	setAttr ".uvtk[126]" -type "float2" -0.24148227 -1.0800757 ;
+	setAttr ".uvtk[127]" -type "float2" -0.22105075 -1.1250147 ;
+	setAttr ".uvtk[128]" -type "float2" -0.24632098 -0.92519176 ;
+	setAttr ".uvtk[129]" -type "float2" -0.24791314 -0.93491507 ;
+	setAttr ".uvtk[130]" -type "float2" -0.22898056 -0.97262132 ;
+	setAttr ".uvtk[131]" -type "float2" -0.21791507 -0.76588523 ;
+	setAttr ".uvtk[132]" -type "float2" -0.22284748 -0.83976686 ;
+	setAttr ".uvtk[133]" -type "float2" -0.22033085 -0.86506522 ;
+	setAttr ".uvtk[134]" -type "float2" -0.039904132 -1.1978704 ;
+	setAttr ".uvtk[135]" -type "float2" -0.01719369 -1.2184755 ;
+	setAttr ".uvtk[136]" -type "float2" 0.003674373 -1.2194759 ;
+	setAttr ".uvtk[137]" -type "float2" 0.18493468 -0.5728603 ;
+	setAttr ".uvtk[138]" -type "float2" 0.23618323 -0.73719007 ;
+	setAttr ".uvtk[139]" -type "float2" -0.28600317 -0.85908592 ;
+	setAttr ".uvtk[140]" -type "float2" -0.25421751 -0.77264273 ;
+	setAttr ".uvtk[141]" -type "float2" -0.23617245 -0.81915987 ;
+	setAttr ".uvtk[142]" -type "float2" -0.2487296 -0.91872394 ;
+	setAttr ".uvtk[143]" -type "float2" 0.28667837 -0.89711696 ;
+	setAttr ".uvtk[144]" -type "float2" -0.28996944 -0.99867177 ;
+	setAttr ".uvtk[145]" -type "float2" -0.2456484 -1.0602649 ;
+	setAttr ".uvtk[146]" -type "float2" 0.32344705 -1.0256646 ;
+	setAttr ".uvtk[147]" -type "float2" -0.26095116 -1.1168637 ;
+	setAttr ".uvtk[148]" -type "float2" -0.21107103 -1.1756238 ;
+	setAttr ".uvtk[149]" -type "float2" 0.34655684 -1.0983424 ;
+	setAttr ".uvtk[150]" -type "float2" -0.21041586 -1.2007008 ;
+	setAttr ".uvtk[151]" -type "float2" -0.15393366 -1.253281 ;
+	setAttr ".uvtk[152]" -type "float2" 0.35257435 -1.0989234 ;
+	setAttr ".uvtk[153]" -type "float2" -0.15340395 -1.2428993 ;
+	setAttr ".uvtk[154]" -type "float2" -0.089599445 -1.2855995 ;
+	setAttr ".uvtk[155]" -type "float2" 0.33825952 -1.0230525 ;
+	setAttr ".uvtk[156]" -type "float2" -0.10804255 -1.2456081 ;
+	setAttr ".uvtk[157]" -type "float2" -0.037811711 -1.2751179 ;
+	setAttr ".uvtk[158]" -type "float2" 0.30105275 -0.88011903 ;
+	setAttr ".uvtk[159]" -type "float2" -0.089248791 -1.2229476 ;
+	setAttr ".uvtk[160]" -type "float2" -0.018501475 -1.237968 ;
+	setAttr ".uvtk[161]" -type "float2" 0.24856025 -0.7060166 ;
+	setAttr ".uvtk[162]" -type "float2" -0.093406752 -1.2111137 ;
+	setAttr ".uvtk[163]" -type "float2" -0.042476013 -1.2140193 ;
+	setAttr ".uvtk[164]" -type "float2" 0.18985909 -0.63296336 ;
+	setAttr ".uvtk[165]" -type "float2" -0.020785112 -1.2849839 ;
+	setAttr ".uvtk[166]" -type "float2" 0.20176774 -0.65327412 ;
+	setAttr ".uvtk[167]" -type "float2" 0.23141116 -0.72616786 ;
+	setAttr ".uvtk[168]" -type "float2" 0.21210128 -0.70143062 ;
+	setAttr ".uvtk[169]" -type "float2" 0.2730251 -0.85898632 ;
+	setAttr ".uvtk[170]" -type "float2" 0.3039996 -0.96492654 ;
+	setAttr ".uvtk[171]" -type "float2" 0.32239097 -1.024097 ;
+	setAttr ".uvtk[172]" -type "float2" 0.32567608 -1.0237219 ;
+	setAttr ".uvtk[173]" -type "float2" 0.31240505 -0.96094316 ;
+	setAttr ".uvtk[174]" -type "float2" 0.28092748 -0.84550196 ;
+	setAttr ".uvtk[175]" -type "float2" 0.25963157 -0.76451951 ;
+	setAttr ".uvtk[176]" -type "float2" 0.04245935 -1.3671017 ;
+	setAttr ".uvtk[177]" -type "float2" 0.035006028 -1.378595 ;
+	setAttr ".uvtk[178]" -type "float2" -0.018557448 -1.2910105 ;
+	setAttr ".uvtk[179]" -type "float2" 0.029117208 -1.3495669 ;
+	setAttr ".uvtk[180]" -type "float2" 0.010251384 -1.3277025 ;
+	setAttr ".uvtk[181]" -type "float2" -0.0065987296 -1.2974135 ;
+	setAttr ".uvtk[182]" -type "float2" -0.015358109 -1.2562327 ;
+	setAttr ".uvtk[183]" -type "float2" -0.01776566 -1.2070712 ;
+	setAttr ".uvtk[184]" -type "float2" -0.018221874 -1.1609082 ;
+	setAttr ".uvtk[185]" -type "float2" -0.016387481 -1.1541553 ;
+	setAttr ".uvtk[187]" -type "float2" -0.00036694482 -1.2804892 ;
+	setAttr ".uvtk[195]" -type "float2" 0.042592149 -1.3705871 ;
+	setAttr ".uvtk[197]" -type "float2" 0.26470214 -0.76487464 ;
+	setAttr ".uvtk[198]" -type "float2" 0.28345543 -0.83353859 ;
+	setAttr ".uvtk[199]" -type "float2" 0.30901486 -0.94508892 ;
+	setAttr ".uvtk[200]" -type "float2" 0.31619298 -1.0080349 ;
+	setAttr ".uvtk[201]" -type "float2" 0.30768043 -1.0106118 ;
+	setAttr ".uvtk[202]" -type "float2" 0.28527373 -0.95519477 ;
+	setAttr ".uvtk[203]" -type "float2" 0.2521953 -0.85412461 ;
+	setAttr ".uvtk[204]" -type "float2" 0.2122367 -0.72773057 ;
+	setAttr ".uvtk[207]" -type "float2" 0.0026010126 -1.2466 ;
+	setAttr ".uvtk[210]" -type "float2" -0.21009673 -0.84620547 ;
+	setAttr ".uvtk[213]" -type "float2" -0.22745909 -0.93411815 ;
+	setAttr ".uvtk[215]" -type "float2" -0.22124137 -1.0727149 ;
+	setAttr ".uvtk[217]" -type "float2" -0.18764175 -1.1853979 ;
+	setAttr ".uvtk[219]" -type "float2" -0.13396133 -1.2604772 ;
+	setAttr ".uvtk[221]" -type "float2" -0.074288741 -1.2912424 ;
+	setAttr ".uvtk[223]" -type "float2" -0.027996317 -1.2803423 ;
+	setAttr ".uvtk[224]" -type "float2" -0.015141383 -1.2511158 ;
+	setAttr ".uvtk[228]" -type "float2" -0.20373131 -0.87934434 ;
+	setAttr ".uvtk[231]" -type "float2" -0.21935917 -0.97651589 ;
+	setAttr ".uvtk[233]" -type "float2" -0.20957078 -1.126816 ;
+	setAttr ".uvtk[235]" -type "float2" -0.17252268 -1.2463675 ;
+	setAttr ".uvtk[237]" -type "float2" -0.11465837 -1.3218 ;
+	setAttr ".uvtk[239]" -type "float2" -0.049884573 -1.3448292 ;
+	setAttr ".uvtk[241]" -type "float2" 0.00082121789 -1.3180711 ;
+	setAttr ".uvtk[243]" -type "float2" -0.045568898 -1.2275336 ;
+	setAttr ".uvtk[246]" -type "float2" -0.063094392 -1.2585746 ;
+	setAttr ".uvtk[248]" -type "float2" -0.10913791 -1.2635826 ;
+	setAttr ".uvtk[250]" -type "float2" -0.16661485 -1.229045 ;
+	setAttr ".uvtk[252]" -type "float2" -0.21753336 -1.1524453 ;
+	setAttr ".uvtk[254]" -type "float2" -0.24751486 -1.0406976 ;
+	setAttr ".uvtk[256]" -type "float2" -0.24859346 -0.90589631 ;
+	setAttr ".uvtk[258]" -type "float2" -0.24413587 -0.78020561 ;
+	setAttr ".uvtk[260]" -type "float2" -0.10135056 -1.2409917 ;
+	setAttr ".uvtk[261]" -type "float2" -0.073158756 -1.2383575 ;
+	setAttr ".uvtk[262]" -type "float2" -0.16766001 -0.72913134 ;
+	setAttr ".uvtk[263]" -type "float2" -0.1617669 -0.75920606 ;
+	setAttr ".uvtk[264]" -type "float2" -0.10559453 -1.2239808 ;
+	setAttr ".uvtk[265]" -type "float2" 0.015086751 -1.35305 ;
+	setAttr ".uvtk[266]" -type "float2" 0.077537522 -1.4476577 ;
+	setAttr ".uvtk[267]" -type "float2" 0.15211636 -0.59257394 ;
+	setAttr ".uvtk[268]" -type "float2" 0.19889122 -0.65326506 ;
+	setAttr ".uvtk[269]" -type "float2" -0.1883588 -0.67648625 ;
+	setAttr ".uvtk[270]" -type "float2" -0.042520538 -1.166705 ;
+	setAttr ".uvtk[271]" -type "float2" 0.0072471909 -1.2109321 ;
+	setAttr ".uvtk[272]" -type "float2" -0.24742319 -0.79210842 ;
+	setAttr ".uvtk[273]" -type "float2" -0.19113614 -0.75051999 ;
+	setAttr ".uvtk[274]" -type "float2" -0.11759962 -1.2000097 ;
+	setAttr ".uvtk[275]" -type "float2" -0.15938331 -1.242311 ;
+	setAttr ".uvtk[276]" -type "float2" -0.24619998 -0.6989243 ;
+	setAttr ".uvtk[277]" -type "float2" 0.14537901 -0.54294211 ;
+	setAttr ".uvtk[278]" -type "float2" -0.0056005865 -1.2614727 ;
+	setAttr ".uvtk[279]" -type "float2" -0.023127928 -1.3461785 ;
+	setAttr ".uvtk[280]" -type "float2" -0.085120812 -1.3904266 ;
+	setAttr ".uvtk[281]" -type "float2" -0.15941729 -1.3732448 ;
+	setAttr ".uvtk[282]" -type "float2" -0.22099949 -1.2914191 ;
+	setAttr ".uvtk[283]" -type "float2" -0.25606906 -1.1559047 ;
+	setAttr ".uvtk[284]" -type "float2" -0.26330686 -0.98162174 ;
+	setAttr ".uvtk[285]" -type "float2" -0.10436191 -1.2264186 ;
+	setAttr ".uvtk[286]" -type "float2" -0.12231971 -1.2427232 ;
+	setAttr ".uvtk[287]" -type "float2" -0.16564883 -1.2359084 ;
+	setAttr ".uvtk[288]" -type "float2" -0.22071566 -1.1910623 ;
+	setAttr ".uvtk[289]" -type "float2" -0.26950884 -1.1052657 ;
+	setAttr ".uvtk[290]" -type "float2" -0.29638833 -0.98492205 ;
+	setAttr ".uvtk[291]" -type "float2" -0.28726465 -0.84336722 ;
+createNode polyLayoutUV -n "polyLayoutUV12";
+	rename -uid "D3AEE6FE-4E3A-48DB-FF6E-3C84EBC1CB6A";
+	setAttr ".uopa" yes;
+	setAttr ".ics" -type "componentList" 2 "f[46:163]" "f[174:213]";
+	setAttr ".fr" no;
+	setAttr ".l" 0;
+	setAttr ".ps" 0.20000000298023224;
+	setAttr ".sc" 0;
+	setAttr ".dl" yes;
+	setAttr ".rbf" 3;
+	setAttr ".lm" 1;
+createNode polyTweakUV -n "polyTweakUV47";
+	rename -uid "B6D0FC40-479D-3DA3-2861-4F8F8AAD6391";
+	setAttr ".uopa" yes;
+	setAttr -s 292 ".uvtk";
+	setAttr ".uvtk[0:249]" -type "float2" 1.063499451 -1.35493469 -0.79764539
+		 -1.35761893 0.8659606 -1.19143391 -0.84860826 -1.36903369 -0.79401422 -1.32776666
+		 0.91509897 -1.066389322 -0.79275262 -1.29723358 0.96423763 -0.94134408 -0.79297173
+		 -1.26665223 1.013376236 -0.81629914 -0.7943275 -1.23628831 1.062514782 -0.6912542
+		 -0.796866 -1.20635641 1.11165357 -0.56620938 -0.80109215 -1.17742753 1.16079187 -0.44116408
+		 -0.80557382 -1.16212332 -0.8514626 -1.16690421 0.63258749 -1.62829661 -0.62136084
+		 -1.21520591 -0.61533159 -1.1486609 0.57648903 -1.59053802 0.5391106 -1.53418565 0.52614236
+		 -1.46781898 0.53955919 -1.40154099 0.57731766 -1.34544265 0.63367009 -1.30806422
+		 0.66679633 -1.30159128 0.75514263 -1.59105527 -1.57877469 -0.3714543 0.75514048 -1.42435336
+		 -1.54867959 -0.41327807 -1.5041045 -0.44026026 -1.45131421 -0.44785127 -1.40021408
+		 -0.43475398 -1.35921013 -0.40306887 -1.33493745 -0.35920554 -1.33281529 -0.33545172
+		 1.21212673 -0.66784519 -0.96486199 -1.18284798 1.034631014 -0.45357382 -1.019179344
+		 -1.20828474 1.16290855 -0.79285872 -1.020480156 -1.23881948 1.11369014 -0.91787237
+		 -1.020297289 -1.26940906 1.064472437 -1.042886019 -1.018962741 -1.29978335 1.015254259
+		 -1.16789961 -1.016438961 -1.32972682 0.96603596 -1.29291368 -1.012226343 -1.35866702
+		 0.93675679 -1.36728239 -1.0077536106 -1.37397861 -0.96457177 -1.16710913 -1.010667682
+		 -1.16206205 1.13756251 -1.24779475 -0.882626 -1.18409419 0.95995849 -1.033613443
+		 -0.93349171 -1.21228015 1.088407516 -1.37283349 -0.9333781 -1.24020338 1.039252758
+		 -1.49787211 -0.93290091 -1.26812136 0.99009782 -1.62291062 -0.93211466 -1.2960552
+		 0.94094294 -1.74794888 -0.93127406 -1.3240943 0.89178807 -1.87298787 -0.93063784
+		 -1.3520776 0.86254674 -1.94737124 -0.92877251 -1.36754668 -0.88449305 -1.168625 -0.93125558
+		 -1.16852951 -0.95037663 -1.21166039 -0.94885105 -1.18211269 -0.96050912 -1.18234956
+		 -0.96261191 -1.21122813 -1.30146217 -0.36647433 -1.33089936 -0.42587641 -1.023890972
+		 -1.20780635 -1.019714594 -1.17685509 -0.95077044 -1.23998141 -0.96341431 -1.23971498
+		 -1.38336313 -0.46712768 -1.025196552 -1.23875999 -0.95040536 -1.26810801 -0.96314394
+		 -1.26811433 -1.44856417 -0.48432243 -1.024997234 -1.26961386 -0.94944334 -1.29619849
+		 -0.96207654 -1.29642463 -1.5160501 -0.47487527 -1.02364707 -1.30022705 -0.94800198
+		 -1.3244592 -0.96022379 -1.32467628 -1.57384515 -0.43977091 -1.021078467 -1.33048129
+		 -0.94633406 -1.35404253 -0.95767117 -1.35351181 -1.61152911 -0.38189149 -1.016376376
+		 -1.36028624 -0.94432157 -1.38369071 -0.95884621 -1.37274671 -1.62369716 -0.31724304
+		 -1.009594202 -1.3780297 -0.94692379 -1.15249157 -0.9615823 -1.16368401 -1.2941972
+		 -0.30229074 -1.01253891 -1.15783119 -0.8652696 -1.21170342 -0.86694241 -1.18212104
+		 -0.87840682 -1.18326974 -0.87742114 -1.21197927 -0.93811417 -1.21217752 -0.93752909
+		 -1.18354392 -0.86382306 -1.23996341 -0.87643617 -1.2400806 -0.93811256 -1.2401917
+		 -0.86285228 -1.26805341 -0.87559426 -1.26803243 -0.93766242 -1.26813745 -0.86247307
+		 -1.29617941 -0.8751334 -1.29597735 -0.93682653 -1.29608893 -0.86284912 -1.32449925
+		 -0.87511766 -1.3239907 -0.9358443 -1.32419074 -0.86435413 -1.35404611 -0.87568694
+		 -1.35262251 -0.93486053 -1.35289991 -0.86625934 -1.38367319 -0.87944496 -1.37140858
+		 -0.93124175 -1.3712256 -0.86896491 -1.1524781 -0.88202655 -1.16494501 -0.93376195
+		 -1.16475844 -0.6056484 -1.23763633 -0.6396336 -1.23035145 -0.79343516 -1.35919428
+		 -0.80059016 -1.37823319 -0.85159707 -1.37246156 -0.85268706 -1.3537991 -0.66988325
+		 -1.21145141 -0.78930062 -1.328233 -0.85060793 -1.32492077 -0.68919921 -1.18118405
+		 -0.78803611 -1.29728043 -0.84982693 -1.29643393 -0.69496262 -1.14536881 -0.78827322
+		 -1.2664355 -0.85011506 -1.26803577 -0.68634379 -1.10973966 -0.78964478 -1.23583579
+		 -0.85119367 -1.23972642 -0.66450679 -1.0806458 -0.79222816 -1.20559502 -0.85305369
+		 -1.21147692 -0.63153386 -1.06351757 -0.79694456 -1.17580295 -0.85561347 -1.18264377
+		 -0.59627765 -1.060403585 -0.80373651 -1.15807033 -0.85444671 -1.16340768 -0.59600621
+		 -1.14959812 -1.4587698 -0.30052251 -0.61800778 -1.21877599 -0.63508129 -1.21743774
+		 -0.61000103 -1.14892268 -0.65984464 -1.2011677 -0.67584223 -1.17577481 -0.68053067
+		 -1.14567006 -0.67322242 -1.11578643 -0.65505058 -1.091544628 -0.62835395 -1.076798677
+		 -0.61084807 -1.077538371 -1.58754039 -0.37359643 -1.58935571 -0.34107918 -1.45747519
+		 -0.32653099 -1.55540538 -0.42029807 -1.50725627 -0.44950351 -1.45064127 -0.45757353
+		 -1.3958075 -0.44341049 -1.35175467 -0.40918848 -1.32617903 -0.36041784 -1.32682753
+		 -0.32859433 0.75513822 -1.25765133 -1.45699453 -0.3364383 0.78824252 -1.26423585
+		 0.84446865 -1.30180383 0.88203812 -1.35802889 0.89523149 -1.42435145 0.88203979 -1.49067426
+		 0.84447193 -1.54690051 0.78824675 -1.58447003 -1.58344686 -0.34792346 0.66623265
+		 -1.46829247 -0.61482334 -1.080342293 -0.62766796 -1.081605196 -0.65164554 -1.09551537
+		 -0.66843855 -1.11796033 -0.67528963 -1.14582324 -0.67097443 -1.17387283 -0.65617359
+		 -1.19749939 -0.63396746 -1.21281219 0.6656692 -1.63499355 0.9892 -0.95923007 -0.93327969
+		 -1.18449914 1.21595883 -1.048372626 1.18671703 -1.12275636 -0.88195568 -1.36763871
+		 0.63578796 -1.85822845 0.66502947 -1.78384483 -0.87994051 -1.35166979 0.71418417
+		 -1.65880632 -0.87974238 -1.32389033 0.76333904 -1.5337677 -0.87986875 -1.29596829
+		 0.8124938 -1.40872931 -0.88035524 -1.26805103 0.8616488 -1.28369081 -0.88114655 -1.24011707
+		 0.91080374 -1.15865231 -0.88198888 -1.21207762 -1.015508294 -1.17843986 1.063910246
+		 -0.37920487 1.2906239 -0.46846265 1.26134491 -0.54283136 -0.9618305 -1.36924767 0.71004331
+		 -1.27802467 0.7393223 -1.20365572 -0.96196926 -1.35290635 0.78854048 -1.07864213
+		 -0.96481538 -1.3248601 0.83775872 -0.95362866 -0.96678543 -1.29659832 0.88697666
+		 -0.82861489 -0.96788675 -1.26816714 0.93619472 -0.70360112 -0.96812248 -1.23962665
+		 0.98541301 -0.57858759 -0.96720445 -1.21106768 1.19002366 -0.36677676 -0.851318 -1.18324566
+		 1.4167943 -0.45588994 1.38756204 -0.53027731 -0.84846437 -1.21128905 1.33842349 -0.65532225
+		 -0.84648633 -1.23954809 1.28928494 -0.78036743;
+	setAttr ".uvtk[250:291]" -0.8453728 -1.26797795 1.2401464 -0.90541238 -0.84511805
+		 -1.29651761 1.19100785 -1.030457258 -0.84601307 -1.32507622 1.14186931 -1.15550232
+		 -0.84833109 -1.35329676 1.092730999 -1.28054714 -0.80246747 -1.37400556 0.83672869
+		 -1.2658217 -0.86950368 -1.13997948 -0.94584048 -1.14009857 -0.86733371 -1.3960669
+		 -0.94378757 -1.39618909 -1.0085616112 -1.13268971 -1.45962965 -0.27436745 -1.59916604
+		 -0.2881133 -0.58195639 -1.15051818 -0.58197093 -1.075071692 -0.8045364 -1.40338206
+		 -1.02287662 -1.14356887 -1.32027662 -0.27559656 -1.019752026 -1.39206803 -1.0062097311
+		 -1.4030416 -0.79359645 -1.14402175 -0.80713952 -1.13306296 -0.79022473 -1.39248049
+		 -0.5899778 -1.22508347 -1.03099227 -1.17359555 -1.036326408 -1.20638955 -1.037732482
+		 -1.23852396 -1.03750205 -1.27015829 -1.036087155 -1.3014946 -1.033333421 -1.33269405
+		 -1.027833462 -1.36386847 -0.78549254 -1.17220616 -0.77997726 -1.20336354 -0.77720785
+		 -1.23454559 -0.77577066 -1.26585937 -0.77549905 -1.29747784 -0.77685994 -1.32961333
+		 -0.78214908 -1.36242628;
+createNode openPBRSurface -n "chestMat";
+	rename -uid "E99E97E2-4C61-67DE-FC6C-9E87BE271F38";
+createNode shadingEngine -n "openPBRSurface10SG";
+	rename -uid "62B009D9-4704-80F9-CAA0-B396D710134E";
+	setAttr ".ihi" 0;
+	setAttr -s 4 ".dsm";
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo24";
+	rename -uid "D4D2023B-4E16-4643-9A5E-F288BD52F9AA";
+createNode file -n "chest_openPBR_shader1_BaseColor_1";
+	rename -uid "5D71D56E-42CC-57C6-869C-2DA24E51E421";
+	setAttr ".ftn" -type "string" "C:/Users/coope/Documents/AGD UVU Main Repository/UVU-AGD-Portfolio/UnityProject/UnityProjectTest/Assets/Maya//textureMaps/chest/chest_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture48";
+	rename -uid "92CD4A2A-410C-4EF4-6498-EAA6E670322D";
+createNode file -n "chest_openPBR_shader1_Metallic_1";
+	rename -uid "3380A5C1-468D-DDB9-E337-9898F3065CE0";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/coope/Documents/AGD UVU Main Repository/UVU-AGD-Portfolio/UnityProject/UnityProjectTest/Assets/Maya//textureMaps/chest/chest_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode place2dTexture -n "place2dTexture49";
+	rename -uid "52DE55E7-48FF-1E6F-1604-9DA6164494D2";
+createNode file -n "chest_openPBR_shader1_Roughness_1";
+	rename -uid "2C05F072-468C-24FA-2C04-E09D094EC5F6";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/coope/Documents/AGD UVU Main Repository/UVU-AGD-Portfolio/UnityProject/UnityProjectTest/Assets/Maya//textureMaps/chest/chest_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode place2dTexture -n "place2dTexture50";
+	rename -uid "85363EC5-472B-68CF-5744-429AC9B8D737";
+createNode file -n "chest_openPBR_shader1_Normal_1";
+	rename -uid "16175B88-4939-5C29-DC61-1CAE04D2AF38";
+	setAttr ".ftn" -type "string" "C:/Users/coope/Documents/AGD UVU Main Repository/UVU-AGD-Portfolio/UnityProject/UnityProjectTest/Assets/Maya//textureMaps/chest/chest_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture51";
+	rename -uid "A17C95F3-4E29-A68D-8CC2-D9984FCF9B43";
+createNode aiNormalMap -n "aiNormalMap8";
+	rename -uid "9D96C3D3-4A83-6B06-E305-21A918A238B7";
 createNode nodeGraphEditorInfo -n "hyperShadePrimaryNodeEditorSavedTabsInfo";
-	rename -uid "7E3FC466-44C7-65B4-0D2B-33ADE232219F";
+	rename -uid "838E910E-4BE3-F291-4B43-94A237F0ABBD";
 	setAttr ".tgi[0].tn" -type "string" "Untitled_1";
-	setAttr ".tgi[0].vl" -type "double2" 1552570.1764016424 -6319.7026759199543 ;
-	setAttr ".tgi[0].vh" -type "double2" 1553836.9784482894 -5877.5794955853371 ;
-	setAttr -s 19 ".tgi[0].ni";
-	setAttr ".tgi[0].ni[0].x" 1553262.875;
-	setAttr ".tgi[0].ni[0].y" -5958.5712890625;
-	setAttr ".tgi[0].ni[0].nvs" 1923;
-	setAttr ".tgi[0].ni[1].x" 1553262.875;
-	setAttr ".tgi[0].ni[1].y" -5958.5712890625;
+	setAttr ".tgi[0].vl" -type "double2" 57856191.937410757 -15075.734806363893 ;
+	setAttr ".tgi[0].vh" -type "double2" 57858835.484995984 -13488.591457694183 ;
+	setAttr -s 14 ".tgi[0].ni";
+	setAttr ".tgi[0].ni[0].x" 57858172;
+	setAttr ".tgi[0].ni[0].y" -13982.857421875;
+	setAttr ".tgi[0].ni[0].nvs" 1922;
+	setAttr ".tgi[0].ni[1].x" 57857120;
+	setAttr ".tgi[0].ni[1].y" -13794.2861328125;
 	setAttr ".tgi[0].ni[1].nvs" 1923;
-	setAttr ".tgi[0].ni[2].x" 1553037.125;
-	setAttr ".tgi[0].ni[2].y" -6204.28564453125;
+	setAttr ".tgi[0].ni[2].x" 57856708;
+	setAttr ".tgi[0].ni[2].y" -13817.142578125;
 	setAttr ".tgi[0].ni[2].nvs" 1923;
-	setAttr ".tgi[0].ni[3].x" 1553692.875;
-	setAttr ".tgi[0].ni[3].y" -6114.28564453125;
+	setAttr ".tgi[0].ni[3].x" 57857120;
+	setAttr ".tgi[0].ni[3].y" -14145.7138671875;
 	setAttr ".tgi[0].ni[3].nvs" 1923;
-	setAttr ".tgi[0].ni[4].x" 1552730;
-	setAttr ".tgi[0].ni[4].y" -6051.4287109375;
+	setAttr ".tgi[0].ni[4].x" 57856708;
+	setAttr ".tgi[0].ni[4].y" -13992.857421875;
 	setAttr ".tgi[0].ni[4].nvs" 1923;
-	setAttr ".tgi[0].ni[5].x" 1552730;
-	setAttr ".tgi[0].ni[5].y" -6402.85693359375;
-	setAttr ".tgi[0].ni[5].nvs" 1923;
-	setAttr ".tgi[0].ni[6].x" 1552730;
-	setAttr ".tgi[0].ni[6].y" -6227.14306640625;
+	setAttr ".tgi[0].ni[5].x" 57858172;
+	setAttr ".tgi[0].ni[5].y" -13830;
+	setAttr ".tgi[0].ni[5].nvs" 1922;
+	setAttr ".tgi[0].ni[6].x" 57857120;
+	setAttr ".tgi[0].ni[6].y" -14387.142578125;
 	setAttr ".tgi[0].ni[6].nvs" 1923;
-	setAttr ".tgi[0].ni[7].x" 1552422.875;
-	setAttr ".tgi[0].ni[7].y" -6724.28564453125;
+	setAttr ".tgi[0].ni[7].x" 57856708;
+	setAttr ".tgi[0].ni[7].y" -14387.142578125;
 	setAttr ".tgi[0].ni[7].nvs" 1923;
-	setAttr ".tgi[0].ni[8].x" 1553692.875;
-	setAttr ".tgi[0].ni[8].y" -6290;
+	setAttr ".tgi[0].ni[8].x" 57857120;
+	setAttr ".tgi[0].ni[8].y" -13970;
 	setAttr ".tgi[0].ni[8].nvs" 1923;
-	setAttr ".tgi[0].ni[9].x" 1553037.125;
-	setAttr ".tgi[0].ni[9].y" -6028.5712890625;
+	setAttr ".tgi[0].ni[9].x" 57857864;
+	setAttr ".tgi[0].ni[9].y" -13924.2861328125;
 	setAttr ".tgi[0].ni[9].nvs" 1923;
-	setAttr ".tgi[0].ni[10].x" 1552730;
-	setAttr ".tgi[0].ni[10].y" -6701.4287109375;
+	setAttr ".tgi[0].ni[10].x" 57856708;
+	setAttr ".tgi[0].ni[10].y" -14168.5712890625;
 	setAttr ".tgi[0].ni[10].nvs" 1923;
-	setAttr ".tgi[0].ni[11].x" 1553037.125;
-	setAttr ".tgi[0].ni[11].y" -6678.5712890625;
-	setAttr ".tgi[0].ni[11].nvs" 1923;
-	setAttr ".tgi[0].ni[12].x" 1553344.25;
-	setAttr ".tgi[0].ni[12].y" -6114.28564453125;
-	setAttr ".tgi[0].ni[12].nvs" 2387;
-	setAttr ".tgi[0].ni[13].x" 1553037.125;
-	setAttr ".tgi[0].ni[13].y" -6380;
-	setAttr ".tgi[0].ni[13].nvs" 1923;
-	setAttr ".tgi[0].ni[14].x" 1553692.875;
-	setAttr ".tgi[0].ni[14].y" -5938.5712890625;
-	setAttr ".tgi[0].ni[14].nvs" 1923;
-	setAttr ".tgi[0].ni[15].x" 1552955.75;
-	setAttr ".tgi[0].ni[15].y" -5958.5712890625;
-	setAttr ".tgi[0].ni[15].nvs" 1923;
-	setAttr ".tgi[0].ni[16].x" 1552955.75;
-	setAttr ".tgi[0].ni[16].y" -5958.5712890625;
-	setAttr ".tgi[0].ni[16].nvs" 1923;
-	setAttr ".tgi[0].ni[17].x" 1552955.75;
-	setAttr ".tgi[0].ni[17].y" -5958.5712890625;
-	setAttr ".tgi[0].ni[17].nvs" 1923;
-	setAttr ".tgi[0].ni[18].x" 1553262.875;
-	setAttr ".tgi[0].ni[18].y" -5958.5712890625;
-	setAttr ".tgi[0].ni[18].nvs" 1923;
+	setAttr ".tgi[0].ni[11].x" 57857556;
+	setAttr ".tgi[0].ni[11].y" -13297.142578125;
+	setAttr ".tgi[0].ni[11].nvs" 1922;
+	setAttr ".tgi[0].ni[12].x" 57856400;
+	setAttr ".tgi[0].ni[12].y" -14410;
+	setAttr ".tgi[0].ni[12].nvs" 1923;
+	setAttr ".tgi[0].ni[13].x" 57857556;
+	setAttr ".tgi[0].ni[13].y" -13880;
+	setAttr ".tgi[0].ni[13].nvs" 1971;
 select -ne :time1;
 	setAttr ".o" 1;
 	setAttr ".unw" 1;
@@ -324235,18 +327012,18 @@ select -ne :hardwareRenderingGlobals;
 	setAttr ".fprt" yes;
 	setAttr ".rtfm" 1;
 select -ne :renderPartition;
-	setAttr -s 23 ".st";
+	setAttr -s 26 ".st";
 select -ne :renderGlobalsList1;
 select -ne :defaultShaderList1;
-	setAttr -s 24 ".s";
+	setAttr -s 27 ".s";
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
 select -ne :defaultRenderUtilityList1;
-	setAttr -s 46 ".u";
+	setAttr -s 56 ".u";
 select -ne :defaultRenderingList1;
 select -ne :lightList1;
 select -ne :defaultTextureList1;
-	setAttr -s 38 ".tx";
+	setAttr -s 46 ".tx";
 select -ne :standardSurface1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
@@ -324254,9 +327031,7 @@ select -ne :openPBR_shader1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
 select -ne :initialShadingGroup;
-	setAttr -s 6 ".dsm";
 	setAttr ".ro" yes;
-	setAttr -s 5 ".gn";
 select -ne :initialParticleSE;
 	setAttr ".ro" yes;
 select -ne :defaultRenderGlobals;
@@ -324278,25 +327053,12 @@ select -ne :defaultColorMgtGlobals;
 select -ne :hardwareRenderGlobals;
 	setAttr ".ctrs" 256;
 	setAttr ".btrs" 512;
-connectAttr "blockout.di" "floor.do";
-connectAttr "blockout.di" "northwall1.do";
-connectAttr "blockout.di" "northwall2.do";
-connectAttr "groupId37.id" "pCubeShape3.iog.og[0].gid";
-connectAttr ":initialShadingGroup.mwc" "pCubeShape3.iog.og[0].gco";
-connectAttr "blockout.di" "norhtwall3.do";
-connectAttr "groupId36.id" "norhtwallShape3.iog.og[0].gid";
-connectAttr ":initialShadingGroup.mwc" "norhtwallShape3.iog.og[0].gco";
-connectAttr "blockout.di" "westwall.do";
-connectAttr "groupId35.id" "pCubeShape6.iog.og[0].gid";
-connectAttr ":initialShadingGroup.mwc" "pCubeShape6.iog.og[0].gco";
-connectAttr "blockout.di" "eastwall.do";
-connectAttr "groupId34.id" "eastwallShape.iog.og[0].gid";
-connectAttr ":initialShadingGroup.mwc" "eastwallShape.iog.og[0].gco";
-connectAttr "blockout.di" "bookshelf1.do";
-connectAttr "blockout.di" "table1.do";
+select -ne :ikSystem;
+	setAttr -s 4 ".sol";
 connectAttr "polyAutoProj1.out" "bookshelfShape.i";
 connectAttr "groupId27.id" "|chandelier|chandelierPieces1|chandelierPiece1|chandelierPiece1|chandelierPiece1Shape.iog.og[6].gid"
 		;
+connectAttr "polyCube2.out" "chainMainShape.i";
 connectAttr "polyTweakUV15.out" "barrelShape.i";
 connectAttr "polyTweakUV15.uvtk[0]" "barrelShape.uvst[0].uvtw";
 connectAttr "polyTweakUV19.out" "columnShape.i";
@@ -324308,6 +327070,12 @@ connectAttr "polyTweakUV22.uvtk[0]" "|sword|handlestop|handlestopShape.uvst[0].u
 		;
 connectAttr "polyTweakUV29.out" "|sword|handle|handleShape.i";
 connectAttr "polyTweakUV29.uvtk[0]" "|sword|handle|handleShape.uvst[0].uvtw";
+connectAttr "polyTweakUV42.out" "|chest|chestBase|chestBaseShape.i";
+connectAttr "polyTweakUV42.uvtk[0]" "|chest|chestBase|chestBaseShape.uvst[0].uvtw"
+		;
+connectAttr "polyTweakUV47.out" "|chest|chestLid|chestLidShape.i";
+connectAttr "polyTweakUV47.uvtk[0]" "|chest|chestLid|chestLidShape.uvst[0].uvtw"
+		;
 relationship "link" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "bookPagesSG.message" ":defaultLightSet.message";
@@ -324331,6 +327099,9 @@ relationship "link" ":lightLinker1" "bookBlueSG.message" ":defaultLightSet.messa
 relationship "link" ":lightLinker1" "bookYellowSG.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "bookBrownSG.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "bookPurpleSG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "lambert3SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "openPBRSurface9SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "openPBRSurface10SG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "bookPagesSG.message" ":defaultLightSet.message";
@@ -324354,9 +327125,11 @@ relationship "shadowLink" ":lightLinker1" "bookBlueSG.message" ":defaultLightSet
 relationship "shadowLink" ":lightLinker1" "bookYellowSG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "bookBrownSG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "bookPurpleSG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "lambert3SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "openPBRSurface9SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "openPBRSurface10SG.message" ":defaultLightSet.message";
 connectAttr "layerManager.dli[0]" "defaultLayer.id";
 connectAttr "renderLayerManager.rlmi[0]" "defaultRenderLayer.rlid";
-connectAttr "layerManager.dli[1]" "blockout.id";
 connectAttr "white.oc" "bookPagesSG.ss";
 connectAttr "|books|shelf1|fiveBooks|book1|bookPages|bookPagesShape.iog" "bookPagesSG.dsm"
 		 -na;
@@ -325469,261 +328242,261 @@ connectAttr "|staircase|stairPlankVerts|stairPlankVert3|stairPlankVert3Shape.iog
 connectAttr "stairPlank21Shape.iog" "openPBRSurface5SG.dsm" -na;
 connectAttr "stairPlank22Shape.iog" "openPBRSurface5SG.dsm" -na;
 connectAttr "stairPlank23Shape.iog" "openPBRSurface5SG.dsm" -na;
-connectAttr "|floorPlanks|floorPlankFull|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull1|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull1|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull1|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull1|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull2|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull2|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull2|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull2|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull3|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull3|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull3|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull3|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull4|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull4|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull4|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull4|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull5|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull5|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull5|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull5|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull6|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull6|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull6|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull6|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull7|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull7|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull7|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull7|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull8|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull8|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull8|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull8|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull9|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull9|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull9|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull9|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull10|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull10|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull10|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull10|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull11|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull11|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull11|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull11|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull12|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull12|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull12|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull12|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull13|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull13|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull13|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull13|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull14|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull14|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull14|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull14|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull15|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull15|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull15|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull15|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull16|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull16|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull16|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull16|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull17|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull17|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull17|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull17|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull18|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull18|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull18|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull18|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull19|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull19|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull19|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull19|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull20|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull20|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull20|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull20|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull21|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull21|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull21|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull21|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull22|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull22|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull22|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull22|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull23|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull23|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull23|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull23|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull24|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull24|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull24|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull24|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull25|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull25|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull25|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull25|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull26|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull26|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull26|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull26|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull27|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull27|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull27|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull27|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull28|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull28|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull28|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull28|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull29|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull29|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull29|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull29|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull30|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull30|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull30|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull30|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull31|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull31|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks|floorPlankFull31|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks|floorPlankFull31|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull1|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull1|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull1|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull1|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull2|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull2|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull2|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull2|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull3|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull3|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull3|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull3|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull4|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull4|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull4|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull4|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull5|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull5|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull5|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull5|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull6|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull6|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull6|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull6|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull7|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull7|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull7|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull7|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull8|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull8|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull8|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull8|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull9|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull9|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull9|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull9|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull10|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull10|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull10|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull10|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull11|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull11|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull11|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull11|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull12|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull12|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull12|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull12|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull13|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull13|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull13|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull13|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull14|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull14|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull14|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull14|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull15|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull15|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull15|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull15|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull16|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull16|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull16|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull16|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull17|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull17|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull17|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull17|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull18|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull18|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull18|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull18|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull19|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull19|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull19|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull19|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull20|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull20|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull20|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull20|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull21|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull21|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull21|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull21|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull22|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull22|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull22|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull22|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull23|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull23|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull23|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull23|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull24|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull24|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull24|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull24|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull25|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull25|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull25|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull25|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull26|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull26|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull26|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull26|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull27|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull27|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull27|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull27|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull28|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull28|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull28|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull28|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull29|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull29|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull29|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull29|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull30|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull30|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull30|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull30|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull31|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull31|floorPlank|floorPlankShape.iog" "openPBRSurface5SG.dsm"
 		 -na;
-connectAttr "|floorPlanks1|floorPlankFull31|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
+connectAttr "|floor|floorPlanks1|floorPlankFull31|floorPlank1|floorPlank1Shape.iog" "openPBRSurface5SG.dsm"
 		 -na;
 connectAttr "openPBRSurface5SG.msg" "materialInfo12.sg";
 connectAttr "stairsMat.msg" "materialInfo12.m";
@@ -326626,43 +329399,347 @@ connectAttr "|books|shelf12|fiveBooks6|book6|bookCover|bookCoverShape.iog" "book
 		 -na;
 connectAttr "bookPurpleSG.msg" "materialInfo21.sg";
 connectAttr "bookPurple.msg" "materialInfo21.m";
-connectAttr "bookPurpleSG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[0].dn"
+connectAttr "black.oc" "lambert3SG.ss";
+connectAttr "chainShape1.iog" "lambert3SG.dsm" -na;
+connectAttr "chainShape2.iog" "lambert3SG.dsm" -na;
+connectAttr "chainShape3.iog" "lambert3SG.dsm" -na;
+connectAttr "chainShape4.iog" "lambert3SG.dsm" -na;
+connectAttr "chainShape5.iog" "lambert3SG.dsm" -na;
+connectAttr "chainShape6.iog" "lambert3SG.dsm" -na;
+connectAttr "chainShape7.iog" "lambert3SG.dsm" -na;
+connectAttr "chainShape8.iog" "lambert3SG.dsm" -na;
+connectAttr "chainMainShape.iog" "lambert3SG.dsm" -na;
+connectAttr "lambert3SG.msg" "materialInfo22.sg";
+connectAttr "black.msg" "materialInfo22.m";
+connectAttr "castleWalls_openPBR_shader1_BaseColor_1.oc" "castleMat.bc";
+connectAttr "castleWalls_openPBR_shader1_Metallic_1.oa" "castleMat.m";
+connectAttr "aiNormalMap7.out" "castleMat.n";
+connectAttr "castleWalls_openPBR_shader1_Roughness_1.oa" "castleMat.sr";
+connectAttr "castleMat.oc" "openPBRSurface9SG.ss";
+connectAttr "wallsShape.iog" "openPBRSurface9SG.dsm" -na;
+connectAttr "openPBRSurface9SG.msg" "materialInfo23.sg";
+connectAttr "castleMat.msg" "materialInfo23.m";
+connectAttr "castleWalls_openPBR_shader1_BaseColor_1.msg" "materialInfo23.t" -na
 		;
-connectAttr "bookBrownSG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[1].dn"
+connectAttr ":defaultColorMgtGlobals.cme" "castleWalls_openPBR_shader1_BaseColor_1.cme"
 		;
-connectAttr "file5.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[2].dn"
+connectAttr ":defaultColorMgtGlobals.cfe" "castleWalls_openPBR_shader1_BaseColor_1.cmcf"
 		;
-connectAttr "leg04SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[3].dn"
+connectAttr ":defaultColorMgtGlobals.cfp" "castleWalls_openPBR_shader1_BaseColor_1.cmcp"
 		;
-connectAttr "place2dTexture25.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[4].dn"
+connectAttr ":defaultColorMgtGlobals.wsn" "castleWalls_openPBR_shader1_BaseColor_1.ws"
 		;
-connectAttr "place2dTexture24.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[5].dn"
+connectAttr "place2dTexture43.c" "castleWalls_openPBR_shader1_BaseColor_1.c";
+connectAttr "place2dTexture43.tf" "castleWalls_openPBR_shader1_BaseColor_1.tf";
+connectAttr "place2dTexture43.rf" "castleWalls_openPBR_shader1_BaseColor_1.rf";
+connectAttr "place2dTexture43.mu" "castleWalls_openPBR_shader1_BaseColor_1.mu";
+connectAttr "place2dTexture43.mv" "castleWalls_openPBR_shader1_BaseColor_1.mv";
+connectAttr "place2dTexture43.s" "castleWalls_openPBR_shader1_BaseColor_1.s";
+connectAttr "place2dTexture43.wu" "castleWalls_openPBR_shader1_BaseColor_1.wu";
+connectAttr "place2dTexture43.wv" "castleWalls_openPBR_shader1_BaseColor_1.wv";
+connectAttr "place2dTexture43.re" "castleWalls_openPBR_shader1_BaseColor_1.re";
+connectAttr "place2dTexture43.of" "castleWalls_openPBR_shader1_BaseColor_1.of";
+connectAttr "place2dTexture43.r" "castleWalls_openPBR_shader1_BaseColor_1.ro";
+connectAttr "place2dTexture43.n" "castleWalls_openPBR_shader1_BaseColor_1.n";
+connectAttr "place2dTexture43.vt1" "castleWalls_openPBR_shader1_BaseColor_1.vt1"
 		;
-connectAttr "place2dTexture23.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[6].dn"
+connectAttr "place2dTexture43.vt2" "castleWalls_openPBR_shader1_BaseColor_1.vt2"
 		;
-connectAttr "place2dTexture26.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[7].dn"
+connectAttr "place2dTexture43.vt3" "castleWalls_openPBR_shader1_BaseColor_1.vt3"
 		;
-connectAttr "leg01SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[8].dn"
+connectAttr "place2dTexture43.vc1" "castleWalls_openPBR_shader1_BaseColor_1.vc1"
 		;
-connectAttr "file7.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[9].dn"
+connectAttr "place2dTexture43.o" "castleWalls_openPBR_shader1_BaseColor_1.uv";
+connectAttr "place2dTexture43.ofs" "castleWalls_openPBR_shader1_BaseColor_1.fs";
+connectAttr ":defaultColorMgtGlobals.cme" "castleWalls_openPBR_shader1_Metallic_1.cme"
 		;
-connectAttr "file8.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[10].dn"
+connectAttr ":defaultColorMgtGlobals.cfe" "castleWalls_openPBR_shader1_Metallic_1.cmcf"
 		;
-connectAttr "bump2d2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[11].dn"
+connectAttr ":defaultColorMgtGlobals.cfp" "castleWalls_openPBR_shader1_Metallic_1.cmcp"
 		;
-connectAttr "texturedMaterial1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[12].dn"
+connectAttr ":defaultColorMgtGlobals.wsn" "castleWalls_openPBR_shader1_Metallic_1.ws"
 		;
-connectAttr "file6.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[13].dn"
+connectAttr "place2dTexture44.c" "castleWalls_openPBR_shader1_Metallic_1.c";
+connectAttr "place2dTexture44.tf" "castleWalls_openPBR_shader1_Metallic_1.tf";
+connectAttr "place2dTexture44.rf" "castleWalls_openPBR_shader1_Metallic_1.rf";
+connectAttr "place2dTexture44.mu" "castleWalls_openPBR_shader1_Metallic_1.mu";
+connectAttr "place2dTexture44.mv" "castleWalls_openPBR_shader1_Metallic_1.mv";
+connectAttr "place2dTexture44.s" "castleWalls_openPBR_shader1_Metallic_1.s";
+connectAttr "place2dTexture44.wu" "castleWalls_openPBR_shader1_Metallic_1.wu";
+connectAttr "place2dTexture44.wv" "castleWalls_openPBR_shader1_Metallic_1.wv";
+connectAttr "place2dTexture44.re" "castleWalls_openPBR_shader1_Metallic_1.re";
+connectAttr "place2dTexture44.of" "castleWalls_openPBR_shader1_Metallic_1.of";
+connectAttr "place2dTexture44.r" "castleWalls_openPBR_shader1_Metallic_1.ro";
+connectAttr "place2dTexture44.n" "castleWalls_openPBR_shader1_Metallic_1.n";
+connectAttr "place2dTexture44.vt1" "castleWalls_openPBR_shader1_Metallic_1.vt1";
+connectAttr "place2dTexture44.vt2" "castleWalls_openPBR_shader1_Metallic_1.vt2";
+connectAttr "place2dTexture44.vt3" "castleWalls_openPBR_shader1_Metallic_1.vt3";
+connectAttr "place2dTexture44.vc1" "castleWalls_openPBR_shader1_Metallic_1.vc1";
+connectAttr "place2dTexture44.o" "castleWalls_openPBR_shader1_Metallic_1.uv";
+connectAttr "place2dTexture44.ofs" "castleWalls_openPBR_shader1_Metallic_1.fs";
+connectAttr ":defaultColorMgtGlobals.cme" "castleWalls_openPBR_shader1_Normal_1.cme"
 		;
-connectAttr "deskSG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[14].dn"
+connectAttr ":defaultColorMgtGlobals.cfe" "castleWalls_openPBR_shader1_Normal_1.cmcf"
 		;
-connectAttr "bookPurple.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[15].dn"
+connectAttr ":defaultColorMgtGlobals.cfp" "castleWalls_openPBR_shader1_Normal_1.cmcp"
 		;
-connectAttr "bookBrown.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[16].dn"
+connectAttr ":defaultColorMgtGlobals.wsn" "castleWalls_openPBR_shader1_Normal_1.ws"
 		;
-connectAttr "bookYellow.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[17].dn"
+connectAttr "place2dTexture45.c" "castleWalls_openPBR_shader1_Normal_1.c";
+connectAttr "place2dTexture45.tf" "castleWalls_openPBR_shader1_Normal_1.tf";
+connectAttr "place2dTexture45.rf" "castleWalls_openPBR_shader1_Normal_1.rf";
+connectAttr "place2dTexture45.mu" "castleWalls_openPBR_shader1_Normal_1.mu";
+connectAttr "place2dTexture45.mv" "castleWalls_openPBR_shader1_Normal_1.mv";
+connectAttr "place2dTexture45.s" "castleWalls_openPBR_shader1_Normal_1.s";
+connectAttr "place2dTexture45.wu" "castleWalls_openPBR_shader1_Normal_1.wu";
+connectAttr "place2dTexture45.wv" "castleWalls_openPBR_shader1_Normal_1.wv";
+connectAttr "place2dTexture45.re" "castleWalls_openPBR_shader1_Normal_1.re";
+connectAttr "place2dTexture45.of" "castleWalls_openPBR_shader1_Normal_1.of";
+connectAttr "place2dTexture45.r" "castleWalls_openPBR_shader1_Normal_1.ro";
+connectAttr "place2dTexture45.n" "castleWalls_openPBR_shader1_Normal_1.n";
+connectAttr "place2dTexture45.vt1" "castleWalls_openPBR_shader1_Normal_1.vt1";
+connectAttr "place2dTexture45.vt2" "castleWalls_openPBR_shader1_Normal_1.vt2";
+connectAttr "place2dTexture45.vt3" "castleWalls_openPBR_shader1_Normal_1.vt3";
+connectAttr "place2dTexture45.vc1" "castleWalls_openPBR_shader1_Normal_1.vc1";
+connectAttr "place2dTexture45.o" "castleWalls_openPBR_shader1_Normal_1.uv";
+connectAttr "place2dTexture45.ofs" "castleWalls_openPBR_shader1_Normal_1.fs";
+connectAttr "castleWalls_openPBR_shader1_Normal_1.oc" "aiNormalMap7.input";
+connectAttr ":defaultColorMgtGlobals.cme" "castleWalls_openPBR_shader1_Roughness_1.cme"
 		;
-connectAttr "bookYellowSG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[18].dn"
+connectAttr ":defaultColorMgtGlobals.cfe" "castleWalls_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "castleWalls_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "castleWalls_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture46.c" "castleWalls_openPBR_shader1_Roughness_1.c";
+connectAttr "place2dTexture46.tf" "castleWalls_openPBR_shader1_Roughness_1.tf";
+connectAttr "place2dTexture46.rf" "castleWalls_openPBR_shader1_Roughness_1.rf";
+connectAttr "place2dTexture46.mu" "castleWalls_openPBR_shader1_Roughness_1.mu";
+connectAttr "place2dTexture46.mv" "castleWalls_openPBR_shader1_Roughness_1.mv";
+connectAttr "place2dTexture46.s" "castleWalls_openPBR_shader1_Roughness_1.s";
+connectAttr "place2dTexture46.wu" "castleWalls_openPBR_shader1_Roughness_1.wu";
+connectAttr "place2dTexture46.wv" "castleWalls_openPBR_shader1_Roughness_1.wv";
+connectAttr "place2dTexture46.re" "castleWalls_openPBR_shader1_Roughness_1.re";
+connectAttr "place2dTexture46.of" "castleWalls_openPBR_shader1_Roughness_1.of";
+connectAttr "place2dTexture46.r" "castleWalls_openPBR_shader1_Roughness_1.ro";
+connectAttr "place2dTexture46.n" "castleWalls_openPBR_shader1_Roughness_1.n";
+connectAttr "place2dTexture46.vt1" "castleWalls_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture46.vt2" "castleWalls_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture46.vt3" "castleWalls_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture46.vc1" "castleWalls_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture46.o" "castleWalls_openPBR_shader1_Roughness_1.uv";
+connectAttr "place2dTexture46.ofs" "castleWalls_openPBR_shader1_Roughness_1.fs";
+connectAttr "polyCube3.out" "polySplitRing12.ip";
+connectAttr "|chest|chestBase|chestBaseShape.wm" "polySplitRing12.mp";
+connectAttr "polySplitRing12.out" "polyExtrudeFace2.ip";
+connectAttr "|chest|chestBase|chestBaseShape.wm" "polyExtrudeFace2.mp";
+connectAttr "polyExtrudeFace2.out" "polyExtrudeFace3.ip";
+connectAttr "|chest|chestBase|chestBaseShape.wm" "polyExtrudeFace3.mp";
+connectAttr "polyExtrudeFace3.out" "polyExtrudeFace4.ip";
+connectAttr "|chest|chestBase|chestBaseShape.wm" "polyExtrudeFace4.mp";
+connectAttr "polyExtrudeFace4.out" "polyExtrudeFace5.ip";
+connectAttr "|chest|chestBase|chestBaseShape.wm" "polyExtrudeFace5.mp";
+connectAttr "polyCylinder2.out" "transformGeometry1.ig";
+connectAttr "transformGeometry1.og" "deleteComponent1.ig";
+connectAttr "deleteComponent1.og" "polyCloseBorder1.ip";
+connectAttr "polyCloseBorder1.out" "polySplit1.ip";
+connectAttr "polySplit1.out" "polySplitRing13.ip";
+connectAttr "|chest|chestLid|chestLidShape.wm" "polySplitRing13.mp";
+connectAttr "polySplitRing13.out" "polyExtrudeFace6.ip";
+connectAttr "|chest|chestLid|chestLidShape.wm" "polyExtrudeFace6.mp";
+connectAttr "polyExtrudeFace6.out" "polyExtrudeFace7.ip";
+connectAttr "|chest|chestLid|chestLidShape.wm" "polyExtrudeFace7.mp";
+connectAttr "polyExtrudeFace7.out" "polyExtrudeFace8.ip";
+connectAttr "|chest|chestLid|chestLidShape.wm" "polyExtrudeFace8.mp";
+connectAttr "polyExtrudeFace8.out" "polyExtrudeFace9.ip";
+connectAttr "|chest|chestLid|chestLidShape.wm" "polyExtrudeFace9.mp";
+connectAttr "polyExtrudeFace9.out" "polyExtrudeFace10.ip";
+connectAttr "|chest|chestLid|chestLidShape.wm" "polyExtrudeFace10.mp";
+connectAttr "polyExtrudeFace10.out" "polyExtrudeFace11.ip";
+connectAttr "|chest|chestLid|chestLidShape.wm" "polyExtrudeFace11.mp";
+connectAttr "polyExtrudeFace11.out" "polyExtrudeFace12.ip";
+connectAttr "|chest|chestLid|chestLidShape.wm" "polyExtrudeFace12.mp";
+connectAttr "polyExtrudeFace12.out" "polyExtrudeFace13.ip";
+connectAttr "|chest|chestLid|chestLidShape.wm" "polyExtrudeFace13.mp";
+connectAttr "polyExtrudeFace13.out" "polyPlanarProj2.ip";
+connectAttr "|chest|chestLid|chestLidShape.wm" "polyPlanarProj2.mp";
+connectAttr "polyExtrudeFace5.out" "polyPlanarProj3.ip";
+connectAttr "|chest|chestBase|chestBaseShape.wm" "polyPlanarProj3.mp";
+connectAttr "polyPlanarProj3.out" "polyTweakUV36.ip";
+connectAttr "polyPlanarProj2.out" "polyTweakUV37.ip";
+connectAttr "polyTweakUV36.out" "polyMapCut15.ip";
+connectAttr "polyMapCut15.out" "polyTweakUV38.ip";
+connectAttr "polyTweakUV38.out" "polyLayoutUV9.ip";
+connectAttr "polyLayoutUV9.out" "polyTweakUV39.ip";
+connectAttr "polyTweakUV39.out" "polyExtrudeFace14.ip";
+connectAttr "|chest|chestBase|chestBaseShape.wm" "polyExtrudeFace14.mp";
+connectAttr "polyExtrudeFace14.out" "polyExtrudeFace15.ip";
+connectAttr "|chest|chestBase|chestBaseShape.wm" "polyExtrudeFace15.mp";
+connectAttr "polyExtrudeFace15.out" "polyPlanarProj4.ip";
+connectAttr "|chest|chestBase|chestBaseShape.wm" "polyPlanarProj4.mp";
+connectAttr "polyPlanarProj4.out" "polyMapDel4.ip";
+connectAttr "polyMapDel4.out" "polyMapDel5.ip";
+connectAttr "polyMapDel5.out" "polyTweakUV40.ip";
+connectAttr "polyTweakUV40.out" "polyMapCut16.ip";
+connectAttr "polyMapCut16.out" "polyMapDel6.ip";
+connectAttr "polyMapDel6.out" "polyTweakUV41.ip";
+connectAttr "polyTweakUV41.out" "polyLayoutUV10.ip";
+connectAttr "polyLayoutUV10.out" "polyTweakUV42.ip";
+connectAttr "polyTweakUV37.out" "polyMapCut17.ip";
+connectAttr "polyMapCut17.out" "polyTweakUV43.ip";
+connectAttr "polyTweakUV43.out" "polyLayoutUV11.ip";
+connectAttr "polyLayoutUV11.out" "polyTweakUV44.ip";
+connectAttr "polyTweakUV44.out" "polyMapCut18.ip";
+connectAttr "polyMapCut18.out" "polyTweakUV45.ip";
+connectAttr "polyTweakUV45.out" "polyMapDel7.ip";
+connectAttr "polyMapDel7.out" "polyMapCut19.ip";
+connectAttr "polyMapCut19.out" "polyTweakUV46.ip";
+connectAttr "polyTweakUV46.out" "polyLayoutUV12.ip";
+connectAttr "polyLayoutUV12.out" "polyTweakUV47.ip";
+connectAttr "chest_openPBR_shader1_BaseColor_1.oc" "chestMat.bc";
+connectAttr "chest_openPBR_shader1_Metallic_1.oa" "chestMat.m";
+connectAttr "chest_openPBR_shader1_Roughness_1.oa" "chestMat.sr";
+connectAttr "aiNormalMap8.out" "chestMat.n";
+connectAttr "chestMat.oc" "openPBRSurface10SG.ss";
+connectAttr "|chest|chestBase|chestBaseShape.iog" "openPBRSurface10SG.dsm" -na;
+connectAttr "|chest|chestLid|chestLidShape.iog" "openPBRSurface10SG.dsm" -na;
+connectAttr "|chest1|chestBase|chestBaseShape.iog" "openPBRSurface10SG.dsm" -na;
+connectAttr "|chest1|chestLid|chestLidShape.iog" "openPBRSurface10SG.dsm" -na;
+connectAttr "openPBRSurface10SG.msg" "materialInfo24.sg";
+connectAttr "chestMat.msg" "materialInfo24.m";
+connectAttr "chest_openPBR_shader1_BaseColor_1.msg" "materialInfo24.t" -na;
+connectAttr ":defaultColorMgtGlobals.cme" "chest_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "chest_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "chest_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "chest_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture48.c" "chest_openPBR_shader1_BaseColor_1.c";
+connectAttr "place2dTexture48.tf" "chest_openPBR_shader1_BaseColor_1.tf";
+connectAttr "place2dTexture48.rf" "chest_openPBR_shader1_BaseColor_1.rf";
+connectAttr "place2dTexture48.mu" "chest_openPBR_shader1_BaseColor_1.mu";
+connectAttr "place2dTexture48.mv" "chest_openPBR_shader1_BaseColor_1.mv";
+connectAttr "place2dTexture48.s" "chest_openPBR_shader1_BaseColor_1.s";
+connectAttr "place2dTexture48.wu" "chest_openPBR_shader1_BaseColor_1.wu";
+connectAttr "place2dTexture48.wv" "chest_openPBR_shader1_BaseColor_1.wv";
+connectAttr "place2dTexture48.re" "chest_openPBR_shader1_BaseColor_1.re";
+connectAttr "place2dTexture48.of" "chest_openPBR_shader1_BaseColor_1.of";
+connectAttr "place2dTexture48.r" "chest_openPBR_shader1_BaseColor_1.ro";
+connectAttr "place2dTexture48.n" "chest_openPBR_shader1_BaseColor_1.n";
+connectAttr "place2dTexture48.vt1" "chest_openPBR_shader1_BaseColor_1.vt1";
+connectAttr "place2dTexture48.vt2" "chest_openPBR_shader1_BaseColor_1.vt2";
+connectAttr "place2dTexture48.vt3" "chest_openPBR_shader1_BaseColor_1.vt3";
+connectAttr "place2dTexture48.vc1" "chest_openPBR_shader1_BaseColor_1.vc1";
+connectAttr "place2dTexture48.o" "chest_openPBR_shader1_BaseColor_1.uv";
+connectAttr "place2dTexture48.ofs" "chest_openPBR_shader1_BaseColor_1.fs";
+connectAttr ":defaultColorMgtGlobals.cme" "chest_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "chest_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "chest_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "chest_openPBR_shader1_Metallic_1.ws";
+connectAttr "place2dTexture49.c" "chest_openPBR_shader1_Metallic_1.c";
+connectAttr "place2dTexture49.tf" "chest_openPBR_shader1_Metallic_1.tf";
+connectAttr "place2dTexture49.rf" "chest_openPBR_shader1_Metallic_1.rf";
+connectAttr "place2dTexture49.mu" "chest_openPBR_shader1_Metallic_1.mu";
+connectAttr "place2dTexture49.mv" "chest_openPBR_shader1_Metallic_1.mv";
+connectAttr "place2dTexture49.s" "chest_openPBR_shader1_Metallic_1.s";
+connectAttr "place2dTexture49.wu" "chest_openPBR_shader1_Metallic_1.wu";
+connectAttr "place2dTexture49.wv" "chest_openPBR_shader1_Metallic_1.wv";
+connectAttr "place2dTexture49.re" "chest_openPBR_shader1_Metallic_1.re";
+connectAttr "place2dTexture49.of" "chest_openPBR_shader1_Metallic_1.of";
+connectAttr "place2dTexture49.r" "chest_openPBR_shader1_Metallic_1.ro";
+connectAttr "place2dTexture49.n" "chest_openPBR_shader1_Metallic_1.n";
+connectAttr "place2dTexture49.vt1" "chest_openPBR_shader1_Metallic_1.vt1";
+connectAttr "place2dTexture49.vt2" "chest_openPBR_shader1_Metallic_1.vt2";
+connectAttr "place2dTexture49.vt3" "chest_openPBR_shader1_Metallic_1.vt3";
+connectAttr "place2dTexture49.vc1" "chest_openPBR_shader1_Metallic_1.vc1";
+connectAttr "place2dTexture49.o" "chest_openPBR_shader1_Metallic_1.uv";
+connectAttr "place2dTexture49.ofs" "chest_openPBR_shader1_Metallic_1.fs";
+connectAttr ":defaultColorMgtGlobals.cme" "chest_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "chest_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "chest_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "chest_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture50.c" "chest_openPBR_shader1_Roughness_1.c";
+connectAttr "place2dTexture50.tf" "chest_openPBR_shader1_Roughness_1.tf";
+connectAttr "place2dTexture50.rf" "chest_openPBR_shader1_Roughness_1.rf";
+connectAttr "place2dTexture50.mu" "chest_openPBR_shader1_Roughness_1.mu";
+connectAttr "place2dTexture50.mv" "chest_openPBR_shader1_Roughness_1.mv";
+connectAttr "place2dTexture50.s" "chest_openPBR_shader1_Roughness_1.s";
+connectAttr "place2dTexture50.wu" "chest_openPBR_shader1_Roughness_1.wu";
+connectAttr "place2dTexture50.wv" "chest_openPBR_shader1_Roughness_1.wv";
+connectAttr "place2dTexture50.re" "chest_openPBR_shader1_Roughness_1.re";
+connectAttr "place2dTexture50.of" "chest_openPBR_shader1_Roughness_1.of";
+connectAttr "place2dTexture50.r" "chest_openPBR_shader1_Roughness_1.ro";
+connectAttr "place2dTexture50.n" "chest_openPBR_shader1_Roughness_1.n";
+connectAttr "place2dTexture50.vt1" "chest_openPBR_shader1_Roughness_1.vt1";
+connectAttr "place2dTexture50.vt2" "chest_openPBR_shader1_Roughness_1.vt2";
+connectAttr "place2dTexture50.vt3" "chest_openPBR_shader1_Roughness_1.vt3";
+connectAttr "place2dTexture50.vc1" "chest_openPBR_shader1_Roughness_1.vc1";
+connectAttr "place2dTexture50.o" "chest_openPBR_shader1_Roughness_1.uv";
+connectAttr "place2dTexture50.ofs" "chest_openPBR_shader1_Roughness_1.fs";
+connectAttr ":defaultColorMgtGlobals.cme" "chest_openPBR_shader1_Normal_1.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "chest_openPBR_shader1_Normal_1.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "chest_openPBR_shader1_Normal_1.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "chest_openPBR_shader1_Normal_1.ws";
+connectAttr "place2dTexture51.c" "chest_openPBR_shader1_Normal_1.c";
+connectAttr "place2dTexture51.tf" "chest_openPBR_shader1_Normal_1.tf";
+connectAttr "place2dTexture51.rf" "chest_openPBR_shader1_Normal_1.rf";
+connectAttr "place2dTexture51.mu" "chest_openPBR_shader1_Normal_1.mu";
+connectAttr "place2dTexture51.mv" "chest_openPBR_shader1_Normal_1.mv";
+connectAttr "place2dTexture51.s" "chest_openPBR_shader1_Normal_1.s";
+connectAttr "place2dTexture51.wu" "chest_openPBR_shader1_Normal_1.wu";
+connectAttr "place2dTexture51.wv" "chest_openPBR_shader1_Normal_1.wv";
+connectAttr "place2dTexture51.re" "chest_openPBR_shader1_Normal_1.re";
+connectAttr "place2dTexture51.of" "chest_openPBR_shader1_Normal_1.of";
+connectAttr "place2dTexture51.r" "chest_openPBR_shader1_Normal_1.ro";
+connectAttr "place2dTexture51.n" "chest_openPBR_shader1_Normal_1.n";
+connectAttr "place2dTexture51.vt1" "chest_openPBR_shader1_Normal_1.vt1";
+connectAttr "place2dTexture51.vt2" "chest_openPBR_shader1_Normal_1.vt2";
+connectAttr "place2dTexture51.vt3" "chest_openPBR_shader1_Normal_1.vt3";
+connectAttr "place2dTexture51.vc1" "chest_openPBR_shader1_Normal_1.vc1";
+connectAttr "place2dTexture51.o" "chest_openPBR_shader1_Normal_1.uv";
+connectAttr "place2dTexture51.ofs" "chest_openPBR_shader1_Normal_1.fs";
+connectAttr "chest_openPBR_shader1_Normal_1.oc" "aiNormalMap8.input";
+connectAttr ":renderPartition.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[0].dn"
+		;
+connectAttr "castleWalls_openPBR_shader1_BaseColor_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[1].dn"
+		;
+connectAttr "place2dTexture43.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[2].dn"
+		;
+connectAttr "castleWalls_openPBR_shader1_Metallic_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[3].dn"
+		;
+connectAttr "place2dTexture46.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[4].dn"
+		;
+connectAttr ":lightLinker1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[5].dn"
+		;
+connectAttr "aiNormalMap7.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[6].dn"
+		;
+connectAttr "castleWalls_openPBR_shader1_Normal_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[7].dn"
+		;
+connectAttr "castleWalls_openPBR_shader1_Roughness_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[8].dn"
+		;
+connectAttr "openPBRSurface9SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[9].dn"
+		;
+connectAttr "place2dTexture44.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[10].dn"
+		;
+connectAttr "wallsShape.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[11].dn"
+		;
+connectAttr "place2dTexture45.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[12].dn"
+		;
+connectAttr "castleMat.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[13].dn"
 		;
 connectAttr "bookPagesSG.pa" ":renderPartition.st" -na;
 connectAttr "bookCoverSG.pa" ":renderPartition.st" -na;
@@ -326685,6 +329762,9 @@ connectAttr "bookBlueSG.pa" ":renderPartition.st" -na;
 connectAttr "bookYellowSG.pa" ":renderPartition.st" -na;
 connectAttr "bookBrownSG.pa" ":renderPartition.st" -na;
 connectAttr "bookPurpleSG.pa" ":renderPartition.st" -na;
+connectAttr "lambert3SG.pa" ":renderPartition.st" -na;
+connectAttr "openPBRSurface9SG.pa" ":renderPartition.st" -na;
+connectAttr "openPBRSurface10SG.pa" ":renderPartition.st" -na;
 connectAttr "white.msg" ":defaultShaderList1.s" -na;
 connectAttr "bookGreen.msg" ":defaultShaderList1.s" -na;
 connectAttr "texturedMaterial.msg" ":defaultShaderList1.s" -na;
@@ -326703,6 +329783,9 @@ connectAttr "bookBlue.msg" ":defaultShaderList1.s" -na;
 connectAttr "bookYellow.msg" ":defaultShaderList1.s" -na;
 connectAttr "bookPurple.msg" ":defaultShaderList1.s" -na;
 connectAttr "bookBrown.msg" ":defaultShaderList1.s" -na;
+connectAttr "black.msg" ":defaultShaderList1.s" -na;
+connectAttr "castleMat.msg" ":defaultShaderList1.s" -na;
+connectAttr "chestMat.msg" ":defaultShaderList1.s" -na;
 connectAttr "place2dTexture1.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "place2dTexture2.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "place2dTexture3.msg" ":defaultRenderUtilityList1.u" -na;
@@ -326749,6 +329832,16 @@ connectAttr "place2dTexture40.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "place2dTexture41.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "aiNormalMap6.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "place2dTexture42.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture43.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture44.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture45.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap7.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture46.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture48.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture49.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture50.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture51.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap8.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
 connectAttr "aiSkyDomeLightShape1.ltd" ":lightList1.l" -na;
 connectAttr "file2.msg" ":defaultTextureList1.tx" -na;
@@ -326815,16 +329908,21 @@ connectAttr "sword_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx" -na
 connectAttr "sword_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx" -na;
 connectAttr "sword_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx" -na
 		;
+connectAttr "castleWalls_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "castleWalls_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "castleWalls_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "castleWalls_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "chest_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx" -na
+		;
+connectAttr "chest_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx" -na
+		;
+connectAttr "chest_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx" -na
+		;
+connectAttr "chest_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx" -na;
 connectAttr "groupId16.msg" ":initialShadingGroup.gn" -na;
-connectAttr "groupId34.msg" ":initialShadingGroup.gn" -na;
-connectAttr "groupId35.msg" ":initialShadingGroup.gn" -na;
-connectAttr "groupId36.msg" ":initialShadingGroup.gn" -na;
-connectAttr "groupId37.msg" ":initialShadingGroup.gn" -na;
-connectAttr "floorShape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "northwallShape1.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "eastwallShape.iog.og[0]" ":initialShadingGroup.dsm" -na;
-connectAttr "pCubeShape6.iog.og[0]" ":initialShadingGroup.dsm" -na;
-connectAttr "norhtwallShape3.iog.og[0]" ":initialShadingGroup.dsm" -na;
-connectAttr "pCubeShape3.iog.og[0]" ":initialShadingGroup.dsm" -na;
 connectAttr "aiSkyDomeLight1.iog" ":defaultLightSet.dsm" -na;
 // End of finalEnvironment.ma
