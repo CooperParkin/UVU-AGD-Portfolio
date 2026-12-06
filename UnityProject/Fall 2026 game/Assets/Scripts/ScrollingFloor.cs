@@ -22,6 +22,10 @@ using UnityEngine;
 /// The floor starts scrolling when BeatManager's clock starts, and freezes
 /// when the game pauses (it uses Time.deltaTime, like ScrollingMover).
 ///
+/// GROUND MATERIAL: if the chosen song has a Ground Material in the Song
+/// Library, every tile uses it (applied once as tiles are created; reused
+/// tiles keep it). Songs with no material keep the tile prefab's own.
+///
 /// Do NOT put ScrollingMover on the tile prefab. This script moves the tiles.
 /// </summary>
 public class ScrollingFloor : MonoBehaviour
@@ -51,6 +55,9 @@ public class ScrollingFloor : MonoBehaviour
     [SerializeField] private Transform arrivalLineTransform;
     [Tooltip("The same Beats Lead Time your lane sequencer uses.")]
     [SerializeField] private int beatsLeadTime = 4;
+
+    // The chosen song's ground material, or null to keep the prefab's own.
+    private Material groundMaterial;
 
     // Safety cap so a bad tile size can't create an endless number of tiles.
     private const int MaxTiles = 64;
@@ -99,6 +106,14 @@ public class ScrollingFloor : MonoBehaviour
         if (referenceSpawnPoint == null || arrivalLineTransform == null)
         {
             Debug.LogWarning("ScrollingFloor: Reference Spawn Point or Arrival Line is not assigned, so the floor won't scroll.");
+        }
+
+        // Use the chosen song's ground material, but only when BeatManager is
+        // actually playing that song (not its own Inspector song).
+        SongLibrary.SongEntry song = SongSelection.Current;
+        if (song != null && BeatManager.Instance != null && BeatManager.Instance.ActiveSongTitle != null)
+        {
+            groundMaterial = song.groundMaterial;
         }
 
         floorY = spawnPoint.position.y;
@@ -227,7 +242,21 @@ public class ScrollingFloor : MonoBehaviour
     {
         GameObject instance = Instantiate(tilePrefab, position, tileRotation);
         instance.transform.SetParent(transform, true);
+        ApplyGroundMaterial(instance);
         return new Tile { transform = instance.transform, index = index };
+    }
+
+    // Swaps the tile's material (first slot of every renderer) for the song's
+    // ground material. sharedMaterial is used so every tile shares the one
+    // material asset instead of each getting its own copy.
+    private void ApplyGroundMaterial(GameObject tile)
+    {
+        if (groundMaterial == null) return;
+
+        foreach (Renderer r in tile.GetComponentsInChildren<Renderer>())
+        {
+            r.sharedMaterial = groundMaterial;
+        }
     }
 
     // World X of a tile's pivot, worked out from scratch each time from its

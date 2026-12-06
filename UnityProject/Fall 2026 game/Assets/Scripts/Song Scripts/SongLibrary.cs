@@ -31,6 +31,10 @@ public class SongLibrary : ScriptableObject
         [Tooltip("Where in the song the menu preview starts, in seconds. Use it to skip a quiet intro and preview the good part.")]
         [Min(0f)] public float previewStartSeconds = 0f;
 
+        [Header("Visuals")]
+        [Tooltip("Material for the scrolling ground while this song plays. Leave empty to keep the ground tile's own material.")]
+        public Material groundMaterial;
+
         [Header("Unlocking")]
         [Tooltip("If ticked, the player must buy this song with coins before they can play it. If not ticked, the song is owned automatically.")]
         public bool costsCoins = false;

@@ -1336,6 +1336,52 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 611134385}
   m_Mesh: {fileID: -5518979842351520427, guid: ef143b50a1d0ca24c8b088e64bb827de, type: 3}
+--- !u!1 &796207951
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 796207953}
+  - component: {fileID: 796207952}
+  m_Layer: 0
+  m_Name: SFXplayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &796207952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796207951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d9d30c90df5ceb4f81506e70ac1713d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SfxPlayer
+  voices: 8
+  outputGroup: {fileID: 1374247074947245073, guid: 3b35d64b23dabbe43b1da13d6894dad1, type: 2}
+--- !u!4 &796207953
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796207951}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1698,6 +1744,9 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  allowTapToSkip: 1
+  ignoreTapsForSeconds: 0.25
+  skipSfx: {fileID: 11400000, guid: 3d319fd6c4e25f845ba40ed16c36777d, type: 2}
   nextSceneName: MainMenu
   sceneLoader: {fileID: 1166058828}
 --- !u!4 &1011476140
@@ -2493,3 +2542,4 @@ SceneRoots:
   - {fileID: 578177665}
   - {fileID: 904226375}
   - {fileID: 1011476140}
+  - {fileID: 796207953}

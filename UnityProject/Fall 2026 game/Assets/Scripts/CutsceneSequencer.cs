@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -17,6 +18,11 @@ using UnityEngine.SceneManagement;
 ///
 /// Elements are UI prefabs. A CanvasGroup is added to each one at runtime to
 /// fade it, so every element, including any children, fades together.
+///
+/// TAP TO SKIP: tapping or clicking anywhere (or pressing Space) while an
+/// element is fading in or showing skips ahead: it starts fading out right
+/// away (from however visible it already is), then the next element begins.
+/// Taps during a fade out are ignored, so a double tap can't skip two.
 ///
 /// Fade timing and curves are shared by every element. Uses real time, so it
 /// plays the same regardless of Time.timeScale.
@@ -36,6 +42,15 @@ public class CutsceneSequencer : MonoBehaviour
     [Tooltip("Left to right is time through the fade, bottom to top is how far along the fade out is (0 = fully visible, 1 = gone).")]
     [SerializeField] private AnimationCurve fadeOutCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
+    [Header("Tap To Skip")]
+    [Tooltip("Lets the player tap anywhere (or press Space) to skip the rest of the current element.")]
+    [SerializeField] private bool allowTapToSkip = true;
+    [Tooltip("Taps are ignored for this long after each element appears, so a tap carried over from the previous screen (or a quick double tap) can't skip it by accident.")]
+    [SerializeField, Min(0f)] private float ignoreTapsForSeconds = 0.25f;
+
+    [Tooltip("Played once each time a tap skips ahead to the next element. Taps that don't skip anything (too early, or during a fade out) make no sound. Needs an SfxPlayer in this scene. Leave empty for no sound.")]
+    [SerializeField] private SfxCue skipSfx;
+
     [Header("When Finished")]
     [Tooltip("Exact name of the scene to load after the last element (must be in Build Settings).")]
     [SerializeField] private string nextSceneName;
@@ -46,9 +61,28 @@ public class CutsceneSequencer : MonoBehaviour
     // can't skip a big chunk of it.
     private const float MaxStep = 1f / 30f;
 
+    private bool skipRequested;
+    private bool canSkip;
+    private float elementStartTime;
+
     private void Start()
     {
         StartCoroutine(PlayRoutine());
+    }
+
+    private void Update()
+    {
+        // Only listens while an element can be skipped (fading in or showing).
+        if (!allowTapToSkip || !canSkip || skipRequested) return;
+        if (Time.unscaledTime - elementStartTime < ignoreTapsForSeconds) return;
+
+        bool pointerTap = Pointer.current != null && Pointer.current.press.wasPressedThisFrame;
+        bool keyTap = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+
+        if (pointerTap || keyTap)
+        {
+            skipRequested = true;
+        }
     }
 
     private IEnumerator PlayRoutine()
@@ -87,28 +121,50 @@ public class CutsceneSequencer : MonoBehaviour
 
         group.alpha = 0f;
 
-        yield return StartCoroutine(Fade(group, fadeInSeconds, fadeInCurve, fadingIn: true));
+        skipRequested = false;
+        elementStartTime = Time.unscaledTime;
+        canSkip = true;
+
+        yield return StartCoroutine(Fade(group, fadeInSeconds, fadeInCurve, 1f, interruptible: true));
         yield return StartCoroutine(Wait(element.seconds));
-        yield return StartCoroutine(Fade(group, fadeOutSeconds, fadeOutCurve, fadingIn: false));
+
+        // From here on taps are ignored, and a tap that skipped ahead has
+        // done its job.
+        bool skipped = skipRequested;
+        canSkip = false;
+        skipRequested = false;
+
+        if (skipped)
+        {
+            SfxPlayer.Play(skipSfx);
+        }
+
+        yield return StartCoroutine(Fade(group, fadeOutSeconds, fadeOutCurve, 0f, interruptible: false));
 
         Destroy(instance);
     }
 
-    private IEnumerator Fade(CanvasGroup group, float seconds, AnimationCurve curve, bool fadingIn)
+    // Fades the group's alpha from wherever it is now to the target. If
+    // interruptible, a skip request ends it early and leaves the alpha as it
+    // is, so the fade out that follows starts from there with no flash.
+    private IEnumerator Fade(CanvasGroup group, float seconds, AnimationCurve curve, float targetAlpha, bool interruptible)
     {
+        float from = group.alpha;
         float elapsed = 0f;
 
         while (elapsed < seconds)
         {
+            if (interruptible && skipRequested) yield break;
+
             elapsed += Mathf.Min(Time.unscaledDeltaTime, MaxStep);
 
             float t = Mathf.Clamp01(elapsed / seconds);
             float progress = (curve != null && curve.length > 0) ? curve.Evaluate(t) : t;
-            group.alpha = fadingIn ? progress : 1f - progress;
+            group.alpha = Mathf.Lerp(from, targetAlpha, progress);
             yield return null;
         }
 
-        group.alpha = fadingIn ? 1f : 0f;
+        group.alpha = targetAlpha;
     }
 
     private IEnumerator Wait(float seconds)
@@ -117,6 +173,8 @@ public class CutsceneSequencer : MonoBehaviour
 
         while (elapsed < seconds)
         {
+            if (skipRequested) yield break;
+
             elapsed += Mathf.Min(Time.unscaledDeltaTime, MaxStep);
             yield return null;
         }
