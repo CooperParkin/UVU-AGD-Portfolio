@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SELECT A SONG AND AIM FOR A HIGH SCORE
+  m_text: SELECT A LEVEL AND AIM FOR A HIGH SCORE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6751c2aef1b95204aa5ad2b9a7c87258, type: 2}
   m_sharedMaterial: {fileID: 3098938480738865245, guid: 6751c2aef1b95204aa5ad2b9a7c87258, type: 2}
