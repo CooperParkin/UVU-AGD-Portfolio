@@ -26,6 +26,13 @@ public class CoinManager : MonoBehaviour
 
     public int TotalCoins { get; private set; }
 
+    /// <summary>
+    /// Coins earned since this scene loaded (the current round). Not saved:
+    /// it starts at 0 whenever the scene loads, including a restart, so each
+    /// round gets a fresh value.
+    /// </summary>
+    public int RoundCoins { get; private set; }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -49,6 +56,11 @@ public class CoinManager : MonoBehaviour
     public void AddCoins(int amount)
     {
         if (amount == 0) return;
+
+        if (amount > 0)
+        {
+            RoundCoins += amount;
+        }
 
         TotalCoins = Mathf.Max(0, TotalCoins + amount);
         PlayerPrefs.SetInt(TotalCoinsKey, TotalCoins);
