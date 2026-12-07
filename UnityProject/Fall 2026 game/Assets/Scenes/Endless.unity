@@ -7970,7 +7970,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4bbc663f4539944d957d192b60e4ecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScreenshotTaker
-  captureKey: 105
+  captureKey: 27
 --- !u!1 &1762278040
 GameObject:
   m_ObjectHideFlags: 0
