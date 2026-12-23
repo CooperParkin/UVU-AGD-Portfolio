@@ -307,7 +307,7 @@ public class SongSelector : MonoBehaviour
 
         if (highScoreText != null)
         {
-            highScoreText.text = song != null ? $"HIGHSCORE: {SongHighScores.Get(song.title)}" : "";
+            highScoreText.text = song != null ? $"HIGHSCORE: {SongHighScores.Get(song.SaveKey)}" : "";
         }
 
         RefreshLockState(song);

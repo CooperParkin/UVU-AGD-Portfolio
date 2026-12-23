@@ -48,4 +48,49 @@ public class EndlessLevelData : ScriptableObject
     [Header("Timing")]
     [Tooltip("How many beats between each spawn decision (checked independently per lane).")]
     public float beatsPerSpawnCheck = 2f;
+
+    [Header("Fair Spawning")]
+    [Tooltip("Guarantees the level is always survivable for a player who uses batteries well. Turn off for the old, purely random spawning.")]
+    public bool fairSpawning = true;
+
+    [Min(1)]
+    [Tooltip("The lowest health a player making good choices can be pushed to at the START of a run. Higher is more relaxed.")]
+    public int lowestHealthAtStart = 3;
+
+    [Min(1)]
+    [Tooltip("Same, but at full difficulty (after Ramp Beats). 2 leaves room for one mistake at the worst moment, 1 leaves none.")]
+    public int lowestHealthAtFullDifficulty = 2;
+
+    [Min(1f)]
+    [Tooltip("The health the level hovers around at the START of a run, for a player making good choices. Below this, batteries get more common and enemies ease off. Above it, the opposite.")]
+    public float typicalHealthAtStart = 4f;
+
+    [Min(1f)]
+    [Tooltip("Same, but at full difficulty. Keep it above Lowest Health At Full Difficulty.")]
+    public float typicalHealthAtFullDifficulty = 3.5f;
+
+    [Range(0.05f, 1f)]
+    [Tooltip("The most of the middle lane's spawn checks that batteries may take up at the START of a run. This also limits enemies, since there can only be as many as the batteries can keep up with. Lower means calmer, with more room for coins and hazards.")]
+    public float maxBatteryShareAtStart = 0.45f;
+
+    [Range(0.05f, 1f)]
+    [Tooltip("Same, but at full difficulty. This is the main control for how intense the level gets.")]
+    public float maxBatteryShareAtFullDifficulty = 0.65f;
+
+    [Min(0f)]
+    [Tooltip("Once the player has been behind (from wasted batteries or avoidable hits) for this many beats, they get one extra battery to catch up. Lower is more forgiving. 0 means mistakes are never forgiven.")]
+    public float beatsPerForgivenMistake = 16f;
+
+    [Min(0f)]
+    [Tooltip("Extra seconds allowed for the player to react and swipe a battery, on top of its flight time.")]
+    public float reactionSeconds = 0.35f;
+
+    [Header("Difficulty Ramp")]
+    [Min(0f)]
+    [Tooltip("How many beats it takes to reach full difficulty. 0 means full difficulty from the start.")]
+    public float rampBeats = 240f;
+
+    [Min(0f)]
+    [Tooltip("Multiplies the top and bottom Spawn Chance at full difficulty. 1 leaves it unchanged. Enemies are still limited by what the batteries can keep up with (see Max Battery Share).")]
+    public float enemyChanceAtFullDifficulty = 1.5f;
 }

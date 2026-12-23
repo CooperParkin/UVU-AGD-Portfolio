@@ -2,7 +2,8 @@ using UnityEngine;
 
 /// <summary>
 /// Which songs the player owns, stored in PlayerPrefs per song (keyed by the
-/// song's title, the same way SongHighScores works).
+/// song's Save Id, the same way SongHighScores works, so renaming a song
+/// doesn't lose the purchase).
 ///
 /// A song that doesn't have "Costs Coins" ticked in the Song Library is
 /// always owned, with nothing stored. A song that does cost coins is owned
@@ -15,9 +16,9 @@ public static class SongOwnership
 {
     private const string KeyPrefix = "SongOwned_";
 
-    private static string KeyFor(string title)
+    private static string KeyFor(string saveKey)
     {
-        return KeyPrefix + title;
+        return KeyPrefix + saveKey;
     }
 
     public static bool IsOwned(SongLibrary.SongEntry song)
@@ -25,7 +26,7 @@ public static class SongOwnership
         if (song == null) return false;
         if (!song.costsCoins) return true;
 
-        return PlayerPrefs.GetInt(KeyFor(song.title), 0) == 1;
+        return PlayerPrefs.GetInt(KeyFor(song.SaveKey), 0) == 1;
     }
 
     public static bool CanAfford(SongLibrary.SongEntry song)
@@ -54,7 +55,7 @@ public static class SongOwnership
 
         // Coins are taken first, then the song is marked owned, then saved.
         CoinManager.Instance.AddCoins(-song.coinPrice);
-        PlayerPrefs.SetInt(KeyFor(song.title), 1);
+        PlayerPrefs.SetInt(KeyFor(song.SaveKey), 1);
         PlayerPrefs.Save();
         return true;
     }

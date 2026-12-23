@@ -50,9 +50,9 @@ public class ScoreManager : MonoBehaviour
     // scene isn't playing a song picked in the menu (for example when you
     // press Play directly in a level scene), in which case the single
     // general high score is used instead, as before.
-    private string songTitle;
+    private string songSaveKey;
 
-    private bool HasSong => !string.IsNullOrEmpty(songTitle);
+    private bool HasSong => !string.IsNullOrEmpty(songSaveKey);
 
     public int CurrentScore { get; private set; }
     public int LastSessionScore { get; private set; }
@@ -69,9 +69,9 @@ public class ScoreManager : MonoBehaviour
 
         // BeatManager runs first (it has an earlier execution order), so its
         // song is already decided by now.
-        songTitle = BeatManager.Instance != null ? BeatManager.Instance.ActiveSongTitle : null;
+        songSaveKey = BeatManager.Instance != null ? BeatManager.Instance.ActiveSongSaveKey : null;
 
-        HighScore = HasSong ? SongHighScores.Get(songTitle) : PlayerPrefs.GetInt(HighScoreKey, 0);
+        HighScore = HasSong ? SongHighScores.Get(songSaveKey) : PlayerPrefs.GetInt(HighScoreKey, 0);
         LastSessionScore = PlayerPrefs.GetInt(LastSessionScoreKey, 0);
     }
 
@@ -112,7 +112,7 @@ public class ScoreManager : MonoBehaviour
 
         if (HasSong)
         {
-            SongHighScores.TrySet(songTitle, CurrentScore);
+            SongHighScores.TrySet(songSaveKey, CurrentScore);
         }
         else
         {
@@ -166,7 +166,7 @@ public class ScoreManager : MonoBehaviour
             if (HasSong)
             {
                 // This song's own high score.
-                SongHighScores.TrySet(songTitle, HighScore);
+                SongHighScores.TrySet(songSaveKey, HighScore);
             }
             else
             {

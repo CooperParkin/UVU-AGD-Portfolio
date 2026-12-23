@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b08bfad13f58cc442a1a9f5a633c12e3, type: 3}
+  m_Name: SkinLibrary1
+  m_EditorClassIdentifier: Assembly-CSharp::SkinLibrary
+  skins:
+  - skinName: Standard
+    saveId: 6ce080adf5b64a359fd3bb6d424375b6
+    material: {fileID: 2100000, guid: cbfba0c163c97a84196d36ef9abb80b1, type: 2}
+    costsCoins: 0
+    coinPrice: 0
+  - skinName: Bronze
+    saveId: ad277703a2cb4d8888999e44e4463cf5
+    material: {fileID: 2100000, guid: 3cdad6510abbe3047a4b209a82c2d229, type: 2}
+    costsCoins: 0
+    coinPrice: 0
+  - skinName: Gold
+    saveId: 84575bbf87ce497f8198517f5998c927
+    material: {fileID: 2100000, guid: 2286b4ccfe4808a4fa379958cf271661, type: 2}
+    costsCoins: 1
+    coinPrice: 500

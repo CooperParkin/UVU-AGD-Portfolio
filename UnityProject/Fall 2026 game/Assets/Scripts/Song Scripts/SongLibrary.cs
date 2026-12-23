@@ -22,6 +22,8 @@ public class SongLibrary : ScriptableObject
     {
         [Tooltip("Name shown to the player.")]
         public string title = "New Song";
+        [Tooltip("What this song is saved under on players' devices. Filled in by itself. Don't change it after release, or players lose the purchase and high score. Renaming the song is fine.")]
+        public string saveId;
         [Tooltip("The audio file for this song.")]
         public AudioClip clip;
         [Tooltip("Beats per minute of this song.")]
@@ -40,6 +42,9 @@ public class SongLibrary : ScriptableObject
         public bool costsCoins = false;
         [Tooltip("How many coins the song costs. Only used when Costs Coins is ticked.")]
         [Min(0)] public int coinPrice = 100;
+
+        /// <summary>What to save this song's data under. Survives renaming the song.</summary>
+        public string SaveKey => string.IsNullOrEmpty(saveId) ? title : saveId;
     }
 
     [SerializeField] private List<SongEntry> songs = new List<SongEntry>();
@@ -56,12 +61,32 @@ public class SongLibrary : ScriptableObject
 
     private void OnValidate()
     {
+        bool changed = false;
+        HashSet<string> usedIds = new HashSet<string>();
+
         foreach (SongEntry song in songs)
         {
-            if (song != null && song.bpm < 1f)
+            if (song == null) continue;
+
+            if (song.bpm < 1f)
             {
                 song.bpm = 1f;
             }
+
+            string id = SaveId.Resolve(song.saveId, song.title, usedIds);
+            if (id != song.saveId)
+            {
+                song.saveId = id;
+                changed = true;
+            }
         }
+
+#if UNITY_EDITOR
+        if (changed)
+        {
+            // So the new IDs are written to the asset on the next save.
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+#endif
     }
 }

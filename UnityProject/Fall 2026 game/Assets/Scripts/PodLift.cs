@@ -15,6 +15,11 @@ using UnityEngine;
 /// released. The lift is relative to wherever the pod is when Lift() is
 /// first called.
 ///
+/// Capture: once an enemy bites this pod while its character is on their
+/// last heart, it can't be lifted out of the enemy's mouth any more. If the
+/// pod was already in the air when the killing hit landed, the enemy grabs
+/// it and carries it off (see CarryOff, called by CharacterZone).
+///
 /// Put this on a GameObject that has a 3D Rigidbody, then assign it to the
 /// matching slot (Pod Up or Pod Down) on PickupWaypointRegistry.
 /// </summary>
@@ -30,7 +35,14 @@ public class PodLift : MonoBehaviour
     [Tooltip("Easing for the rise. Left to right is progress through the lift, bottom to top is how far along it is.")]
     [SerializeField] private AnimationCurve easeCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
+    [Header("Capture")]
+    [Tooltip("Seconds it takes to move into the enemy's mouth, when an enemy kills the character while the pod is lifted.")]
+    [SerializeField, Min(0.01f)] private float grabSeconds = 0.12f;
+
     private Rigidbody rb;
+    private Enemy bittenBy;
+    private bool isCarried;
+    private float restingY;
     private bool originalKinematic;
     private int holdCount;
     private Coroutine liftRoutine;
@@ -44,13 +56,114 @@ public class PodLift : MonoBehaviour
         }
     }
 
+    /// <summary>True once an enemy has this pod. It can't be lifted or healed from then on.</summary>
+    public bool IsCaptured => isCarried || bittenBy != null;
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (IsCaptured) return;
+
+        Enemy enemy = collision.collider.GetComponentInParent<Enemy>();
+
+        // An enemy that has already done its damage took a battery, not the
+        // character. The pod can still bump into it while dropping down.
+        if (enemy == null || enemy.HasDealtDamage) return;
+
+        // Only a bite from the side counts, not landing on top of an enemy.
+        if (collision.contactCount == 0 || Mathf.Abs(collision.GetContact(0).normal.y) > 0.7f) return;
+
+        CharacterHealth character = FindCharacter();
+        if (character != null && character.CurrentHearts == 1)
+        {
+            // Physics does the dragging from here, as usual.
+            bittenBy = enemy;
+        }
+    }
+
+    // The character this pod belongs to, going by which slot it fills in the
+    // waypoint registry.
+    private CharacterHealth FindCharacter()
+    {
+        PickupWaypointRegistry waypoints = PickupWaypointRegistry.Instance;
+        CharacterRegistry characters = CharacterRegistry.Instance;
+        if (waypoints == null || characters == null) return null;
+
+        if (waypoints.PodUp == this) return characters.Character1;
+        if (waypoints.PodDown == this) return characters.Character2;
+        return null;
+    }
+
+    /// <summary>
+    /// Called when an enemy kills the character. If the enemy is already
+    /// dragging the pod this does nothing. Otherwise the pod was lifted out
+    /// of reach, so it's moved into the enemy's mouth and carried off.
+    /// </summary>
+    public void CarryOff(Enemy enemy, Collider enemyCollider)
+    {
+        if (IsCaptured || enemy == null || !isActiveAndEnabled) return;
+
+        // Not lifted: the enemy is about to push it away by itself.
+        if (holdCount <= 0) return;
+
+        isCarried = true;
+        if (liftRoutine != null)
+        {
+            StopCoroutine(liftRoutine);
+            liftRoutine = null;
+        }
+        StartCoroutine(CarryRoutine(enemy, enemyCollider));
+    }
+
+    private IEnumerator CarryRoutine(Enemy enemy, Collider enemyCollider)
+    {
+        Rigidbody enemyBody = enemy.GetComponentInParent<Rigidbody>();
+        Vector3 enemyPosition = enemyBody != null ? enemyBody.position : enemy.transform.position;
+        Vector3 podPosition = rb != null ? rb.position : transform.position;
+        Vector3 startOffset = podPosition - enemyPosition;
+
+        // Just in front of the enemy, back at the height it was lifted from.
+        Vector3 mouthOffset = startOffset;
+        mouthOffset.y = restingY - enemyPosition.y;
+        if (TryGetFrontEdge(out float podRightEdge) && enemyCollider != null)
+        {
+            mouthOffset.x += enemyCollider.bounds.min.x - podRightEdge;
+        }
+
+        float elapsed = 0f;
+        while (enemy != null)
+        {
+            yield return WaitForFixed;
+            if (enemy == null) break;
+
+            elapsed += Time.fixedDeltaTime;
+            enemyPosition = enemyBody != null ? enemyBody.position : enemy.transform.position;
+            MoveTo(enemyPosition + Vector3.Lerp(startOffset, mouthOffset, elapsed / grabSeconds));
+        }
+
+        // The enemy was removed off screen, so this goes with it.
+        Destroy(gameObject);
+    }
+
+    // The side of the pod that faces oncoming enemies.
+    private bool TryGetFrontEdge(out float x)
+    {
+        x = float.MinValue;
+        foreach (Collider col in GetComponentsInChildren<Collider>())
+        {
+            if (!col.isTrigger) x = Mathf.Max(x, col.bounds.max.x);
+        }
+        return x > float.MinValue;
+    }
+
     /// <summary>Raises the pod and holds it. Must be matched by a Release().</summary>
     public void Lift()
     {
         holdCount++;
 
         // Already raised, or already rising for an earlier caller.
-        if (holdCount > 1) return;
+        if (holdCount > 1 || IsCaptured) return;
+
+        restingY = transform.position.y;
 
         if (rb != null)
         {
@@ -77,6 +190,9 @@ public class PodLift : MonoBehaviour
 
         // Another caller still needs the pod raised.
         if (holdCount > 0) return;
+
+        // An enemy has it now, so it no longer drops back down.
+        if (isCarried) return;
 
         if (liftRoutine != null)
         {

@@ -2948,6 +2948,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  grabSeconds: 0.12
 --- !u!1 &581641182
 GameObject:
   m_ObjectHideFlags: 0
@@ -4580,6 +4581,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  grabSeconds: 0.12
 --- !u!54 &1278938329
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6042,13 +6044,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 07e237afa8d768e4eac23fd9fb0a5a12, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1680156108}
   m_SourcePrefab: {fileID: 100100000, guid: 07e237afa8d768e4eac23fd9fb0a5a12, type: 3}
 --- !u!4 &1680156106 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 07e237afa8d768e4eac23fd9fb0a5a12, type: 3}
   m_PrefabInstance: {fileID: 1680156105}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1680156107 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 07e237afa8d768e4eac23fd9fb0a5a12, type: 3}
+  m_PrefabInstance: {fileID: 1680156105}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1680156108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1680156107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3835fb7d66a32546bd4dd1efed20284, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkinApplier
+  library: {fileID: 11400000, guid: 826293ba1ad6db046bebc5f63301e391, type: 2}
 --- !u!1 &1696290242
 GameObject:
   m_ObjectHideFlags: 0
@@ -8223,6 +8246,7 @@ MonoBehaviour:
   arrivalLineTransform: {fileID: 1578102341}
   beatsLeadTime: 2
   beatOffset: 4
+  logDecisions: 0
 --- !u!114 &2125332146
 MonoBehaviour:
   m_ObjectHideFlags: 0

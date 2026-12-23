@@ -73,12 +73,16 @@ public class BeatManager : MonoBehaviour
     /// </summary>
     public string ActiveSongTitle { get; private set; }
 
+    /// <summary>What the active song's data is saved under. Null whenever ActiveSongTitle is.</summary>
+    public string ActiveSongSaveKey { get; private set; }
+
     private void ApplySelectedSong()
     {
         SongLibrary.SongEntry song = SongSelection.Current;
         if (!useSelectedSong || song == null) return;
 
         ActiveSongTitle = song.title;
+        ActiveSongSaveKey = song.SaveKey;
         bpm = Mathf.Max(1f, song.bpm);
 
         if (musicSource != null && song.clip != null)

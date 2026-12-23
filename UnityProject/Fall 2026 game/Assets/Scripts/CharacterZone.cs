@@ -52,7 +52,16 @@ public class CharacterZone : MonoBehaviour
         CharacterHealth target = GetTargetCharacter();
         if (target != null)
         {
+            bool wasAlive = !target.IsDead;
             target.TakeDamage(enemy.DamageAmount);
+
+            // If a battery had just lifted them out of the enemy's reach,
+            // this makes sure they still get dragged away.
+            if (wasAlive && target.IsDead)
+            {
+                PodLift pod = GetPod();
+                if (pod != null) pod.CarryOff(enemy, other);
+            }
         }
         else
         {
@@ -91,6 +100,14 @@ public class CharacterZone : MonoBehaviour
 
         // The hazard is NOT destroyed here. It keeps moving and is slowed
         // down along with everything else by the game over slowdown.
+    }
+
+    private PodLift GetPod()
+    {
+        PickupWaypointRegistry waypoints = PickupWaypointRegistry.Instance;
+        if (waypoints == null) return null;
+
+        return targetCharacter == CharacterSlot.Top ? waypoints.PodUp : waypoints.PodDown;
     }
 
     private CharacterHealth GetTargetCharacter()

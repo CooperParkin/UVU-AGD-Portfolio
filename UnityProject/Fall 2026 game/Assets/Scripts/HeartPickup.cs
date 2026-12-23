@@ -25,6 +25,9 @@ using UnityEngine;
 /// (they're destroyed along with a dead character), whether that's already
 /// true when the input happens or becomes true mid-flight.
 ///
+/// It also happens if the character is dead, or an enemy has bitten them on
+/// their last heart (see PodLift.IsCaptured): it's too late to save them.
+///
 /// Waypoints, pods, and full points come from PickupWaypointRegistry, and
 /// characters from CharacterRegistry, so this works on a prefab spawned at
 /// runtime. Pods and full points are optional.
@@ -71,11 +74,17 @@ public class HeartPickup : FlyAndDespawnPickup, IZoneInteractable
     [Tooltip("Played when this heart is wasted on a dead character (its waypoints are gone, so it diverts). Usually the same cue as the characters' Full Health Sfx. Leave empty for no sound.")]
     [SerializeField] private SfxCue deadCharacterSfx;
 
+    /// <summary>How many hearts this restores. Read by the endless spawner to plan ahead.</summary>
+    public int HealAmount => healAmount;
+    /// <summary>Seconds from the swipe until the heal lands. Read by the endless spawner to plan ahead.</summary>
+    public float SecondsToHeal => secondsPerLeg * 2f;
+
     // rb and mover come from FlyAndDespawnPickup.
     private PodLift heldPod;
 
     // State of the current flight.
     private CharacterHealth flightTarget;
+    private PodLift flightPod;
     private Transform fullStop;
     private bool diverted;
 
@@ -155,6 +164,7 @@ public class HeartPickup : FlyAndDespawnPickup, IZoneInteractable
         }
 
         flightTarget = target;
+        flightPod = pod;
         fullStop = fullPoint;
 
         // Stop ScrollingMover from dragging the heart left while it flies.
@@ -225,9 +235,9 @@ public class HeartPickup : FlyAndDespawnPickup, IZoneInteractable
 
         if (diverted)
         {
-            // A heart wasted on a character at max health or on a dead one
-            // (whose waypoints are gone) gets the "wasted" sound.
-            if (ShouldDivert())
+            // A heart wasted on a character at max health, or on one who is
+            // dead or captured, gets the "wasted" sound.
+            if (TargetIsFull())
             {
                 flightTarget.PlayFullHealthSound();
             }
@@ -296,12 +306,18 @@ public class HeartPickup : FlyAndDespawnPickup, IZoneInteractable
 
     private bool ShouldDivert()
     {
-        // Diverting needs both a Full point to go to and a character who is
-        // at max health. With no Full point assigned, hearts behave exactly
-        // as they did before this feature existed.
-        return fullStop != null
-            && flightTarget != null
-            && flightTarget.CurrentHearts >= flightTarget.MaxHearts;
+        // Diverting needs a Full point to go to, and a character who can't
+        // use the heart: at max health, dead, or captured by an enemy.
+        if (fullStop == null) return false;
+
+        return TargetIsFull()
+            || (flightTarget != null && flightTarget.IsDead)
+            || (flightPod != null && flightPod.IsCaptured);
+    }
+
+    private bool TargetIsFull()
+    {
+        return flightTarget != null && flightTarget.CurrentHearts >= flightTarget.MaxHearts;
     }
 
     private void Heal(CharacterHealth target)
