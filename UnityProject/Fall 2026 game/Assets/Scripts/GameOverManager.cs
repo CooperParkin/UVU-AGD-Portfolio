@@ -37,6 +37,10 @@ public class GameOverManager : MonoBehaviour
 
     private Coroutine slowdownRoutine;
 
+    // The game's speed when game over triggered. Above 1 if endless mode had
+    // sped up, so the slowdown starts from there instead of jumping to 1.
+    private float speedBeforeGameOver = 1f;
+
     public bool IsGameOver { get; private set; }
     public string GameOverReason { get; private set; }
 
@@ -104,6 +108,8 @@ public class GameOverManager : MonoBehaviour
 
         Debug.Log($"Game Over: {reason}");
 
+        speedBeforeGameOver = Time.timeScale > 0f ? Time.timeScale : 1f;
+
         if (pauseOnGameOver)
         {
             if (slowdownSeconds > 0f)
@@ -135,7 +141,7 @@ public class GameOverManager : MonoBehaviour
 
             float t = Mathf.Clamp01(elapsed / duration);
             float lost = (slowdownCurve != null && slowdownCurve.length > 0) ? slowdownCurve.Evaluate(t) : t;
-            float scale = Mathf.Clamp01(1f - lost);
+            float scale = speedBeforeGameOver * Mathf.Clamp01(1f - lost);
 
             Time.timeScale = scale;
             SetMusicPitch(scale);
@@ -177,8 +183,8 @@ public class GameOverManager : MonoBehaviour
 
         if (pauseOnGameOver)
         {
-            Time.timeScale = 1f;
-            SetMusicPitch(1f);
+            Time.timeScale = speedBeforeGameOver;
+            SetMusicPitch(speedBeforeGameOver);
         }
     }
 

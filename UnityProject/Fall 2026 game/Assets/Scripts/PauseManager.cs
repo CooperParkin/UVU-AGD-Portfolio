@@ -10,10 +10,10 @@ using UnityEngine.Events;
 /// time no matter what, without this adjustment those scripts would keep
 /// scheduling/firing while "paused."
 ///
-/// The adjusted clock can also run at a reduced speed (SetClockScale), which
-/// is how slow-motion effects keep the beat clock in step with the game
-/// world instead of letting spawns run ahead of it. Pausing is simply a
-/// clock speed of 0.
+/// The adjusted clock can also run at a different speed (SetClockScale),
+/// which is how slow-motion and speed-ups keep the beat clock in step with
+/// the game world. Pausing is simply a clock speed of 0. To change the speed
+/// of the whole game, music included, use SetGameSpeed.
 /// </summary>
 [DefaultExecutionOrder(-1000)]
 public class PauseManager : MonoBehaviour
@@ -39,7 +39,8 @@ public class PauseManager : MonoBehaviour
 
     // Total real dsp time that has NOT been counted by the adjusted clock
     // (time spent paused, plus the lost part of any slow-motion), as of
-    // lastFoldDspTime. Time since then is accounted for on demand.
+    // lastFoldDspTime. Goes down while sped up, since the adjusted clock is
+    // then gaining time. Time since the last fold is accounted for on demand.
     private double lostTime;
     private double lastFoldDspTime;
     private float clockScale = 1f;
@@ -88,14 +89,35 @@ public class PauseManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Sets the beat clock's speed (0 to 1, where 1 is real time). Use it
-    /// alongside Time.timeScale and the music's pitch for a slow-motion that
-    /// keeps everything in sync. Has no visible effect while paused.
+    /// Sets the beat clock's speed (1 is real time, lower is slower, higher
+    /// is faster). Use it alongside Time.timeScale and the music's pitch to
+    /// keep everything in sync. Has no visible effect while paused.
     /// </summary>
     public void SetClockScale(float scale)
     {
         FoldClock();
-        clockScale = Mathf.Clamp01(scale);
+        clockScale = Mathf.Max(0f, scale);
+    }
+
+    /// <summary>
+    /// Sets the speed of the whole game at once: movement, animation, the
+    /// beat clock and the music. 1 is normal. Safe to call while paused; it
+    /// then takes effect on resume.
+    /// </summary>
+    public void SetGameSpeed(float speed)
+    {
+        SetClockScale(speed);
+        ResumeTimeScale = speed;
+
+        if (!IsPaused)
+        {
+            Time.timeScale = speed;
+        }
+
+        if (BeatManager.Instance != null)
+        {
+            BeatManager.Instance.SetMusicPitch(speed);
+        }
     }
 
     public void TogglePause()

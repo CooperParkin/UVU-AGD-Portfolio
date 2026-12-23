@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -16,6 +17,10 @@ using UnityEngine;
 /// how much damage is coming, so battery weights in the middle lane's pool
 /// only matter for choosing between several battery prefabs. All other
 /// weights and spawn chances work as usual.
+///
+/// Finally, it speeds the whole game up in steps as the run goes on (see
+/// Speed Up in EndlessLevelData). Everything speeds up together, so spawns
+/// stay on the beat.
 /// </summary>
 public class EndlessLevelSequencer : MonoBehaviour
 {
@@ -34,6 +39,16 @@ public class EndlessLevelSequencer : MonoBehaviour
     [SerializeField] private int beatsLeadTime = 4;
     [Tooltip("Beat offset before the very first spawn check.")]
     [SerializeField] private float beatOffset = 4f;
+
+    [Header("Speed Up Notice")]
+    [Tooltip("Optional. A UI object (with your text and image inside) that flashes on screen each time the game speeds up. It's hidden the rest of the time. Must not be this object or a parent of it.")]
+    [SerializeField] private GameObject speedUpNotice;
+    [Tooltip("How many times it flashes before disappearing.")]
+    [SerializeField, Min(1)] private int noticeFlashes = 2;
+    [Tooltip("How see-through it gets between flashes. 0 is invisible, 1 doesn't fade at all.")]
+    [SerializeField, Range(0f, 1f)] private float noticeLowAlpha = 0.5f;
+    [Tooltip("Seconds each flash takes.")]
+    [SerializeField, Min(0.05f)] private float noticeFlashSeconds = 0.5f;
 
     [Header("Debugging")]
     [Tooltip("Logs what the fair spawner is thinking at every check. Leave off in builds you ship.")]
@@ -56,8 +71,18 @@ public class EndlessLevelSequencer : MonoBehaviour
     private double runStartDspTime;
     private double behindSince = -1.0;
 
+    // Speeding up.
+    private float playedSeconds;
+    private float currentSpeed = 1f;
+    private float targetSpeed = 1f;
+    private Coroutine noticeRoutine;
+
     private void OnEnable()
     {
+        playedSeconds = 0f;
+        currentSpeed = 1f;
+        targetSpeed = 1f;
+        if (speedUpNotice != null) speedUpNotice.SetActive(false);
         isScheduled = false;
         planner = null;
         behindSince = -1.0;
@@ -72,6 +97,8 @@ public class EndlessLevelSequencer : MonoBehaviour
             TrySchedule();
             if (!isScheduled) return;
         }
+
+        UpdateSpeed();
 
         double now = PauseManager.CurrentDspTime;
         if (planner != null)
@@ -89,6 +116,72 @@ public class EndlessLevelSequencer : MonoBehaviour
             double missedIntervals = Math.Floor((now - nextCheckDspTime) / intervalSeconds) + 1;
             nextCheckDspTime += missedIntervals * intervalSeconds;
         }
+    }
+
+    private void UpdateSpeed()
+    {
+        if (levelData.speedUpPercent <= 0f || PauseManager.Instance == null || PauseManager.Instance.IsPaused) return;
+
+        // The game over slowdown controls the speed from then on.
+        if (GameOverManager.Instance != null && GameOverManager.Instance.IsGameOver) return;
+
+        // Real time, so speed-ups don't come sooner as the game gets faster.
+        // Capped so a hitch, or the app being in the background, doesn't count.
+        float realSeconds = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        playedSeconds += realSeconds;
+
+        int steps = Mathf.FloorToInt(playedSeconds / Mathf.Max(1f, levelData.secondsBetweenSpeedUps));
+        float target = 1f + Mathf.Min(steps * levelData.speedUpPercent, levelData.maxSpeedUpPercent) / 100f;
+
+        // Only when it really gets faster, so not once it's at the maximum.
+        if (target > targetSpeed)
+        {
+            ShowNotice();
+        }
+        targetSpeed = target;
+
+        if (Mathf.Approximately(currentSpeed, target)) return;
+
+        float mostChange = levelData.speedUpEaseSeconds > 0f
+            ? levelData.speedUpPercent / 100f * realSeconds / levelData.speedUpEaseSeconds
+            : float.MaxValue;
+        currentSpeed = Mathf.MoveTowards(currentSpeed, target, mostChange);
+        PauseManager.Instance.SetGameSpeed(currentSpeed);
+    }
+
+    private void ShowNotice()
+    {
+        if (speedUpNotice == null) return;
+
+        if (noticeRoutine != null) StopCoroutine(noticeRoutine);
+        noticeRoutine = StartCoroutine(NoticeRoutine());
+    }
+
+    private IEnumerator NoticeRoutine()
+    {
+        // A CanvasGroup fades everything inside the object together.
+        CanvasGroup group = speedUpNotice.GetComponent<CanvasGroup>();
+        if (group == null) group = speedUpNotice.AddComponent<CanvasGroup>();
+
+        // So it can't get in the way of the pause button.
+        group.blocksRaycasts = false;
+        group.alpha = noticeLowAlpha;
+        speedUpNotice.SetActive(true);
+
+        // Goes from low to full and back once per flash. Uses game time, so
+        // it holds still while paused.
+        float duration = noticeFlashes * noticeFlashSeconds;
+        for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+        {
+            if (GameOverManager.Instance != null && GameOverManager.Instance.IsGameOver) break;
+
+            float brightness = 0.5f - 0.5f * Mathf.Cos(elapsed / noticeFlashSeconds * 2f * Mathf.PI);
+            group.alpha = Mathf.Lerp(noticeLowAlpha, 1f, brightness);
+            yield return null;
+        }
+
+        speedUpNotice.SetActive(false);
+        noticeRoutine = null;
     }
 
     private void TrySchedule()

@@ -93,4 +93,21 @@ public class EndlessLevelData : ScriptableObject
     [Min(0f)]
     [Tooltip("Multiplies the top and bottom Spawn Chance at full difficulty. 1 leaves it unchanged. Enemies are still limited by what the batteries can keep up with (see Max Battery Share).")]
     public float enemyChanceAtFullDifficulty = 1.5f;
+
+    [Header("Speed Up")]
+    [Min(0f)]
+    [Tooltip("How much faster the whole game gets each time, song included, as a percentage of the original speed. With 3, the game runs at 103%, then 106%, then 109%... 0 turns speeding up off.")]
+    public float speedUpPercent = 3f;
+
+    [Min(0f)]
+    [Tooltip("The most the game can speed up in total. With 30, it never goes above 130% speed.")]
+    public float maxSpeedUpPercent = 30f;
+
+    [Min(1f)]
+    [Tooltip("Real seconds of play between speed-ups. Time spent paused doesn't count.")]
+    public float secondsBetweenSpeedUps = 30f;
+
+    [Min(0f)]
+    [Tooltip("Real seconds each speed-up takes to ease in, so the song glides up instead of jumping.")]
+    public float speedUpEaseSeconds = 1f;
 }
