@@ -34,16 +34,16 @@ MonoBehaviour:
   beatsPerSpawnCheck: 1
   fairSpawning: 1
   lowestHealthAtStart: 3
-  lowestHealthAtFullDifficulty: 2
-  typicalHealthAtStart: 4
-  typicalHealthAtFullDifficulty: 3.5
+  lowestHealthAtFullDifficulty: 1
+  typicalHealthAtStart: 3
+  typicalHealthAtFullDifficulty: 2.5
   maxBatteryShareAtStart: 0.45
   maxBatteryShareAtFullDifficulty: 0.65
-  beatsPerForgivenMistake: 16
+  beatsPerForgivenMistake: 24
   reactionSeconds: 0.35
   rampBeats: 240
   enemyChanceAtFullDifficulty: 1.5
   speedUpPercent: 5
-  maxSpeedUpPercent: 175
+  maxSpeedUpPercent: 200
   secondsBetweenSpeedUps: 30
   speedUpEaseSeconds: 1
