@@ -88,6 +88,9 @@ public class PlayerInputHandler : MonoBehaviour
 
     private void Fire(SwipeDirection direction)
     {
+        PlayerStats.AddSwipe();
+        DailyChallenges.Report(RunAction.Swipe);
+
         switch (direction)
         {
             case SwipeDirection.Up: OnUpInput?.Invoke(); zone?.TryUp(); break;

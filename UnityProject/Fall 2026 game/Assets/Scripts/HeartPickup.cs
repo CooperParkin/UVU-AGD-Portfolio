@@ -235,6 +235,8 @@ public class HeartPickup : FlyAndDespawnPickup, IZoneInteractable
 
         if (diverted)
         {
+            DailyChallenges.Report(RunAction.BatteryWasted);
+
             // A heart wasted on a character at max health, or on one who is
             // dead or captured, gets the "wasted" sound.
             if (TargetIsFull())
@@ -256,6 +258,8 @@ public class HeartPickup : FlyAndDespawnPickup, IZoneInteractable
         }
 
         Heal(flightTarget);
+        DailyChallenges.Report(RunAction.BatteryUsed);
+        if (TargetIsFull()) DailyChallenges.Report(RunAction.HealedToFull);
         ReleasePod();
         ReleaseToPhysics();
     }

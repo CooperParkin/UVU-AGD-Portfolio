@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Wipes ALL saved data: coins, every song's high score, the general high
-/// score, last session score, the Tutorial flag (back to false), the last
+/// score, lifetime stats, daily challenges, last session score, the Tutorial flag (back to false), the last
 /// selected song, bought skins and the chosen skin, and anything else stored in PlayerPrefs.
 ///
 /// Hook a Button's OnClick to ResetAllData() on this component. It can't be
@@ -10,7 +10,7 @@ using UnityEngine;
 /// front of the button.
 ///
 /// Anything currently on screen that shows saved values is refreshed (the
-/// coin total, the song selector's high score, and the skin), so the menu doesn't keep
+/// coin total, the song selector's high score, the stats, and the skin), so the menu doesn't keep
 /// showing old numbers.
 /// </summary>
 public class ResetSaveData : MonoBehaviour
@@ -32,6 +32,13 @@ public class ResetSaveData : MonoBehaviour
         {
             selector.RefreshDisplay();
         }
+
+        foreach (StatsDisplay stats in FindObjectsByType<StatsDisplay>(FindObjectsSortMode.None))
+        {
+            stats.Refresh();
+        }
+
+        DailyChallenges.Refresh();
 
         // Back to the standard skin, on screen as well as in the save.
         PlayerSkins.Refresh();

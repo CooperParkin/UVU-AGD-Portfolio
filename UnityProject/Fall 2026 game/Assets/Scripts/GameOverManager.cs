@@ -108,6 +108,9 @@ public class GameOverManager : MonoBehaviour
 
         Debug.Log($"Game Over: {reason}");
 
+        PlayerStats.AddGameOver();
+        PlayerPrefs.Save();
+
         speedBeforeGameOver = Time.timeScale > 0f ? Time.timeScale : 1f;
 
         if (pauseOnGameOver)

@@ -60,8 +60,22 @@ public class CoinManager : MonoBehaviour
         if (amount > 0)
         {
             RoundCoins += amount;
+            DailyChallenges.Report(RunAction.CoinCollected, amount);
         }
 
+        ChangeTotal(amount);
+    }
+
+    /// <summary>Adds coins given as a reward. Unlike AddCoins, they don't count as collected in the current round.</summary>
+    public void AddRewardCoins(int amount)
+    {
+        if (amount <= 0) return;
+
+        ChangeTotal(amount);
+    }
+
+    private void ChangeTotal(int amount)
+    {
         TotalCoins = Mathf.Max(0, TotalCoins + amount);
         PlayerPrefs.SetInt(TotalCoinsKey, TotalCoins);
         PlayerPrefs.Save();

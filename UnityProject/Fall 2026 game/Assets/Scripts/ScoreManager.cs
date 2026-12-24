@@ -46,6 +46,11 @@ public class ScoreManager : MonoBehaviour
 
     private bool hasSavedThisRun;
 
+    // How much of this run's score is already in the all-time total. The
+    // total can be updated several times in one run (each time the app goes
+    // to the background), so only the part that's new gets added.
+    private int scoreInTotal;
+
     // The song being played, whose own high score is tracked. Empty when the
     // scene isn't playing a song picked in the menu (for example when you
     // press Play directly in a level scene), in which case the single
@@ -98,6 +103,22 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
+    // Everything that has to be saved when a run might be ending early.
+    private void SaveProgress()
+    {
+        if (!scoringEnabled) return;
+
+        AddScoreToTotal();
+        SaveHighScoreIfBeaten();
+        PlayerPrefs.Save();
+    }
+
+    private void AddScoreToTotal()
+    {
+        PlayerStats.AddScore(CurrentScore - scoreInTotal);
+        scoreInTotal = CurrentScore;
+    }
+
     // Saves the current score as the high score if it has beaten the best
     // from before this run, without ending the run. Does nothing after game
     // over (that already saved), or if the score hasn't beaten the best.
@@ -118,8 +139,6 @@ public class ScoreManager : MonoBehaviour
         {
             PlayerPrefs.SetInt(HighScoreKey, CurrentScore);
         }
-
-        PlayerPrefs.Save();
     }
 
     // Covers the player leaving without pausing: the app being sent to the
@@ -128,7 +147,7 @@ public class ScoreManager : MonoBehaviour
     {
         if (pauseStatus && Instance == this)
         {
-            SaveHighScoreIfBeaten();
+            SaveProgress();
         }
     }
 
@@ -136,7 +155,7 @@ public class ScoreManager : MonoBehaviour
     {
         if (Instance == this)
         {
-            SaveHighScoreIfBeaten();
+            SaveProgress();
         }
     }
 
@@ -154,6 +173,7 @@ public class ScoreManager : MonoBehaviour
         if (!scoringEnabled || hasSavedThisRun) return;
 
         hasSavedThisRun = true;
+        AddScoreToTotal();
 
         LastSessionScore = CurrentScore;
         PlayerPrefs.SetInt(LastSessionScoreKey, LastSessionScore);
@@ -185,7 +205,7 @@ public class ScoreManager : MonoBehaviour
         // out (a duplicate that destroyed itself in Awake does nothing).
         if (Instance == this)
         {
-            SaveHighScoreIfBeaten();
+            SaveProgress();
         }
 
         if (BeatManager.Instance != null)

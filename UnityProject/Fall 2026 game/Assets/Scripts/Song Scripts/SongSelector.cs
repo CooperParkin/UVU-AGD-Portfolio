@@ -66,6 +66,7 @@ public class SongSelector : MonoBehaviour
     private int index;
     private bool previewing;
     private bool preparingPreview;
+    private bool previewWhenOpened;
     private int previewRequest;
 
     private void Start()
@@ -102,6 +103,17 @@ public class SongSelector : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        // Turning this object off also stops a preview that's still loading.
+        if (preparingPreview)
+        {
+            preparingPreview = false;
+            previewing = false;
+            previewWhenOpened = true;
+        }
+    }
+
     private void OnDestroy()
     {
         if (purchaseButton != null)
@@ -134,8 +146,26 @@ public class SongSelector : MonoBehaviour
 
     private void Update()
     {
+        if (previewSource == null) return;
+
+        // The preview's AudioSource is off while the song menu is closed.
+        // Nothing can play then, so remember to carry on when it opens.
+        if (!previewSource.isActiveAndEnabled)
+        {
+            if (previewing) previewWhenOpened = true;
+            previewing = false;
+            return;
+        }
+
+        if (previewWhenOpened)
+        {
+            PlayPreview();
+            return;
+        }
+
         // Loops the preview from its start point, rather than from 0.
-        if (!loopPreview || previewSource == null || previewSource.clip == null) return;
+        if (!loopPreview || previewSource.clip == null) return;
+
         if (previewSource.isPlaying) return;
         if (!previewing || preparingPreview) return;
 
@@ -230,7 +260,10 @@ public class SongSelector : MonoBehaviour
         previewSource.Stop();
 
         SongLibrary.SongEntry song = library != null ? library.Get(index) : null;
-        if (song == null || song.clip == null)
+        bool menuClosed = !previewSource.isActiveAndEnabled;
+        previewWhenOpened = menuClosed;
+
+        if (song == null || song.clip == null || menuClosed)
         {
             previewing = false;
             preparingPreview = false;
@@ -270,6 +303,15 @@ public class SongSelector : MonoBehaviour
         if (clip.loadState == AudioDataLoadState.Failed)
         {
             Debug.LogWarning($"SongSelector: the audio for '{song.title}' failed to load, so there is no preview.");
+            previewing = false;
+            preparingPreview = false;
+            yield break;
+        }
+
+        // The menu was closed while this was loading.
+        if (!previewSource.isActiveAndEnabled)
+        {
+            previewWhenOpened = true;
             previewing = false;
             preparingPreview = false;
             yield break;

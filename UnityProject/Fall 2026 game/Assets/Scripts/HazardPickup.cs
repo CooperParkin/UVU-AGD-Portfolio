@@ -116,6 +116,7 @@ public class HazardPickup : FlyAndDespawnPickup, IZoneInteractable
         if (!TryBeginUse()) return;
 
         SfxPlayer.Play(deflectSfx);
+        DailyChallenges.Report(RunAction.HazardDeflected);
 
         // Successfully avoided: no damage, no effect.
         ExitTo(Waypoints != null ? Waypoints.HazardRightPoint : null, rightFlight);
