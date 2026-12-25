@@ -48,9 +48,9 @@ public class PlayerInputHandler : MonoBehaviour
     public UnityEvent OnRightInput;
 
     [Header("Swipe Settings")]
-    [Tooltip("Minimum distance (in pixels) a touch must move to count as a swipe.")]
+    [Tooltip("How far (in pixels) a finger must move before the swipe goes off. It goes off right then, without waiting for the finger to lift. Lower is more responsive, but too low turns taps into swipes.")]
     [SerializeField] private float minSwipeDistance = 50f;
-    [Tooltip("How much more the dominant axis must move than the other axis, to avoid diagonal swipes misfiring.")]
+    [Tooltip("How straight a swipe must be. The main direction must move this many times further than the other one. Lower is more forgiving of diagonal swipes, but more likely to pick the wrong direction. 1 accepts everything.")]
     [SerializeField] private float axisDominanceRatio = 1.5f;
 
     // Tracks each finger's start position independently by finger index,
@@ -119,12 +119,16 @@ public class PlayerInputHandler : MonoBehaviour
     {
         EnhancedTouchSupport.Enable();
         Touch.onFingerDown += HandleFingerDown;
+        Touch.onFingerMove += HandleFingerMoved;
+        Touch.onFingerUp += HandleFingerMoved;
         Touch.onFingerUp += HandleFingerUp;
     }
 
     private void OnDisable()
     {
         Touch.onFingerDown -= HandleFingerDown;
+        Touch.onFingerMove -= HandleFingerMoved;
+        Touch.onFingerUp -= HandleFingerMoved;
         Touch.onFingerUp -= HandleFingerUp;
         EnhancedTouchSupport.Disable();
         fingerStartPositions.Clear();
@@ -228,20 +232,33 @@ public class PlayerInputHandler : MonoBehaviour
         fingerStartPositions[finger.index] = finger.screenPosition;
     }
 
-    private void HandleFingerUp(Finger finger)
+    // Accepts the swipe the moment it's long and straight enough, without
+    // waiting for the finger to lift. Also runs as the finger lifts, to catch
+    // a flick so quick that it starts and ends between two frames.
+    private void HandleFingerMoved(Finger finger)
     {
-        if (!fingerStartPositions.TryGetValue(finger.index, out Vector2 startPos))
-        {
-            return;
-        }
-        fingerStartPositions.Remove(finger.index);
+        if (!fingerStartPositions.TryGetValue(finger.index, out Vector2 startPos)) return;
 
         bool isGameOver = GameOverManager.Instance != null && GameOverManager.Instance.IsGameOver;
         bool isPaused = PauseManager.Instance != null && PauseManager.Instance.IsPaused;
-        if (isGameOver || isPaused) return;
+        if (isGameOver || isPaused)
+        {
+            // So a drag that began in the pause menu can't become a swipe.
+            fingerStartPositions.Remove(finger.index);
+            return;
+        }
 
-        Vector2 delta = finger.screenPosition - startPos;
-        Request(ClassifySwipe(delta));
+        SwipeDirection direction = ClassifySwipe(finger.screenPosition - startPos);
+        if (direction == SwipeDirection.None) return;
+
+        // One swipe per touch: nothing more until this finger lifts.
+        fingerStartPositions.Remove(finger.index);
+        Request(direction);
+    }
+
+    private void HandleFingerUp(Finger finger)
+    {
+        fingerStartPositions.Remove(finger.index);
     }
 
     // Takes the direction as made on screen and notes the action it stands for.

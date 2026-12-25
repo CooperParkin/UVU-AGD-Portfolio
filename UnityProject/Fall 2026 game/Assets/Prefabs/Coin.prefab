@@ -70,7 +70,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinPickup
   leftFlight:
-    seconds: 0.5
+    seconds: 0.35
     curve:
       serializedVersion: 2
       m_Curve:

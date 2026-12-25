@@ -164,7 +164,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   leftFlight:
-    seconds: 0.5
+    seconds: 0.35
     curve:
       serializedVersion: 2
       m_Curve:
