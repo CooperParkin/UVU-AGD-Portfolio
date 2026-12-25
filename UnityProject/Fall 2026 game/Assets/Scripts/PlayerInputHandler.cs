@@ -18,6 +18,11 @@ using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 /// simultaneous directions cancel each other out, closing off cheesing a
 /// single zone target with multiple inputs at once.
 ///
+/// Tick Rotate Controls when the game is shown rotated 90 degrees counter
+/// clockwise. Inputs are turned to match right as they're read, so
+/// everything else (events, zone, tutorial, challenges) still works in the
+/// game's original directions.
+///
 /// Requires the Input System package, and Project Settings > Player >
 /// Active Input Handling set to "Input System Package (New)" or "Both".
 /// </summary>
@@ -27,6 +32,10 @@ public class PlayerInputHandler : MonoBehaviour
 
     [Header("Zone")]
     [SerializeField] private HitZone zone;
+
+    [Header("Layout")]
+    [Tooltip("Turns the controls to match the game being rotated 90 degrees counter clockwise. Swiping up does what right did, left does what up did, down does what left did, and right does what down did. Can be switched while playing.")]
+    [SerializeField] private bool rotateControls = false;
 
     [Header("Input Events")]
     [Tooltip("Fired when a clean Up input is accepted (key or swipe), whether or not anything is in the zone. Wire Animator.SetTrigger here.")]
@@ -191,10 +200,10 @@ public class PlayerInputHandler : MonoBehaviour
 
         if (!isGameOver && !isPaused)
         {
-            if (upAllowed && Keyboard.current.upArrowKey.wasPressedThisFrame) upRequested = true;
-            if (downAllowed && Keyboard.current.downArrowKey.wasPressedThisFrame) downRequested = true;
-            if (leftAllowed && Keyboard.current.leftArrowKey.wasPressedThisFrame) leftRequested = true;
-            if (rightAllowed && Keyboard.current.rightArrowKey.wasPressedThisFrame) rightRequested = true;
+            if (Keyboard.current.upArrowKey.wasPressedThisFrame) Request(SwipeDirection.Up);
+            if (Keyboard.current.downArrowKey.wasPressedThisFrame) Request(SwipeDirection.Down);
+            if (Keyboard.current.leftArrowKey.wasPressedThisFrame) Request(SwipeDirection.Left);
+            if (Keyboard.current.rightArrowKey.wasPressedThisFrame) Request(SwipeDirection.Right);
         }
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
@@ -232,14 +241,32 @@ public class PlayerInputHandler : MonoBehaviour
         if (isGameOver || isPaused) return;
 
         Vector2 delta = finger.screenPosition - startPos;
-        SwipeDirection direction = ClassifySwipe(delta);
+        Request(ClassifySwipe(delta));
+    }
 
-        switch (direction)
+    // Takes the direction as made on screen and notes the action it stands for.
+    private void Request(SwipeDirection onScreen)
+    {
+        switch (rotateControls ? Unrotate(onScreen) : onScreen)
         {
             case SwipeDirection.Up: if (upAllowed) upRequested = true; break;
             case SwipeDirection.Down: if (downAllowed) downRequested = true; break;
             case SwipeDirection.Left: if (leftAllowed) leftRequested = true; break;
             case SwipeDirection.Right: if (rightAllowed) rightRequested = true; break;
+        }
+    }
+
+    // With the game turned counter clockwise, what used to point right now
+    // points up on screen, and so on around.
+    private static SwipeDirection Unrotate(SwipeDirection onScreen)
+    {
+        switch (onScreen)
+        {
+            case SwipeDirection.Up: return SwipeDirection.Right;
+            case SwipeDirection.Left: return SwipeDirection.Up;
+            case SwipeDirection.Down: return SwipeDirection.Left;
+            case SwipeDirection.Right: return SwipeDirection.Down;
+            default: return SwipeDirection.None;
         }
     }
 

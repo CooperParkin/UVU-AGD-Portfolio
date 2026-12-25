@@ -219,7 +219,7 @@ MonoBehaviour:
   speed: 5
   usePhysicsMovement: 0
   destroyPastX: 1
-  destroyXThreshold: -12
+  destroyXThreshold: -15
 --- !u!54 &6967183389851627442
 Rigidbody:
   m_ObjectHideFlags: 0

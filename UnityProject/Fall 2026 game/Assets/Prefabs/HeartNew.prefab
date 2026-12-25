@@ -99,7 +99,7 @@ MonoBehaviour:
   speed: 5
   usePhysicsMovement: 0
   destroyPastX: 1
-  destroyXThreshold: -12
+  destroyXThreshold: -15
 --- !u!114 &2421301167117540815
 MonoBehaviour:
   m_ObjectHideFlags: 0
