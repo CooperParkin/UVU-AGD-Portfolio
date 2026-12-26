@@ -18,13 +18,83 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: cbfba0c163c97a84196d36ef9abb80b1, type: 2}
     costsCoins: 0
     coinPrice: 0
+  - skinName: Viridian
+    saveId: fa488699892a498fbd5d2e40e6a5181f
+    material: {fileID: 2100000, guid: 0c5adf0d00f3ec7489c83b776ee4fe6d, type: 2}
+    costsCoins: 1
+    coinPrice: 100
+  - skinName: Witch
+    saveId: 330299b3fbb44488910654fc7b411f33
+    material: {fileID: 2100000, guid: 2659e4436b14f154a89ffaabca64b7a7, type: 2}
+    costsCoins: 1
+    coinPrice: 100
+  - skinName: Toy Soldier
+    saveId: 34a4c92764a8451382a07122f9899b5d
+    material: {fileID: 2100000, guid: 8fc9551500979804a81ba8d6132c78aa, type: 2}
+    costsCoins: 1
+    coinPrice: 100
   - skinName: Bronze
     saveId: ad277703a2cb4d8888999e44e4463cf5
     material: {fileID: 2100000, guid: 3cdad6510abbe3047a4b209a82c2d229, type: 2}
-    costsCoins: 0
-    coinPrice: 0
+    costsCoins: 1
+    coinPrice: 200
+  - skinName: Rose Gold
+    saveId: 7ff2fe83d4044908969bc5d0559e5d80
+    material: {fileID: 2100000, guid: 73916a74ac4b4c84489446d9d40052cd, type: 2}
+    costsCoins: 1
+    coinPrice: 200
+  - skinName: Silver
+    saveId: 54ea6100fb49485e88ada7d2b991d253
+    material: {fileID: 2100000, guid: 800af4d8114434b44a498b295bb21361, type: 2}
+    costsCoins: 1
+    coinPrice: 300
   - skinName: Gold
-    saveId: 84575bbf87ce497f8198517f5998c927
+    saveId: 9415d835881b46cb8f835570fc0c9407
     material: {fileID: 2100000, guid: 2286b4ccfe4808a4fa379958cf271661, type: 2}
     costsCoins: 1
     coinPrice: 500
+  - skinName: Rock
+    saveId: bd3dc7a5fcd2462b93c787381bd7d103
+    material: {fileID: 2100000, guid: c97413c7adc0d61409b7405c2b38ed5e, type: 2}
+    costsCoins: 1
+    coinPrice: 500
+  - skinName: Moon
+    saveId: 6bde0c59e0be4122a6907401a28e9864
+    material: {fileID: 2100000, guid: 99f33c9022b4cde4d8949b8d1c9a5791, type: 2}
+    costsCoins: 1
+    coinPrice: 500
+  - skinName: Ruby
+    saveId: 84575bbf87ce497f8198517f5998c927
+    material: {fileID: 2100000, guid: 9df7743f8961975419e9cdd655dcf314, type: 2}
+    costsCoins: 1
+    coinPrice: 600
+  - skinName: Sapphire
+    saveId: 2ade6c163a4d46d8a6440696447be42e
+    material: {fileID: 2100000, guid: b04a6efa49f04f14b9b88ee993beeb56, type: 2}
+    costsCoins: 1
+    coinPrice: 600
+  - skinName: Emerald
+    saveId: c1d8c46b88c142dc910a080998141e15
+    material: {fileID: 2100000, guid: 5f08685233c86754ab16ce11876faad8, type: 2}
+    costsCoins: 1
+    coinPrice: 600
+  - skinName: Galaxy
+    saveId: 29d6668acaac4ed2a96e338288bf723b
+    material: {fileID: 2100000, guid: 23dd511bc90c03349bc9f6f160ff3034, type: 2}
+    costsCoins: 1
+    coinPrice: 700
+  - skinName: Jet
+    saveId: 269e628a5f4041dba636e77e59f1486f
+    material: {fileID: 2100000, guid: ca7062e225a9d57488cd51dfad4b308e, type: 2}
+    costsCoins: 1
+    coinPrice: 800
+  - skinName: Snow
+    saveId: e9cb077304eb41ac8012837893dd80df
+    material: {fileID: 2100000, guid: 1ca9b47188bdc254bb46a2f38fdc9865, type: 2}
+    costsCoins: 1
+    coinPrice: 800
+  - skinName: Nightmare
+    saveId: 99429696b63b4b12924567d6a84aac2d
+    material: {fileID: 2100000, guid: a638818296d3c06408a6330dbf8f34c1, type: 2}
+    costsCoins: 1
+    coinPrice: 1000
